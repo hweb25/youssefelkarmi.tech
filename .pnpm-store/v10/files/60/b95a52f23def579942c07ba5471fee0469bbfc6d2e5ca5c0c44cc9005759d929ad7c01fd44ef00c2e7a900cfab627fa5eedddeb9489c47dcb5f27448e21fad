@@ -1,3 +1,0 @@
-export declare const ALLOWED_LIST_TYPES: Set<string>;
-export declare const ALLOWED_TEXT_ALIGN: Set<string>;
-//# sourceMappingURL=constants.d.ts.map

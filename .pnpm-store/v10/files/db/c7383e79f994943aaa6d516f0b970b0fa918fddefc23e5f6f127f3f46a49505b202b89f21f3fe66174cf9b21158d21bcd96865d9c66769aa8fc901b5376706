@@ -1,3 +1,0 @@
-export type Theme = 'dark' | 'light';
-export declare const defaultTheme = "light";
-//# sourceMappingURL=shared.d.ts.map

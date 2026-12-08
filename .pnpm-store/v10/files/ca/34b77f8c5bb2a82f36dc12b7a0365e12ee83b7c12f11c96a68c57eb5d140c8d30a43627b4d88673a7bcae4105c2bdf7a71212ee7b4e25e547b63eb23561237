@@ -1,2 +1,0 @@
-export declare const requireDrizzleKit: import("../types.js").RequireDrizzleKit;
-//# sourceMappingURL=requireDrizzleKit.d.ts.map

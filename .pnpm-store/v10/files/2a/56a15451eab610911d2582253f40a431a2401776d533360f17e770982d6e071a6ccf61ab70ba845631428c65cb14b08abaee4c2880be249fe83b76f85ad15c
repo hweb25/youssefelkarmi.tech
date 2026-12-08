@@ -1,3 +1,0 @@
-export const defaultAdminPanelUserAccess = ({ req: { payload, user } })=>Boolean(user) && user.collection === payload.config.admin.user;
-
-//# sourceMappingURL=defaultAdminPanelUserAccess.js.map
