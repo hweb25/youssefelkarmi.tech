@@ -1,0 +1,63 @@
+import { getPayloadClient } from './data'
+import { absolute, href } from './i18n'
+import { lexicalToMarkdown } from './markdown'
+
+/** Builds /llms.txt (index) or /llms-full.txt (full Markdown of every post). */
+export async function buildLlms(full: boolean): Promise<string> {
+  const payload = await getPayloadClient()
+  const [s, cats, posts, services] = await Promise.all([
+    payload.findGlobal({ slug: 'site-settings', locale: 'es' }),
+    payload.find({ collection: 'categories', locale: 'es', sort: 'order', limit: 50 }),
+    payload.find({
+      collection: 'posts',
+      locale: 'es',
+      where: { _status: { equals: 'published' } },
+      sort: '-publishedAt',
+      limit: full ? 500 : 200,
+      depth: 0,
+    }),
+    payload.find({ collection: 'services', locale: 'es', where: { _status: { equals: 'published' } }, sort: 'order', limit: 20 }),
+  ])
+
+  const out: string[] = []
+  out.push(`# ${s.siteName}`)
+  out.push(`> ${s.defaultDescription ?? s.tagline ?? ''}`)
+  out.push(
+    `${s.personName} — ${s.jobTitle ?? ''}. ${s.shortBio ?? ''} Content in Spanish (primary, /es) and English (/en). Every article is also available as Markdown by adding ".md" to its URL.`,
+  )
+
+  out.push('\n## Key pages')
+  for (const [name, p] of [
+    ['About', '/about'],
+    ['Experience and case studies', '/experience'],
+    ['Services', '/services'],
+    ['Blog', '/blog'],
+    ['Contact and booking', '/contact'],
+  ] as const)
+    out.push(`- [${name}](${absolute(href('es', p))})`)
+  if (s.bookingUrl) out.push(`- [Book a consulting call](${s.bookingUrl})`)
+
+  if (services.docs.length) {
+    out.push('\n## Services')
+    for (const sv of services.docs) out.push(`- [${sv.title}](${absolute(href('es', '/services'))}#${sv.slug}): ${sv.summary}`)
+  }
+
+  if (cats.docs.length) {
+    out.push('\n## Topics')
+    for (const c of cats.docs) out.push(`- [${c.title}](${absolute(href('es', `/blog/category/${c.slug}`))}): ${c.description ?? ''}`)
+  }
+
+  out.push('\n## Articles')
+  for (const p of posts.docs) {
+    const url = absolute(href('es', `/blog/${p.slug}`))
+    if (!full) {
+      out.push(`- [${p.title}](${url}.md)${p.excerpt ? `: ${p.excerpt}` : ''}`)
+    } else {
+      out.push(`\n---\n\n# ${p.title}\n\nURL: ${url}\nPublished: ${p.publishedAt ?? ''}\nUpdated: ${p.updatedAt}\n`)
+      if (p.excerpt) out.push(`${p.excerpt}\n`)
+      out.push(lexicalToMarkdown(p.content))
+      if (p.faq?.length) out.push('\n## FAQ\n\n' + p.faq.map((f) => `**${f.question}**\n\n${f.answer}`).join('\n\n'))
+    }
+  }
+  return out.join('\n') + '\n'
+}

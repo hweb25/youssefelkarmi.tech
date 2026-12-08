@@ -1,0 +1,93 @@
+import Image from 'next/image'
+import Link from 'next/link'
+
+import type { Category, Post } from '@/payload-types'
+import { formatDate, href, type Dict, type Locale } from '@/lib/i18n'
+import { mediaOf } from '@/lib/data'
+
+export function Img({
+  media,
+  size,
+  sizes,
+  priority,
+  className,
+}: {
+  media: unknown
+  size?: 'thumb' | 'card' | 'og' | 'wide'
+  sizes?: string
+  priority?: boolean
+  className?: string
+}) {
+  const m = mediaOf(media)
+  if (!m?.url) return null
+  type Variant = { url?: string | null; width?: number | null; height?: number | null }
+  const variant: Variant | null = size ? ((m.sizes as Record<string, Variant> | undefined)?.[size] ?? null) : null
+  const src = variant?.url ?? m.url
+  const width = variant?.width ?? m.width ?? 1200
+  const height = variant?.height ?? m.height ?? 800
+  return (
+    <Image
+      src={src}
+      alt={m.alt ?? ''}
+      width={width}
+      height={height}
+      sizes={sizes ?? '(max-width: 768px) 100vw, 768px'}
+      priority={priority}
+      fetchPriority={priority ? 'high' : undefined}
+      className={className}
+    />
+  )
+}
+
+export function JsonLd({ data }: { data: unknown }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
+}
+
+export function Breadcrumbs({ items }: { items: { name: string; url: string }[] }) {
+  return (
+    <nav aria-label="Breadcrumb" className="crumbs">
+      <ol>
+        {items.map((it, i) => (
+          <li key={it.url}>
+            {i < items.length - 1 ? <Link href={it.url}>{it.name}</Link> : <span aria-current="page">{it.name}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+type CardPost = Pick<Post, 'title' | 'slug' | 'excerpt' | 'heroImage' | 'publishedAt' | 'readingTime' | 'categories'>
+
+export function PostCard({ post, locale, d, priority }: { post: CardPost; locale: Locale; d: Dict; priority?: boolean }) {
+  const cat = (post.categories ?? []).find((c): c is Category => typeof c === 'object')
+  return (
+    <article className="card">
+      {post.heroImage ? (
+        <Link href={href(locale, `/blog/${post.slug}`)} className="card__media" tabIndex={-1} aria-hidden="true">
+          <Img media={post.heroImage} size="card" sizes="(max-width: 700px) 100vw, 400px" priority={priority} />
+        </Link>
+      ) : null}
+      <div className="card__body">
+        {cat ? <p className="eyebrow">{cat.title}</p> : null}
+        <h3 className="card__title">
+          <Link href={href(locale, `/blog/${post.slug}`)}>{post.title}</Link>
+        </h3>
+        {post.excerpt ? <p className="card__text">{post.excerpt}</p> : null}
+        <p className="meta">
+          {formatDate(post.publishedAt, locale)}
+          {post.readingTime ? ` · ${post.readingTime} ${d.minRead}` : ''}
+        </p>
+      </div>
+    </article>
+  )
+}
+
+export function SectionHead({ title, intro, as: Tag = 'h2' }: { title: string; intro?: string | null; as?: 'h1' | 'h2' }) {
+  return (
+    <header className="section-head">
+      <Tag>{title}</Tag>
+      {intro ? <p className="lead">{intro}</p> : null}
+    </header>
+  )
+}

@@ -1,0 +1,150 @@
+import Link from 'next/link'
+
+import { getLegalPages, getNavigation, getSettings } from '@/lib/data'
+import { href, t, type Locale } from '@/lib/i18n'
+
+import { NewsletterForm } from './Forms'
+import { LangSwitch } from './LangSwitch'
+
+export async function Header({ locale }: { locale: Locale }) {
+  const [nav, settings] = await Promise.all([getNavigation(locale), getSettings(locale)])
+  const d = t(locale)
+  const items = nav.header ?? []
+  return (
+    <header className="site-header">
+      <a className="skip" href="#main">
+        {d.skip}
+      </a>
+      <div className="wrap site-header__inner">
+        <Link href={href(locale, '/')} className="brand" aria-label={settings.siteName}>
+          <span className="brand__mark" aria-hidden="true">
+            YK
+          </span>
+          <span className="brand__name">{settings.siteName}</span>
+        </Link>
+
+        <details className="nav-toggle">
+          <summary aria-label={d.menu}>
+            <span className="burger" aria-hidden="true" />
+          </summary>
+          <nav aria-label="Main" className="nav">
+            <ul>
+              {items.map((it) =>
+                it.children?.length ? (
+                  <li key={it.id} className="nav__mega">
+                    <details>
+                      <summary>{it.label}</summary>
+                      <div className="mega">
+                        <Link href={href(locale, it.href)} className="mega__all">
+                          {it.label} →
+                        </Link>
+                        <ul>
+                          {it.children.map((c) => (
+                            <li key={c.id}>
+                              <Link href={href(locale, c.href)}>
+                                <strong>{c.label}</strong>
+                                {c.description ? <span>{c.description}</span> : null}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </details>
+                  </li>
+                ) : (
+                  <li key={it.id}>
+                    <Link href={href(locale, it.href)}>{it.label}</Link>
+                  </li>
+                ),
+              )}
+            </ul>
+            <div className="nav__tools">
+              <Link href={href(locale, '/search')} className="icon-link" aria-label={d.search}>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+              </Link>
+              <LangSwitch locale={locale} label={d.language} short={d.languageShort} />
+              {nav.headerCta?.label && nav.headerCta.href ? (
+                <Link href={href(locale, nav.headerCta.href)} className="btn btn--small">
+                  {nav.headerCta.label}
+                </Link>
+              ) : null}
+            </div>
+          </nav>
+        </details>
+      </div>
+    </header>
+  )
+}
+
+export async function Footer({ locale }: { locale: Locale }) {
+  const [nav, settings, legal] = await Promise.all([getNavigation(locale), getSettings(locale), getLegalPages(locale)])
+  const d = t(locale)
+  const cols = nav.footerColumns ?? []
+  const hasLegalCol = cols.some((c) => /legal/i.test(c.title))
+  return (
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="site-footer__news">
+          <div>
+            <h2>{d.newsletterTitle}</h2>
+            <p>{d.newsletterText}</p>
+          </div>
+          <NewsletterForm locale={locale} d={d} source="footer" />
+        </div>
+        <div className="site-footer__grid">
+          <div>
+            <p className="brand">
+              <span className="brand__mark" aria-hidden="true">
+                YK
+              </span>
+              <span className="brand__name">{settings.siteName}</span>
+            </p>
+            {settings.tagline ? <p className="muted">{settings.tagline}</p> : null}
+            {settings.sameAs?.length ? (
+              <ul className="social">
+                {settings.sameAs.map((s) => (
+                  <li key={s.id}>
+                    <a href={s.url} rel="me noopener" target="_blank">
+                      {s.network}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+          {cols.map((c) => (
+            <div key={c.id}>
+              <h3>{c.title}</h3>
+              <ul>
+                {(c.links ?? []).map((l) => (
+                  <li key={l.id}>
+                    <Link href={href(locale, l.href)}>{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {!hasLegalCol && legal.length ? (
+            <div>
+              <h3>Legal</h3>
+              <ul>
+                {legal.map((p) => (
+                  <li key={p.id}>
+                    <Link href={href(locale, `/${p.slug}`)}>{p.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+        <p className="site-footer__legal">
+          © {new Date().getFullYear()} {settings.personName}. {d.rights} ·{' '}
+          <a href={`/feed/${locale}`}>{d.rss}</a>
+        </p>
+      </div>
+    </footer>
+  )
+}

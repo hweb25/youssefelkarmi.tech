@@ -16,9 +16,14 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-# Build-time placeholders only; real values come from .env at runtime
+# Build-time placeholders only; real values come from .env at runtime.
+# NEXT_PUBLIC_* values are inlined into the bundle at build time.
+ARG NEXT_PUBLIC_SERVER_URL=https://youssefelkarmi.tech
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY=
 ENV PAYLOAD_SECRET=build-time-placeholder \
-    DATABASE_URL=postgres://build:build@localhost:5432/build
+    DATABASE_URL=postgres://build:build@localhost:5432/build \
+    NEXT_PUBLIC_SERVER_URL=$NEXT_PUBLIC_SERVER_URL \
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
 RUN pnpm run build
 
 # 3) Runtime: only the standalone server, no dev deps

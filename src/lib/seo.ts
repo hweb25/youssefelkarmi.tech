@@ -1,0 +1,50 @@
+import type { Metadata } from 'next'
+
+import { absolute, href, type Locale, locales } from './i18n'
+import { mediaOf } from './data'
+
+type Meta = { title?: string | null; description?: string | null; image?: unknown } | null | undefined
+
+type BuildArgs = {
+  locale: Locale
+  path: string // internal path without locale, e.g. "/blog/my-post"
+  title: string
+  description?: string | null
+  meta?: Meta
+  image?: unknown
+  type?: 'website' | 'article' | 'profile'
+  publishedTime?: string | null
+  modifiedTime?: string | null
+  availableLocales?: Locale[]
+  noindex?: boolean
+}
+
+export function buildMetadata(a: BuildArgs): Metadata {
+  const title = a.meta?.title || a.title
+  const description = (a.meta?.description || a.description || '').slice(0, 160) || undefined
+  const img = mediaOf(a.meta?.image) ?? mediaOf(a.image)
+  const ogUrl = img?.sizes?.og?.url ?? img?.url
+  const avail = a.availableLocales ?? [...locales]
+  const languages: Record<string, string> = {}
+  for (const l of avail) languages[l === 'es' ? 'es-MX' : 'en'] = absolute(href(l, a.path))
+  if (avail.includes('es')) languages['x-default'] = absolute(href('es', a.path))
+
+  return {
+    title,
+    description,
+    alternates: { canonical: absolute(href(a.locale, a.path)), languages },
+    robots: a.noindex ? { index: false, follow: true } : undefined,
+    openGraph: {
+      type: a.type ?? 'website',
+      title,
+      description,
+      url: absolute(href(a.locale, a.path)),
+      siteName: 'Youssef El Karmi',
+      locale: a.locale === 'es' ? 'es_MX' : 'en_US',
+      ...(ogUrl ? { images: [{ url: absolute(ogUrl), width: 1200, height: 630, alt: img?.alt ?? title }] } : {}),
+      ...(a.publishedTime ? { publishedTime: a.publishedTime } : {}),
+      ...(a.modifiedTime ? { modifiedTime: a.modifiedTime } : {}),
+    },
+    twitter: { card: 'summary_large_image', title, description, ...(ogUrl ? { images: [absolute(ogUrl)] } : {}) },
+  }
+}

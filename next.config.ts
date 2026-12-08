@@ -6,14 +6,75 @@ import { fileURLToPath } from 'url'
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
+/** Spanish URL segments → internal (English) route folders. Keep in sync with src/lib/i18n.ts. */
+const esSegments: Record<string, string> = {
+  'sobre-mi': 'about',
+  experiencia: 'experience',
+  servicios: 'services',
+  contacto: 'contact',
+  tienda: 'shop',
+  buscar: 'search',
+}
+
+const securityHeaders = [
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
+]
+
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://plausible.io https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  "connect-src 'self' https://plausible.io https://challenges.cloudflare.com",
+  'frame-src https://challenges.cloudflare.com https://cal.com https://app.cal.com https://www.youtube-nocookie.com https://player.vimeo.com',
+  "frame-ancestors 'self'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  'upgrade-insecure-requests',
+].join('; ')
+
 const nextConfig: NextConfig = {
   output: 'standalone',
+  poweredByHeader: false,
+  compress: false, // Nginx compresses responses
   images: {
-    localPatterns: [
-      {
-        pathname: '/api/media/file/**',
-      },
-    ],
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [400, 640, 828, 1080, 1280, 1600],
+    imageSizes: [72, 120, 260, 400],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+    localPatterns: [{ pathname: '/api/media/file/**' }],
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/:locale(es|en)/blog/:slug.md', destination: '/md/:locale/:slug' },
+        { source: '/es/blog/categoria/:slug', destination: '/es/blog/category/:slug' },
+        ...Object.entries(esSegments).map(([es, en]) => ({ source: `/es/${es}`, destination: `/es/${en}` })),
+      ],
+      afterFiles: [],
+      fallback: [],
+    }
+  },
+  async redirects() {
+    // Internal English folder names under /es redirect to the Spanish URL (one canonical URL per page).
+    return [
+      ...Object.entries(esSegments).map(([es, en]) => ({ source: `/es/${en}`, destination: `/es/${es}`, permanent: true })),
+      { source: '/es/blog/category/:slug', destination: '/es/blog/categoria/:slug', permanent: true },
+    ]
+  },
+  async headers() {
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      { source: '/:locale(es|en)/:path*', headers: [{ key: 'Content-Security-Policy', value: csp }] },
+      { source: '/:locale(es|en)', headers: [{ key: 'Content-Security-Policy', value: csp }] },
+      ...(process.env.NOINDEX === 'true' ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] : []),
+    ]
   },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
@@ -21,12 +82,9 @@ const nextConfig: NextConfig = {
       '.js': ['.ts', '.tsx', '.js', '.jsx'],
       '.mjs': ['.mts', '.mjs'],
     }
-
     return webpackConfig
   },
-  turbopack: {
-    root: path.resolve(dirname),
-  },
+  turbopack: { root: path.resolve(dirname) },
 }
 
 export default withPayload(nextConfig, { devBundleServerPackages: false })

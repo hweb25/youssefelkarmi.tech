@@ -1,0 +1,74 @@
+import type { Post, SiteSetting } from '@/payload-types'
+
+import { absolute, href, type Locale } from './i18n'
+import { mediaOf } from './data'
+
+export const personId = absolute('/#person')
+export const websiteId = absolute('/#website')
+
+export function personSchema(s: SiteSetting) {
+  const photo = mediaOf(s.photo)
+  return {
+    '@type': 'Person',
+    '@id': personId,
+    name: s.personName || 'Youssef El Karmi',
+    url: absolute('/'),
+    jobTitle: s.jobTitle || undefined,
+    description: s.shortBio || undefined,
+    image: photo?.url ? absolute(photo.url) : undefined,
+    sameAs: (s.sameAs ?? []).map((x) => x.url).filter(Boolean),
+  }
+}
+
+export function websiteSchema(s: SiteSetting, locale: Locale) {
+  return {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: absolute('/'),
+    name: s.siteName,
+    inLanguage: locale === 'es' ? 'es-MX' : 'en',
+    publisher: { '@id': personId },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: absolute(href(locale, '/search')) + '?q={search_term_string}' },
+      'query-input': 'required name=search_term_string',
+    },
+  }
+}
+
+export function breadcrumbSchema(items: { name: string; url: string }[]) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: absolute(it.url) })),
+  }
+}
+
+export function articleSchema(post: Post, locale: Locale) {
+  const img = mediaOf(post.heroImage)
+  const url = absolute(href(locale, `/blog/${post.slug}`))
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: post.title,
+    description: post.excerpt || undefined,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: locale === 'es' ? 'es-MX' : 'en',
+    datePublished: post.publishedAt || post.createdAt,
+    dateModified: post.updatedAt,
+    author: { '@id': personId },
+    publisher: { '@id': personId },
+    image: img?.url ? absolute(img.sizes?.og?.url ?? img.url) : undefined,
+    wordCount: post.readingTime ? post.readingTime * 220 : undefined,
+    citation: (post.sources ?? []).map((s) => s.url),
+  }
+}
+
+export function faqSchema(faq: { question: string; answer: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+  }
+}
+
+export const graph = (...nodes: unknown[]) => ({ '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) })

@@ -1,0 +1,50 @@
+import type { MetadataRoute } from 'next'
+
+import { getPayloadClient } from '@/lib/data'
+import { absolute, href, type Locale, locales } from '@/lib/i18n'
+
+export const dynamic = 'force-dynamic'
+
+const alt = (path: string, avail: readonly Locale[] = locales) =>
+  Object.fromEntries(avail.map((l) => [l === 'es' ? 'es-MX' : 'en', absolute(href(l, path))]))
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const payload = await getPayloadClient()
+  const now = new Date().toISOString()
+  const staticPaths = ['/', '/about', '/experience', '/blog', '/services', '/contact', '/shop']
+  const entries: MetadataRoute.Sitemap = []
+
+  for (const p of staticPaths)
+    for (const l of locales)
+      entries.push({ url: absolute(href(l, p)), lastModified: now, changeFrequency: p === '/blog' ? 'daily' : 'weekly', priority: p === '/' ? 1 : 0.8, alternates: { languages: alt(p) } })
+
+  const [postsEs, postsEn, cats, pages] = await Promise.all([
+    payload.find({ collection: 'posts', locale: 'es', where: { _status: { equals: 'published' } }, limit: 5000, depth: 1, select: { slug: true, updatedAt: true, heroImage: true } }),
+    payload.find({
+      collection: 'posts',
+      locale: 'en',
+      fallbackLocale: false,
+      where: { and: [{ _status: { equals: 'published' } }, { title: { exists: true } }] },
+      limit: 5000,
+      depth: 0,
+      select: { slug: true },
+    }),
+    payload.find({ collection: 'categories', limit: 100, select: { slug: true, updatedAt: true } }),
+    payload.find({ collection: 'pages', where: { _status: { equals: 'published' } }, limit: 500, select: { slug: true, updatedAt: true } }),
+  ])
+  const enSlugs = new Set(postsEn.docs.map((p) => p.slug))
+
+  for (const p of postsEs.docs) {
+    const path = `/blog/${p.slug}`
+    const avail: Locale[] = enSlugs.has(p.slug) ? ['es', 'en'] : ['es']
+    const img = typeof p.heroImage === 'object' && p.heroImage?.url ? [absolute(p.heroImage.url)] : undefined
+    for (const l of avail)
+      entries.push({ url: absolute(href(l, path)), lastModified: p.updatedAt, changeFrequency: 'monthly', priority: 0.7, images: img, alternates: { languages: alt(path, avail) } })
+  }
+  for (const c of cats.docs)
+    for (const l of locales) entries.push({ url: absolute(href(l, `/blog/category/${c.slug}`)), lastModified: c.updatedAt, changeFrequency: 'weekly', priority: 0.6 })
+  for (const p of pages.docs)
+    for (const l of locales) entries.push({ url: absolute(href(l, `/${p.slug}`)), lastModified: p.updatedAt, changeFrequency: 'yearly', priority: 0.3 })
+
+  return entries
+}

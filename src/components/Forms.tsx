@@ -1,0 +1,114 @@
+'use client'
+
+import { useActionState } from 'react'
+
+import { contactAction, type FormState, leadMagnetAction, subscribeAction } from '@/app/(frontend)/actions'
+import type { Dict, Locale } from '@/lib/i18n'
+
+/** Visually hidden field that bots fill in and humans never see. */
+const Honeypot = () => (
+  <div className="hp" aria-hidden="true">
+    <label>
+      Website
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+    </label>
+  </div>
+)
+
+const ErrorMsg = ({ state, d }: { state: FormState; d: Dict }) =>
+  state && !state.ok ? (
+    <p className="form-msg form-msg--error" role="alert">
+      {d.error}
+    </p>
+  ) : null
+
+export function NewsletterForm({ locale, d, source = 'newsletter', compact = false }: { locale: Locale; d: Dict; source?: string; compact?: boolean }) {
+  const [state, action, pending] = useActionState(subscribeAction, null)
+  if (state?.ok) return <p className="form-msg" role="status">{d.subscribed}</p>
+  return (
+    <form action={action} className={compact ? 'inline-form inline-form--compact' : 'inline-form'}>
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="source" value={source} />
+      <Honeypot />
+      <label className="sr-only" htmlFor={`nl-${source}`}>{d.emailLabel}</label>
+      <input id={`nl-${source}`} type="email" name="email" required autoComplete="email" placeholder={d.emailLabel} />
+      <button type="submit" className="btn btn--primary" disabled={pending}>
+        {d.subscribe}
+      </button>
+      <ErrorMsg state={state} d={d} />
+    </form>
+  )
+}
+
+export function LeadMagnetForm({ locale, d, slug }: { locale: Locale; d: Dict; slug: string }) {
+  const [state, action, pending] = useActionState(leadMagnetAction, null)
+  if (state?.ok && state.download)
+    return (
+      <p className="form-msg" role="status">
+        {d.downloadReady}{' '}
+        <a className="btn btn--primary" href={state.download.url} download>
+          {d.download}
+        </a>
+      </p>
+    )
+  return (
+    <form action={action} className="inline-form">
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="magnet" value={slug} />
+      <Honeypot />
+      <label className="sr-only" htmlFor={`lm-${slug}`}>{d.emailLabel}</label>
+      <input id={`lm-${slug}`} type="email" name="email" required autoComplete="email" placeholder={d.emailLabel} />
+      <button type="submit" className="btn btn--primary" disabled={pending}>
+        {d.getIt}
+      </button>
+      <ErrorMsg state={state} d={d} />
+    </form>
+  )
+}
+
+export function ContactForm({ locale, d, turnstileSiteKey }: { locale: Locale; d: Dict; turnstileSiteKey?: string }) {
+  const [state, action, pending] = useActionState(contactAction, null)
+  if (state?.ok) return <p className="form-msg form-msg--big" role="status">{d.sent}</p>
+  return (
+    <form action={action} className="contact-form">
+      <input type="hidden" name="locale" value={locale} />
+      <input type="hidden" name="sourcePage" value={`/${locale}/contact`} />
+      <Honeypot />
+      <div className="field-row">
+        <label>
+          <span>{d.name}</span>
+          <input name="name" required autoComplete="name" maxLength={120} />
+        </label>
+        <label>
+          <span>{d.email}</span>
+          <input type="email" name="email" required autoComplete="email" maxLength={200} />
+        </label>
+      </div>
+      <div className="field-row">
+        <label>
+          <span>{d.company}</span>
+          <input name="company" autoComplete="organization" maxLength={120} />
+        </label>
+        <label>
+          <span>{d.reason}</span>
+          <select name="reason" defaultValue="consulting">
+            {Object.entries(d.reasons).map(([v, l]) => (
+              <option key={v} value={v}>
+                {l}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <label>
+        <span>{d.message}</span>
+        <textarea name="message" required minLength={10} maxLength={5000} rows={6} />
+      </label>
+      {turnstileSiteKey ? <div className="cf-turnstile" data-sitekey={turnstileSiteKey} /> : null}
+      <button type="submit" className="btn btn--primary" disabled={pending}>
+        {pending ? d.sending : d.send}
+      </button>
+      <ErrorMsg state={state} d={d} />
+    </form>
+  )
+}
