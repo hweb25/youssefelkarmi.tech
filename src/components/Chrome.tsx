@@ -23,11 +23,12 @@ export async function Header({ locale }: { locale: Locale }) {
           <span className="brand__name">{settings.siteName}</span>
         </Link>
 
-        <details className="nav-toggle">
-          <summary aria-label={d.menu}>
-            <span className="burger" aria-hidden="true" />
-          </summary>
-          <nav aria-label="Main" className="nav">
+        {/* CSS-only mobile menu: the checkbox toggles the nav below 960px; desktop always shows it. */}
+        <input type="checkbox" id="nav-toggle" className="nav-check sr-only" aria-label={d.menu} />
+        <label htmlFor="nav-toggle" className="nav-burger" aria-hidden="true">
+          <span className="burger" />
+        </label>
+        <nav aria-label="Main" className="nav">
             <ul>
               {items.map((it) =>
                 it.children?.length ? (
@@ -72,8 +73,7 @@ export async function Header({ locale }: { locale: Locale }) {
                 </Link>
               ) : null}
             </div>
-          </nav>
-        </details>
+        </nav>
       </div>
     </header>
   )

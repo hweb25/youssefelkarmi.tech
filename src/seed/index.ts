@@ -61,6 +61,25 @@ const services: { slug: string; es: [string, string]; en: [string, string] }[] =
   { slug: 'web-y-software', es: ['Web y software', 'Sitios rápidos y productos digitales construidos con Next.js, Payload CMS e IA.'], en: ['Web & software', 'Fast websites and digital products built with Next.js, Payload CMS and AI.'] },
 ]
 
+/**
+ * The first seed wrote EN pillar rows with fresh ids, which dropped the ES titles.
+ * Refill any empty ES pillar title/text from the defaults (only where still empty).
+ */
+async function repairHomePillars(payload: Payload): Promise<void> {
+  const es: any = await payload.findGlobal({ slug: 'home-page', locale: 'es', fallbackLocale: false, depth: 0 })
+  const rows: any[] = es?.pillars ?? []
+  if (!rows.length || rows.every((r) => r.title)) return
+  const en: any = await payload.findGlobal({ slug: 'home-page', locale: 'en', fallbackLocale: false, depth: 0 })
+  const enRows: any[] = en?.pillars ?? []
+  const fixed = rows.map((r, i) => {
+    if (r.title) return r
+    const byEn = pillars.find((p) => p.en === enRows[i]?.title) ?? pillars[i]
+    return { ...r, title: byEn?.es ?? r.title, text: r.text || byEn?.esD }
+  })
+  await payload.updateGlobal({ slug: 'home-page', locale: 'es', data: { pillars: fixed } as any })
+  payload.logger.info('Seed: repaired Spanish home pillars')
+}
+
 export async function seed(payload: Payload): Promise<void> {
   try {
     // Make sure there is always an Owner (accounts created before roles existed).
@@ -74,7 +93,10 @@ export async function seed(payload: Payload): Promise<void> {
     }
 
     const settings: any = await payload.findGlobal({ slug: 'site-settings', locale: 'es', fallbackLocale: false })
-    if (settings?.tagline) return // already seeded
+    if (settings?.tagline) {
+      await repairHomePillars(payload)
+      return // already seeded
+    }
 
     payload.logger.info('Seed: creating default content')
 
@@ -120,23 +142,30 @@ export async function seed(payload: Payload): Promise<void> {
       await payload.update({ collection: 'services', id: doc.id, locale: 'en', data: { title: s.en[0], summary: s.en[1], _status: 'published' } })
     }
 
-    await g('home-page', {
-      es: {
+    // Array rows are shared across locales: write ES first, then EN onto the same row ids.
+    const homeEs: any = await payload.updateGlobal({
+      slug: 'home-page',
+      locale: 'es',
+      data: {
         eyebrow: 'Youssef El Karmi',
         heroTitle: 'Producto, e-commerce y SEO para negocios que quieren crecer con IA',
         heroText: 'Artículos, cursos y consultoría práctica para construir mejores productos, vender más en línea y aparecer en Google y en las respuestas de la IA.',
         primaryCta: { label: 'Leer el blog', href: '/blog' },
         secondaryCta: { label: 'Trabajemos juntos', href: '/services' },
         pillars: pillars.map((p) => ({ title: p.es, text: p.esD, category: cats[p.slug] })),
-      },
-      en: {
+      } as any,
+    })
+    await payload.updateGlobal({
+      slug: 'home-page',
+      locale: 'en',
+      data: {
         eyebrow: 'Youssef El Karmi',
         heroTitle: 'Product, e-commerce and SEO for businesses that want to grow with AI',
         heroText: 'Practical articles, courses and consulting to build better products, sell more online and show up on Google and in AI answers.',
         primaryCta: { label: 'Read the blog', href: '/blog' },
         secondaryCta: { label: 'Work with me', href: '/services' },
-        pillars: pillars.map((p) => ({ title: p.en, text: p.enD, category: cats[p.slug] })),
-      },
+        pillars: (homeEs.pillars ?? []).map((row: any, i: number) => ({ id: row.id, category: row.category, title: pillars[i]?.en, text: pillars[i]?.enD })),
+      } as any,
     })
 
     await g('about-page', {

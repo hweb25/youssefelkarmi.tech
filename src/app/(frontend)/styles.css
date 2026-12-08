@@ -111,8 +111,8 @@ label > span { display: block; font-size: 0.88rem; font-weight: 600; margin-bott
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; margin: 0; }
 .brand__mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font: 500 0.95rem/1 var(--display); letter-spacing: 0.02em; }
 .brand__name { font-size: 0.98rem; letter-spacing: -0.01em; }
-.nav-toggle > summary { list-style: none; cursor: pointer; display: none; width: 44px; height: 44px; place-items: center; border-radius: 50%; }
-.nav-toggle > summary::-webkit-details-marker { display: none; }
+.nav-burger { cursor: pointer; display: none; width: 44px; height: 44px; place-items: center; border-radius: 50%; }
+.nav-check:focus-visible + .nav-burger { outline: 2px solid var(--accent); outline-offset: 2px; }
 .burger, .burger::before, .burger::after { display: block; width: 20px; height: 1.5px; background: var(--ink); position: relative; transition: transform 0.3s var(--ease); }
 .burger::before, .burger::after { content: ''; position: absolute; left: 0; }
 .burger::before { top: -6px; } .burger::after { top: 6px; }
@@ -137,12 +137,12 @@ label > span { display: block; font-size: 0.88rem; font-weight: 600; margin-bott
 .lang { font-weight: 700 !important; font-size: 0.82rem !important; letter-spacing: 0.08em; border: 1px solid var(--line-strong); border-radius: 999px; padding: 6px 10px; }
 
 @media (max-width: 960px) {
-  .nav-toggle > summary { display: grid; }
-  .nav-toggle[open] .burger { background: transparent; }
-  .nav-toggle[open] .burger::before { transform: translateY(6px) rotate(45deg); }
-  .nav-toggle[open] .burger::after { transform: translateY(-6px) rotate(-45deg); }
+  .nav-burger { display: grid; }
+  .nav-check:checked + .nav-burger .burger { background: transparent; }
+  .nav-check:checked + .nav-burger .burger::before { transform: translateY(6px) rotate(45deg); }
+  .nav-check:checked + .nav-burger .burger::after { transform: translateY(-6px) rotate(-45deg); }
   .nav { display: none; }
-  .nav-toggle[open] .nav {
+  .nav-check:checked ~ .nav {
     display: flex; flex-direction: column; align-items: stretch; gap: 20px;
     position: fixed; inset: 69px 0 0 0; background: var(--bg); padding: 24px var(--gutter) 48px; overflow-y: auto;
   }
