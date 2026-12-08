@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest';
+import { addDefaultsToConfig, defaults } from '../config/defaults.js';
+import { getJobStatsGlobal } from '../queues/config/global.js';
+const createRequest = (collection)=>({
+        payload: {
+            config: {
+                admin: {
+                    user: 'admins'
+                }
+            }
+        },
+        user: collection ? {
+            collection
+        } : undefined
+    });
+const expectAdminCollectionAccess = async (access)=>{
+    expect(access).toBeDefined();
+    expect(await access({
+        req: createRequest('admins')
+    })).toBe(true);
+    expect(await access({
+        req: createRequest('customers')
+    })).toBe(false);
+    expect(await access({
+        req: createRequest()
+    })).toBe(false);
+};
+describe('admin panel user access consumers', ()=>{
+    it('should scope job action defaults to the admin auth collection', async ()=>{
+        const sanitizedConfig = addDefaultsToConfig({});
+        for (const jobs of [
+            defaults.jobs,
+            sanitizedConfig.jobs
+        ]){
+            await expectAdminCollectionAccess(jobs?.access?.cancel);
+            await expectAdminCollectionAccess(jobs?.access?.queue);
+            await expectAdminCollectionAccess(jobs?.access?.run);
+        }
+    });
+    it('should scope job stats access to the admin auth collection', async ()=>{
+        const jobStats = getJobStatsGlobal({});
+        await expectAdminCollectionAccess(jobStats.access?.read);
+        await expectAdminCollectionAccess(jobStats.access?.update);
+    });
+});
+
+//# sourceMappingURL=defaultAdminPanelUserAccess.consumers.spec.js.map
