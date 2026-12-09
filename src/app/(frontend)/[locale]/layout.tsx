@@ -23,8 +23,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F2F3EF' },
-    { media: '(prefers-color-scheme: dark)', color: '#0E1412' },
+    { media: '(prefers-color-scheme: light)', color: '#ECEEFB' },
+    { media: '(prefers-color-scheme: dark)', color: '#070B16' },
   ],
 }
 
@@ -54,7 +54,15 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const s = await getSettings(locale)
 
   return (
-    <html lang={locale === 'es' ? 'es-MX' : 'en'} className={`${display.variable} ${body.variable}`}>
+    <html lang={locale === 'es' ? 'es-MX' : 'en'} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Apply the visitor's saved light/dark choice before first paint (no flash). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}",
+          }}
+        />
+      </head>
       <body>
         <Header locale={locale} />
         <main id="main">{children}</main>

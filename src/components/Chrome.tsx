@@ -5,6 +5,7 @@ import { href, t, type Locale } from '@/lib/i18n'
 
 import { NewsletterForm } from './Forms'
 import { LangSwitch } from './LangSwitch'
+import { ThemeToggle } from './ThemeToggle'
 
 export async function Header({ locale }: { locale: Locale }) {
   const [nav, settings] = await Promise.all([getNavigation(locale), getSettings(locale)])
@@ -66,6 +67,7 @@ export async function Header({ locale }: { locale: Locale }) {
                   <path d="m20 20-3.5-3.5" />
                 </svg>
               </Link>
+              <ThemeToggle label={locale === 'es' ? 'Cambiar entre modo claro y oscuro' : 'Switch between light and dark mode'} />
               <LangSwitch locale={locale} label={d.language} short={d.languageShort} />
               {nav.headerCta?.label && nav.headerCta.href ? (
                 <Link href={href(locale, nav.headerCta.href)} className="btn btn--small">
