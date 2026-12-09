@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Manrope, Newsreader } from 'next/font/google'
+import { Inter, Space_Grotesk } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
 import React from 'react'
@@ -12,14 +12,8 @@ import { graph, personSchema, websiteSchema } from '@/lib/jsonld'
 
 import '../styles.css'
 
-const display = Newsreader({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
-  variable: '--font-display',
-  display: 'swap',
-})
-const body = Manrope({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
+const display = Space_Grotesk({ subsets: ['latin'], weight: ['500', '700'], variable: '--font-display', display: 'swap' })
+const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
 
 export const revalidate = 3600
 export const dynamicParams = true
