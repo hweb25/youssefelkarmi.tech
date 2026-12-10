@@ -180,7 +180,7 @@ export default async function Home({ params }: Props) {
             <span className="portrait__blob" aria-hidden="true" />
             <div className="portrait__img">
               {portrait ? (
-                <Img media={portrait} size="card" priority sizes="(max-width: 900px) 80vw, 440px" />
+                <Img media={portrait} priority sizes="(max-width: 900px) 80vw, 440px" />
               ) : (
                 <span className="portrait__mono" aria-hidden="true">
                   YK
@@ -252,7 +252,7 @@ export default async function Home({ params }: Props) {
           <div className="about-teaser__media">
             <div className="about-teaser__frame">
               {aboutImg ? (
-                <Img media={aboutImg} size="card" sizes="(max-width: 860px) 90vw, 480px" />
+                <Img media={aboutImg} sizes="(max-width: 860px) 90vw, 480px" />
               ) : (
                 <span className="portrait__mono" aria-hidden="true">
                   YK

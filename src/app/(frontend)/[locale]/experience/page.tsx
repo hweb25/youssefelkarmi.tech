@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 const monthYear = (iso: string | null | undefined, locale: Locale) =>
-  iso ? new Intl.DateTimeFormat(locale === 'es' ? 'es-MX' : 'en-US', { month: 'short', year: 'numeric' }).format(new Date(iso)) : ''
+  iso ? new Intl.DateTimeFormat(locale === 'es' ? 'es-MX' : 'en-US', { year: 'numeric', timeZone: 'UTC' }).format(new Date(iso)) : ''
 
 export default async function Experience({ params }: Props) {
   const { locale } = await params

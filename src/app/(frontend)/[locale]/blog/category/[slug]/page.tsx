@@ -5,6 +5,7 @@ import { Breadcrumbs, JsonLd, PostCard, SectionHead } from '@/components/ui'
 import { getCategories, getCategory, getPosts } from '@/lib/data'
 import { href, isLocale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph } from '@/lib/jsonld'
+import { PROJECTS_BY_CATEGORY } from '@/lib/projects'
 import { buildMetadata } from '@/lib/seo'
 
 export const revalidate = 3600
@@ -31,6 +32,7 @@ export default async function CategoryPage({ params }: Props) {
   if (!cat) notFound()
   const d = t(locale)
   const [posts, cats] = await Promise.all([getPosts(locale, { limit: 100, category: cat.id }), getCategories(locale)])
+  const projects = PROJECTS_BY_CATEGORY[slug] ?? []
   const crumbs = [
     { name: d.home, url: href(locale, '/') },
     { name: d.blogTitle, url: href(locale, '/blog') },
@@ -38,7 +40,7 @@ export default async function CategoryPage({ params }: Props) {
   ]
   return (
     <div className="wrap">
-      <div className="page-head page-head--indigo">
+      <div className="page-head">
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={cat.title} intro={cat.description} />
       </div>
@@ -56,6 +58,28 @@ export default async function CategoryPage({ params }: Props) {
           ))}
         </ul>
       </nav>
+      {projects.length ? (
+        <section className="projects" aria-labelledby="projects-title">
+          <h2 id="projects-title">{locale === 'es' ? 'Proyectos en los que he trabajado' : "Projects I've worked on"}</h2>
+          <ul className="projects__list">
+            {projects.map((pr) => (
+              <li key={pr.name} className="project">
+                <h3>
+                  {pr.url ? (
+                    <a href={pr.url} target="_blank" rel="noopener">
+                      {pr.name}
+                    </a>
+                  ) : (
+                    pr.name
+                  )}
+                </h3>
+                <p className="project__role">{pr.role[locale]}</p>
+                <p className="project__note">{pr.note[locale]}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       {posts.docs.length ? (
         <div className="grid">
           {posts.docs.map((p, i) => (

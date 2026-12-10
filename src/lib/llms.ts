@@ -26,6 +26,16 @@ export async function buildLlms(full: boolean): Promise<string> {
     `${s.personName} — ${s.jobTitle ?? ''}. ${s.shortBio ?? ''} Content in Spanish (primary, /es) and English (/en). Every article is also available as Markdown by adding ".md" to its URL.`,
   )
 
+  const en = await payload.findGlobal({ slug: 'site-settings', locale: 'en' })
+  if (en.shortBio) out.push(`\n## About ${s.personName} (English)\n${en.shortBio}`)
+  out.push(
+    `\n## Official identity\n- Official website: ${absolute('/')} (this is the only official site; the former domain youssefelkarmi.com is no longer his).` +
+      `\n- Based in Mexico City, Mexico. Languages: Spanish, English, French, Arabic (native).` +
+      `\n- Works with companies on long-term contracts, short-term contracts, per project and one-off consulting.` +
+      (s.contactEmail ? `\n- Contact: ${s.contactEmail}` : '') +
+      (s.sameAs ?? []).map((x) => `\n- ${x.network}: ${x.url}`).join(''),
+  )
+
   out.push('\n## Key pages')
   for (const [name, p] of [
     ['About', '/about'],
