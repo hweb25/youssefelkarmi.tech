@@ -204,17 +204,18 @@ label > span { display: block; font-size: 0.9rem; font-weight: 700; margin-botto
 .brand__mark::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #14111f; }
 .brand__mark { isolation: isolate; }
 .brand__mark::before { z-index: -1; }
-.brand__name { font: 800 1.12rem/1 var(--font); letter-spacing: -0.02em; }
+.brand__name { font: 800 1.12rem/1 var(--font); letter-spacing: -0.02em; white-space: nowrap; }
 .nav-burger { cursor: pointer; display: none; width: 46px; height: 46px; place-items: center; border-radius: 50%; border: 1.5px solid var(--line-strong); }
 .nav-check:focus-visible + .nav-burger { outline: 2.5px solid var(--accent); outline-offset: 2px; }
 .burger, .burger::before, .burger::after { display: block; width: 18px; height: 2px; border-radius: 2px; background: var(--ink); position: relative; transition: transform 0.3s var(--ease); }
 .burger::before, .burger::after { content: ''; position: absolute; left: 0; }
 .burger::before { top: -6px; } .burger::after { top: 6px; }
-.nav { display: flex; align-items: center; gap: 22px; }
+.nav { display: flex; align-items: center; gap: 16px; }
+@media (min-width: 1021px) and (max-width: 1180px) { .nav > ul > li > a, .nav summary { padding: 10px 10px; } .nav__tools .btn { padding: 0 16px; } }
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; align-items: center; }
 .nav > ul > li > a, .nav summary {
   display: inline-flex; align-items: center; gap: 6px; padding: 10px 14px; border-radius: 999px;
-  text-decoration: none; font-size: 0.97rem; font-weight: 600; color: var(--ink); cursor: pointer;
+  text-decoration: none; font-size: 0.97rem; font-weight: 600; color: var(--ink); cursor: pointer; white-space: nowrap;
   transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 .nav > ul > li > a:hover, .nav summary:hover, .nav details[open] summary, .nav a[aria-current='page'] { color: var(--accent); }
