@@ -7,6 +7,7 @@ import { getGlobal, getSettings, mediaOf } from '@/lib/data'
 import { absolute, href, isLocale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph, personId } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
+import { SERVICE_PAGES, servicePath } from '@/lib/service-pages'
 
 export const revalidate = 3600
 type Props = { params: Promise<{ locale: string }> }
@@ -81,6 +82,16 @@ export default async function About({ params }: Props) {
                 </div>
               </>
             ) : null}
+            <h2 style={{ marginTop: 48 }}>{locale === 'es' ? 'Cómo puedo ayudarte' : 'How I can help'}</h2>
+            <ul>
+              {SERVICE_PAGES.map((sp) => (
+                <li key={sp.cmsSlug}>
+                  <Link href={href(locale, servicePath(locale, sp))}>{sp.copy[locale].title}</Link>
+                  {': '}
+                  {sp.copy[locale].metaDescription}
+                </li>
+              ))}
+            </ul>
             {about.mentions?.length ? (
               <>
                 <h2 style={{ marginTop: 48 }}>{d.mentions}</h2>

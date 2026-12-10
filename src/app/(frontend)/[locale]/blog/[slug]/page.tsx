@@ -9,6 +9,7 @@ import { findRedirect, getPost, getPostLocales, getPosts, getSettings, mediaOf }
 import { absolute, formatDate, href, isLocale, t } from '@/lib/i18n'
 import { articleSchema, breadcrumbSchema, faqSchema, graph } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
+import { serviceForCategory, servicePath } from '@/lib/service-pages'
 
 export const revalidate = 3600
 export const dynamicParams = true
@@ -65,6 +66,7 @@ export default async function PostPage({ params }: Props) {
     { name: post.title, url: href(locale, `/blog/${slug}`) },
   ]
   const photo = mediaOf(settings.photo)
+  const svc = serviceForCategory(cat?.slug)
 
   return (
     <article>
@@ -114,6 +116,19 @@ export default async function PostPage({ params }: Props) {
                 </details>
               ))}
             </section>
+          ) : null}
+
+          {svc ? (
+            <aside className="box service-box">
+              <p className="kicker">{locale === 'es' ? '¿Necesitas ayuda con esto?' : 'Need help with this?'}</p>
+              <p>
+                <Link href={href(locale, servicePath(locale, svc))}>
+                  <strong>{svc.copy[locale].title}</strong>
+                </Link>
+                {': '}
+                {svc.copy[locale].metaDescription}
+              </p>
+            </aside>
           ) : null}
 
           {post.sources?.length ? (

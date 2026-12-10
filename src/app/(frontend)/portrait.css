@@ -79,3 +79,13 @@
 
 /* A lone button right after the page-head title block needs the same gap as .btn-row */
 .page-head .section-head + .btn { margin-top: 28px; }
+
+/* Long-form guide on competitive service pages: readable line length */
+.lp__guide { max-width: 760px; }
+.lp__guide h2:first-child { margin-top: 0; }
+
+/* "Need help with this?" service link at the end of articles */
+.service-box { border-left: 4px solid var(--accent); background: var(--bg-soft); }
+.service-box .kicker { margin: 0 0 6px; }
+.service-box p:last-child { margin: 0; }
+.service-box a { color: var(--accent); }

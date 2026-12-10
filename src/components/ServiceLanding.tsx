@@ -37,7 +37,7 @@ export function ServiceLanding({ locale, service, sub, bookingUrl }: { locale: L
     faq: es ? 'Preguntas frecuentes' : 'Frequently asked questions',
     others: es ? 'Otros servicios' : 'Other services',
     contact: es ? 'Escríbeme' : 'Get in touch',
-    cta: es ? `¿Hablamos de ${c.title.toLowerCase()}?` : `Shall we talk about ${c.title.charAt(0).toLowerCase()}${c.title.slice(1)}?`,
+    cta: c.cta ?? (es ? `¿Hablamos de ${c.title.toLowerCase()}?` : `Shall we talk about ${c.title.charAt(0).toLowerCase()}${c.title.slice(1)}?`),
     ctaText: es ? 'Cuéntame tu reto y te respondo con una propuesta clara.' : 'Tell me about your challenge and I will reply with a clear proposal.',
   }
 
@@ -93,6 +93,19 @@ export function ServiceLanding({ locale, service, sub, bookingUrl }: { locale: L
           ))}
         </ol>
       </section>
+
+      {c.guide?.length ? (
+        <section className="section prose lp__guide">
+          {c.guide.map((g) => (
+            <div key={g.h}>
+              <h2>{g.h}</h2>
+              {g.p.map((x) => (
+                <p key={x.slice(0, 40)}>{x}</p>
+              ))}
+            </div>
+          ))}
+        </section>
+      ) : null}
 
       <section className="lp__proof" aria-labelledby="lp-proof">
         <h2 id="lp-proof">{L.proof}</h2>

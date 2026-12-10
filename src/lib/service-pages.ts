@@ -17,6 +17,10 @@ export type PageCopy = {
   process: { name: string; text: string }[]
   proof: string[]
   faq: Faq[]
+  /** Optional long-form sections (H2 + paragraphs) for pages that target a competitive keyword. */
+  guide?: { h: string; p: string[] }[]
+  /** Closing call-to-action heading; defaults to "¿Hablamos de …?". */
+  cta?: string
 }
 export type SubService = { slug: L; copy: L<PageCopy> }
 export type ServicePage = { slug: L; cmsSlug: string; copy: L<PageCopy>; subs: SubService[] }
@@ -327,11 +331,12 @@ export const SERVICE_PAGES: ServicePage[] = [
     cmsSlug: 'seo-y-geo',
     copy: P(
       {
-        title: 'Consultor SEO y GEO en México',
-        metaTitle: 'Consultor SEO y GEO (SEO para IA) en México | Youssef El Karmi',
-        metaDescription: 'Consultor SEO con 12+ años: SEO técnico, contenido y GEO para aparecer en Google, AI Overviews, ChatGPT y Perplexity. +40% de tráfico orgánico demostrado.',
-        keywords: ['consultor SEO', 'consultor SEO México', 'GEO', 'SEO para inteligencia artificial', 'posicionamiento en ChatGPT', 'auditoría SEO', 'SEO técnico'],
-        answer: 'Youssef El Karmi es consultor SEO y GEO en Ciudad de México con más de 12 años de experiencia. Optimiza sitios para Google y para motores de respuesta con IA como Google AI Overviews, ChatGPT y Perplexity, con resultados como +40% de tráfico orgánico y top 5 para 72 palabras clave.',
+        title: 'Consultor SEO en México',
+        metaTitle: 'SEO en México: consultor SEO y GEO | Youssef El Karmi',
+        metaDescription: 'Consultor SEO en México con 12+ años: SEO técnico, contenido y GEO para posicionar tu empresa en Google, AI Overviews y ChatGPT. +40% de tráfico orgánico.',
+        keywords: ['SEO México', 'SEO en México', 'consultor SEO México', 'consultor SEO', 'posicionamiento web México', 'posicionamiento SEO México', 'agencia SEO México', 'SEO Ciudad de México', 'GEO', 'auditoría SEO'],
+        answer: 'Youssef El Karmi es consultor SEO en México, con base en Ciudad de México y más de 12 años de experiencia. Posiciona sitios de empresas mexicanas e internacionales en Google y en motores de respuesta con IA como Google AI Overviews, ChatGPT y Perplexity, con resultados como +40% de tráfico orgánico y top 5 para 72 palabras clave.',
+        cta: '¿Hablamos del SEO de tu empresa?',
         forWho: ['Tiendas en línea que dependen del tráfico orgánico.', 'Marcas que no aparecen cuando la gente pregunta a ChatGPT o a Google.', 'Equipos con problemas de rastreo, indexación o velocidad.'],
         deliverables: ['Auditoría técnica priorizada', 'Investigación de palabras clave e intención', 'Estrategia de contenido y enlazado interno', 'Schema JSON-LD y optimización para IA (GEO)', 'Reportes en GA4, Search Console y Looker Studio'],
         process: [
@@ -346,13 +351,54 @@ export const SERVICE_PAGES: ServicePage[] = [
           { q: '¿En cuánto tiempo se ven resultados de SEO?', a: 'Los arreglos técnicos pueden notarse en semanas; el crecimiento orgánico sólido suele tomar de tres a seis meses.' },
           { q: '¿Qué herramientas usas?', a: 'Google Search Console, GA4, Semrush, Ahrefs, Screaming Frog, Moz y Looker Studio.' },
           { q: '¿Haces SEO en varios idiomas?', a: 'Sí, en español, inglés, francés y árabe, con hreflang para SEO internacional.' },
+          { q: '¿Trabajas con empresas fuera de la Ciudad de México?', a: 'Sí. Vivo en Ciudad de México y trabajo en remoto con empresas de todo el país, como Guadalajara, Monterrey o Querétaro, y también de Estados Unidos y Latinoamérica.' },
+          { q: '¿Es mejor contratar un consultor SEO o una agencia SEO en México?', a: 'Depende de tu equipo. Un consultor te da trato directo con quien hace el trabajo y se integra a tu backlog; una agencia aporta más manos para producir contenido o enlaces a gran escala. Muchas empresas combinan ambos.' },
+          { q: '¿Cuánto cuesta el SEO en México?', a: 'Depende del tamaño del sitio, la competencia de tu sector y si necesitas solo estrategia o también ejecución. Trabajo por contrato, por proyecto o por sesión, con el alcance y el precio acordados antes de empezar.' },
+          { q: '¿Garantizas el primer lugar en Google?', a: 'No. Nadie controla el algoritmo de Google y quien garantiza posiciones no está siendo honesto. Lo que sí comprometo es un plan priorizado, cambios publicados y métricas claras de avance.' },
+        ],
+        guide: [
+          {
+            h: 'SEO en México: qué funciona hoy',
+            p: [
+              'Hacer SEO en México no es traducir una estrategia de Estados Unidos o de España. La gente busca con vocabulario mexicano, compara precios con marketplaces como Mercado Libre y Amazon México, y cada vez más recibe la respuesta directamente de Google AI Overviews o de ChatGPT, sin hacer clic.',
+              'Por eso trabajo el SEO en tres capas: una base técnica sólida para que Google rastree e indexe todo lo importante, contenido que responde a las preguntas reales de tus clientes en español de México, y señales de entidad (datos estructurados, perfiles y menciones) para que los motores con IA entiendan quién eres y te citen.',
+            ],
+          },
+          {
+            h: 'Posicionamiento web para empresas mexicanas',
+            p: [
+              'Con más de 30 clientes como consultor SEO independiente, el patrón se repite: la mayoría de los sitios no pierde posiciones por falta de contenido, sino por problemas técnicos que nadie priorizó, como páginas que no se indexan, URLs duplicadas, sitios lentos en celular o migraciones sin redirecciones.',
+              'Mi trabajo empieza ahí y sigue con una estrategia de palabras clave por intención: qué busca alguien que está listo para comprar o contratar, qué busca quien apenas está investigando y qué páginas de tu sitio deben responder a cada uno.',
+            ],
+          },
+          {
+            h: 'SEO local en Ciudad de México, Guadalajara, Monterrey y el resto del país',
+            p: [
+              'Si tu negocio atiende una ciudad o una zona, el SEO local pesa tanto como el sitio: un perfil de Google Business completo y consistente, páginas de servicio por ubicación cuando tiene sentido, y datos estructurados de negocio local. En el sitio de una joyería de plata en Guadalajara, el schema de producto, negocio local y FAQ coincidió con cerca de 15% más CTR.',
+              'Trabajo desde Ciudad de México en remoto con empresas de todo el país y también con marcas de Estados Unidos que venden en México o al público hispano.',
+            ],
+          },
+          {
+            h: 'SEO para e-commerce y marcas con varios mercados',
+            p: [
+              'En tiendas en línea, el SEO se gana en las categorías y las fichas de producto: filtros que no generen miles de URLs duplicadas, textos de categoría útiles, schema de producto con precio y disponibilidad reales, y migraciones de plataforma sin perder tráfico. En un portafolio de cinco marcas logré +25% de tráfico orgánico y una replataforma sin pérdida duradera de posiciones.',
+              'Si vendes en varios países o idiomas, el hreflang y la estructura de URLs deciden qué versión ve cada mercado. En RIU Hotels trabajé contenido en español, francés y árabe para más de 100 hoteles.',
+            ],
+          },
+          {
+            h: 'Consultor SEO o agencia SEO en México',
+            p: [
+              'Una agencia te da volumen; un consultor te da criterio y continuidad. Como consultor me integro a tu equipo de producto o de marketing, llevo los cambios al backlog de desarrollo y doy seguimiento hasta que se publican. Esa experiencia como Product Owner es la diferencia: las recomendaciones SEO no se quedan en un PDF.',
+            ],
+          },
         ],
       },
       {
-        title: 'SEO and GEO consultant',
-        metaTitle: 'SEO & GEO Consultant (AI Search Optimization) | Youssef El Karmi',
+        title: 'SEO consultant in Mexico',
+        metaTitle: 'SEO Consultant in Mexico: SEO & GEO | Youssef El Karmi',
+        cta: "Let's talk about your SEO",
         metaDescription: 'SEO consultant with 12+ years: technical SEO, content and GEO to rank on Google, AI Overviews, ChatGPT and Perplexity. Proven +40% organic traffic.',
-        keywords: ['SEO consultant', 'GEO consultant', 'generative engine optimization', 'AI search optimization', 'ChatGPT SEO', 'SEO audit', 'technical SEO consultant'],
+        keywords: ['SEO Mexico', 'SEO consultant Mexico', 'SEO consultant', 'Mexico City SEO', 'GEO consultant', 'generative engine optimization', 'AI search optimization', 'ChatGPT SEO', 'SEO audit', 'technical SEO consultant'],
         answer: 'Youssef El Karmi is an SEO and GEO consultant based in Mexico City with 12+ years of experience. He optimizes sites for Google and for AI answer engines such as Google AI Overviews, ChatGPT and Perplexity, with results like +40% organic traffic and top-5 rankings for 72 keywords.',
         forWho: ['Online stores that depend on organic traffic.', 'Brands that do not show up when people ask ChatGPT or Google.', 'Teams with crawling, indexation or speed problems.'],
         deliverables: ['Prioritized technical audit', 'Keyword and intent research', 'Content and internal linking strategy', 'JSON-LD schema and AI optimization (GEO)', 'Reporting in GA4, Search Console and Looker Studio'],
@@ -368,6 +414,23 @@ export const SERVICE_PAGES: ServicePage[] = [
           { q: 'How long does SEO take to work?', a: 'Technical fixes can show in weeks; solid organic growth usually takes three to six months.' },
           { q: 'Which tools do you use?', a: 'Google Search Console, GA4, Semrush, Ahrefs, Screaming Frog, Moz and Looker Studio.' },
           { q: 'Do you do multilingual SEO?', a: 'Yes, in Spanish, English, French and Arabic, with hreflang for international SEO.' },
+          { q: 'Do you work with companies outside Mexico City?', a: 'Yes. I am based in Mexico City and work remotely with companies across Mexico, the United States and Latin America.' },
+          { q: 'Do you guarantee the first position on Google?', a: 'No. Nobody controls Google’s algorithm, and anyone who guarantees rankings is not being honest. What I commit to is a prioritized plan, shipped changes and clear progress metrics.' },
+        ],
+        guide: [
+          {
+            h: 'SEO in Mexico: what works today',
+            p: [
+              'SEO in Mexico is not a translated US or Spain strategy. People search with Mexican vocabulary, compare prices with marketplaces such as Mercado Libre and Amazon Mexico, and increasingly get their answer straight from Google AI Overviews or ChatGPT.',
+              'I work in three layers: a solid technical base so Google crawls and indexes everything important, content that answers your customers’ real questions in Mexican Spanish, and entity signals (structured data, profiles and mentions) so AI engines understand who you are and cite you.',
+            ],
+          },
+          {
+            h: 'For US brands selling in Mexico or to Spanish speakers',
+            p: [
+              'If you sell in both markets, hreflang and URL structure decide which version each audience sees. I have run Spanish, French and Arabic content with hreflang for 100+ RIU hotels, and SEO for a five-brand e-commerce portfolio with +25% organic traffic.',
+            ],
+          },
         ],
       },
     ),
@@ -906,3 +969,14 @@ export const SERVICE_PAGES: ServicePage[] = [
 export const findService = (locale: Locale, slug: string) => SERVICE_PAGES.find((s) => s.slug[locale] === slug)
 export const findSub = (locale: Locale, service: ServicePage, slug: string) => service.subs.find((s) => s.slug[locale] === slug)
 export const servicePath = (locale: Locale, s: ServicePage, sub?: SubService) => `/services/${s.slug[locale]}${sub ? `/${sub.slug[locale]}` : ''}`
+
+/** Which service a blog category leads to (internal links from articles). */
+const SERVICE_BY_CATEGORY: Record<string, string> = {
+  'product-management': 'consultoria-de-producto',
+  ecommerce: 'ecommerce-y-crm',
+  'crm-lealtad': 'ecommerce-y-crm',
+  'seo-geo': 'seo-y-geo',
+  'ia-para-negocios': 'web-y-software',
+}
+export const serviceForCategory = (slug?: string | null) =>
+  slug ? SERVICE_PAGES.find((p) => p.cmsSlug === SERVICE_BY_CATEGORY[slug]) : undefined
