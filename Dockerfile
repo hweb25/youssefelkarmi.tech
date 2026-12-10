@@ -24,7 +24,7 @@ ENV PAYLOAD_SECRET=build-time-placeholder \
     DATABASE_URL=postgres://build:build@localhost:5432/build \
     NEXT_PUBLIC_SERVER_URL=$NEXT_PUBLIC_SERVER_URL \
     NEXT_PUBLIC_TURNSTILE_SITE_KEY=$NEXT_PUBLIC_TURNSTILE_SITE_KEY
-RUN pnpm run build
+RUN node scripts/write-version.mjs && pnpm run build
 
 # 3) Runtime: only the standalone server, no dev deps
 FROM base AS runner

@@ -51,3 +51,6 @@ node_modules/
 
 # pnpm cache
 /.pnpm-store
+
+# written at build time
+public/version.json
