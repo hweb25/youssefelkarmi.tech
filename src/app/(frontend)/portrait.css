@@ -89,3 +89,20 @@
 .service-box .kicker { margin: 0 0 6px; }
 .service-box p:last-child { margin: 0; }
 .service-box a { color: var(--accent); }
+
+/* Brand logo strip: one tone at rest (fits the palette), true colours on hover */
+.proof { gap: 26px 48px; }
+.proof .brand-logo { width: auto; max-width: 168px; object-fit: contain; filter: grayscale(1) contrast(1.15); opacity: 0.62; transition: opacity 0.3s, filter 0.3s; }
+.proof .brand-logo:hover { filter: none; opacity: 1; }
+.proof .brand-logo--solid, .proof .brand-logo--solid:hover { filter: brightness(0); opacity: 0.62; }
+.proof .brand-logo--flat { mix-blend-mode: multiply; }
+.proof .brand-word { font-size: 0.98rem; font-weight: 700; letter-spacing: 0.01em; text-transform: uppercase; color: var(--ink-soft); opacity: 0.75; }
+:root[data-theme='dark'] .proof .brand-logo { filter: grayscale(1) invert(1) brightness(1.2); opacity: 0.7; }
+:root[data-theme='dark'] .proof .brand-logo--solid { filter: brightness(0) invert(1); }
+:root[data-theme='dark'] .proof .brand-logo--flat { mix-blend-mode: screen; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .proof .brand-logo { filter: grayscale(1) invert(1) brightness(1.2); opacity: 0.7; }
+  :root:not([data-theme='light']) .proof .brand-logo--solid { filter: brightness(0) invert(1); }
+  :root:not([data-theme='light']) .proof .brand-logo--flat { mix-blend-mode: screen; }
+}
+@media (max-width: 600px) { .proof { gap: 22px 32px; } .proof .brand-logo { max-width: 132px; } }

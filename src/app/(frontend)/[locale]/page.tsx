@@ -113,6 +113,19 @@ const copy: Record<Locale, Record<string, string>> = {
   },
 }
 
+/** Logos for the "brands I've worked with" strip; brands without a file show as text. Heights balance visual weight. */
+type Logo = { src: string; alt: string; w: number; h: number; solid?: boolean; multiply?: boolean }
+const logo = (src: string, alt: string, ratio: number, h: number, extra: Partial<Logo> = {}): Logo => ({ src, alt, w: Math.round(ratio * h), h, ...extra })
+const BRAND_LOGOS: Record<string, Logo[]> = {
+  'Sephora México': [logo('/logos/sephora.svg', 'Sephora', 1000 / 129.6, 17)],
+  'Danone · Oikos': [logo('/logos/danone.png', 'Danone', 177 / 180, 52, { multiply: true }), logo('/logos/oikos.svg', 'Oikos', 180 / 74, 30, { solid: true })],
+  'Happy Family Organics': [logo('/logos/happy-family.svg', 'Happy Family Organics', 270.49 / 98.73, 36)],
+  "O'Reilly Auto Parts": [logo('/logos/oreilly.svg', "O'Reilly Auto Parts", 289 / 62, 30)],
+  'Balfour & Co.': [logo('/logos/balfour.png', 'Balfour & Co.', 185 / 40, 26, { solid: true })],
+  'RIU Hotels & Resorts': [logo('/logos/riu.svg', 'RIU Hotels & Resorts', 117 / 49, 24)],
+  Avira: [logo('/logos/avira.svg', 'Avira', 141 / 45.667, 28)],
+}
+
 export default async function Home({ params }: Props) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
@@ -226,7 +239,28 @@ export default async function Home({ params }: Props) {
         <div className="proof">
           {home.proof?.length
             ? home.proof.map((p) => (mediaOf(p.logo) ? <Img key={p.id} media={p.logo} sizes="140px" /> : <span key={p.id}>{p.label}</span>))
-            : h.brands.map((b) => <span key={b}>{b}</span>)}
+            : h.brands.map((b) =>
+                BRAND_LOGOS[b] ? (
+                  BRAND_LOGOS[b].map((l) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={l.src}
+                      className={`brand-logo${l.solid ? ' brand-logo--solid' : ''}${l.multiply ? ' brand-logo--flat' : ''}`}
+                      src={l.src}
+                      alt={l.alt}
+                      width={l.w}
+                      height={l.h}
+                      style={{ height: l.h }}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ))
+                ) : (
+                  <span key={b} className="brand-word">
+                    {b}
+                  </span>
+                ),
+              )}
         </div>
         <ul className="lp__modes" style={{ marginTop: 'clamp(32px, 5vw, 56px)' }}>
           {h.stats.map((st) => (
