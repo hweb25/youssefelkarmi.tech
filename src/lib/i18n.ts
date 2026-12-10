@@ -25,7 +25,8 @@ export function href(locale: Locale, path = '/'): string {
 }
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'https://youssefelkarmi.tech').replace(/\/$/, '')
-export const absolute = (path: string) => `${siteUrl}${path}`
+/** Absolute URL on this site; URLs that already carry a scheme are returned unchanged. */
+export const absolute = (path: string) => (/^https?:\/\//.test(path) ? path : `${siteUrl}${path}`)
 
 const dict = {
   es: {
