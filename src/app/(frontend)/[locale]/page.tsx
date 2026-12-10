@@ -174,6 +174,9 @@ export default async function Home({ params }: Props) {
                 })}
               </ul>
             ) : null}
+            <div>
+              <a className="scroll-hint" href="#specialties" aria-label={c.topicsTitle} />
+            </div>
           </div>
           <div className="portrait">
             <span className="portrait__ring" aria-hidden="true" />
@@ -208,7 +211,7 @@ export default async function Home({ params }: Props) {
       ) : null}
 
       {pillars.length ? (
-        <section className="section section--soft">
+        <section className="section section--soft" id="specialties">
           <div className="wrap">
             <header className="sec-head">
               <p className="kicker">{c.topicsKicker}</p>
