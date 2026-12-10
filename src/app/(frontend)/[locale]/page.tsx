@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { Img, PostCard } from '@/components/ui'
+import { Img, JsonLd, PostCard } from '@/components/ui'
 import type { Category, Service } from '@/payload-types'
 import { getGlobal, getPayloadClient, getPosts, getSettings, mediaOf } from '@/lib/data'
 import { href, isLocale, t, type Locale } from '@/lib/i18n'
 import { buildMetadata } from '@/lib/seo'
-import { SERVICE_PAGES, servicePath } from '@/lib/service-pages'
+import { HOME } from '@/lib/home-content'
+import { ENGAGEMENT, SERVICE_PAGES, servicePath } from '@/lib/service-pages'
 
 export const revalidate = 3600
 
@@ -117,13 +118,15 @@ export default async function Home({ params }: Props) {
   if (!isLocale(locale)) notFound()
   const d = t(locale)
   const c = copy[locale]
+  const h = HOME[locale]
+  const modes = ENGAGEMENT[locale]
   const payload = await getPayloadClient()
   const [home, about, posts, settings, svcRes] = await Promise.all([
     getGlobal('home-page', locale),
     getGlobal('about-page', locale),
     getPosts(locale, { limit: 3 }),
     getSettings(locale),
-    payload.find({ collection: 'services', locale, where: { _status: { equals: 'published' } }, sort: 'order', limit: 3, depth: 0 }),
+    payload.find({ collection: 'services', locale, where: { _status: { equals: 'published' } }, sort: 'order', limit: 4, depth: 0 }),
   ])
   const services = svcRes.docs as Service[]
   const booking = settings.bookingUrl || href(locale, '/contact')
@@ -141,6 +144,9 @@ export default async function Home({ params }: Props) {
       <section className="intro bloom">
         <div className="wrap intro__grid">
           <div>
+            <p className="kicker">
+              {h.availability} · {h.location}
+            </p>
             <p className="intro__hello">{c.hello}</p>
             <h1>{name}</h1>
             <p className="intro__role">
@@ -148,6 +154,11 @@ export default async function Home({ params }: Props) {
               <span className="c1">{bubbles[3]}</span>
             </p>
             {home.heroText ? <p className="lead">{home.heroText}</p> : null}
+            <ul className="tags" aria-label={locale === 'es' ? 'Sectores' : 'Industries'}>
+              {h.focus.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
             <div className="btn-row">
               {primary ? (
                 <Link className="btn btn--primary" href={href(locale, primary.href!)}>
@@ -211,13 +222,24 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
-      {home.proof?.length ? (
-        <div className="wrap" style={{ paddingBottom: 'clamp(40px, 6vw, 72px)' }}>
-          <div className="proof">
-            {home.proof.map((p) => (mediaOf(p.logo) ? <Img key={p.id} media={p.logo} sizes="140px" /> : <span key={p.id}>{p.label}</span>))}
-          </div>
+      <div className="wrap" style={{ paddingBottom: 'clamp(40px, 6vw, 72px)' }}>
+        <p className="kicker" style={{ textAlign: 'center' }}>
+          {h.brandsTitle}
+        </p>
+        <div className="proof">
+          {home.proof?.length
+            ? home.proof.map((p) => (mediaOf(p.logo) ? <Img key={p.id} media={p.logo} sizes="140px" /> : <span key={p.id}>{p.label}</span>))
+            : h.brands.map((b) => <span key={b}>{b}</span>)}
         </div>
-      ) : null}
+        <ul className="lp__modes" style={{ marginTop: 'clamp(32px, 5vw, 56px)' }}>
+          {h.stats.map((st) => (
+            <li key={st.label}>
+              <strong style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', lineHeight: 1.1, color: 'var(--accent)' }}>{st.num}</strong>
+              <span>{st.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {pillars.length ? (
         <section className="section section--soft" id="specialties">
@@ -295,8 +317,31 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
+      <section className="section section--soft">
+        <div className="wrap">
+          <header className="sec-head">
+            <p className="kicker">{h.toolbox.kicker}</p>
+            <h2>{h.toolbox.title}</h2>
+            <p className="lead">{h.toolbox.text}</p>
+          </header>
+          <div className="pillars reveal">
+            {h.toolbox.groups.map((g, i) => (
+              <div key={g.title} className="pillar">
+                <span className="pillar__num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{g.title}</h3>
+                <ul className="tags" style={{ marginTop: 12 }}>
+                  {g.items.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {services.length ? (
-        <section className="section section--soft">
+        <section className="section">
           <div className="wrap">
             <header className="sec-head">
               <p className="kicker">{c.svcKicker}</p>
@@ -325,8 +370,93 @@ export default async function Home({ params }: Props) {
         </section>
       ) : null}
 
+      <section className="section section--soft">
+        <div className="wrap">
+          <header className="sec-head">
+            <p className="kicker">{h.work.kicker}</p>
+            <h2>{h.work.title}</h2>
+            <p className="lead">{h.work.text}</p>
+          </header>
+          <div className="topics reveal">
+            {h.work.cards.map((w, i) => (
+              <Link key={w.title} href={href(locale, '/experience')} className={`topic tone-${(i % 4) + 1}`}>
+                <p className="kicker" style={{ margin: 0 }}>
+                  {w.meta}
+                </p>
+                <h3>{w.title}</h3>
+                <p>{w.text}</p>
+              </Link>
+            ))}
+          </div>
+          <p style={{ textAlign: 'center', margin: '44px 0 0' }}>
+            <Link className="btn" href={href(locale, '/experience')}>
+              {h.work.cta} <Arrow />
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <header className="sec-head">
+            <p className="kicker">{h.process.kicker}</p>
+            <h2>{h.process.title}</h2>
+            <p className="lead">{h.process.text}</p>
+          </header>
+          <ol className="lp__steps reveal">
+            {h.process.steps.map((st, i) => (
+              <li key={st.title}>
+                <span className="lp__num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section section--soft">
+        <div className="wrap">
+          <header className="sec-head">
+            <p className="kicker">{h.models.kicker}</p>
+            <h2>{h.models.title}</h2>
+            <p className="lead">{h.models.text}</p>
+          </header>
+          <ul className="lp__modes reveal">
+            {modes.items.map((m) => (
+              <li key={m.name}>
+                <strong>{m.name}</strong>
+                <span>{m.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="lp__proof reveal">
+            <p className="kicker" style={{ color: '#8b85ff' }}>
+              {h.site.kicker}
+            </p>
+            <h2>{h.site.title}</h2>
+            <p style={{ color: 'color-mix(in srgb, #fafaf9 80%, transparent)', maxWidth: 680 }}>{h.site.text}</p>
+            <ul>
+              {h.site.items.map((it) => (
+                <li key={it}>{it}</li>
+              ))}
+            </ul>
+            <p className="meta">
+              <Link href={href(locale, '/contact')}>
+                {h.site.cta} <Arrow />
+              </Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
       {posts.docs.length ? (
-        <section className="section">
+        <section className="section section--soft">
           <div className="wrap">
             <header className="sec-head">
               <p className="kicker">{c.blogKicker}</p>
@@ -345,6 +475,29 @@ export default async function Home({ params }: Props) {
           </div>
         </section>
       ) : null}
+
+      <section className="section faq" aria-labelledby="home-faq">
+        <div className="wrap" style={{ maxWidth: 860 }}>
+          <header className="sec-head">
+            <p className="kicker">{h.faq.kicker}</p>
+            <h2 id="home-faq">{h.faq.title}</h2>
+            <p className="lead">{h.faq.text}</p>
+          </header>
+          {h.faq.items.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: h.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        }}
+      />
 
       <section className="section section--last">
         <div className="wrap">
