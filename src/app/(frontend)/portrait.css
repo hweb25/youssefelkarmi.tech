@@ -105,4 +105,59 @@
   :root:not([data-theme='light']) .proof .brand-logo--solid { filter: brightness(0) invert(1); }
   :root:not([data-theme='light']) .proof .brand-logo--flat { mix-blend-mode: screen; }
 }
-@media (max-width: 600px) { .proof { gap: 22px 32px; } .proof .brand-logo { max-width: 132px; } }
+@media (max-width: 600px) { .proof { gap: 10px 28px; } .proof .brand-logo { max-width: 132px; } }
+.proof .brand-link { display: inline-flex; align-items: center; min-height: 44px; border-radius: 10px; text-decoration: none; }
+.proof .brand-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.proof a.brand-word:hover { color: var(--ink); opacity: 1; }
+
+/* Section illustrations (SectionArt): palette-only, follow light/dark mode */
+.art__frame svg { display: block; width: 100%; height: 100%; }
+.art .art-bg { fill: color-mix(in srgb, var(--accent) 7%, var(--paper)); }
+.art .art-ink { fill: var(--ink); }
+.art .art-acc { fill: var(--accent); }
+.art .art-paper { fill: var(--paper); }
+.art .art-soft { fill: var(--accent); opacity: 0.16; }
+.art .art-faint { fill: var(--ink); opacity: 0.14; }
+.art .art-stroke { stroke: var(--ink); stroke-width: 3; }
+.art .art-stroke-thick { stroke: var(--ink); stroke-width: 14; }
+.art .art-line { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.art .art-line-paper { fill: none; stroke: var(--paper); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.art .portrait__img { box-shadow: var(--shadow); }
+
+/* ---------- Mobile pass (most visitors are on phones) ---------- */
+.toc--mobile { display: none; }
+@media (max-width: 900px) {
+  /* Article: collapsible table of contents instead of a full screen of links */
+  .article-aside { display: none; }
+  .toc--mobile { display: block; margin: 0 0 24px; padding: 4px 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+  .toc--mobile summary { cursor: pointer; list-style: none; padding: 12px 0; font-weight: 700; display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+  .toc--mobile summary::-webkit-details-marker { display: none; }
+  .toc--mobile summary::after { content: '+'; color: var(--accent); font-size: 1.3rem; line-height: 1; }
+  .toc--mobile[open] summary::after { content: '−'; }
+  .toc--mobile ol { margin: 0 0 12px; }
+
+  /* Section illustrations: a short banner instead of a full-screen arch */
+  .page-head--art .art { width: 100%; max-width: 560px; justify-self: stretch; order: 0; }
+  .page-head--art .art .portrait__blob { display: none; }
+  .page-head--art .art .portrait__img { aspect-ratio: 16 / 7; border-radius: 22px; }
+}
+@media (max-width: 600px) {
+  /* Long breadcrumbs: keep one line, cut the current page title */
+  .crumbs ol { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; margin-bottom: 18px; font-size: 0.84rem; }
+  .crumbs li { flex-shrink: 0; }
+  .crumbs li:last-child { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Buttons: full width, comfortable tap targets */
+  .page-head .btn-row, .intro .btn-row { flex-direction: column; align-items: stretch; }
+  .page-head .btn-row .btn, .intro .btn-row .btn { justify-content: center; width: 100%; min-height: 50px; }
+  .page-head .section-head + .btn { width: 100%; justify-content: center; }
+
+  /* Tighter vertical rhythm so more content fits on the first screen */
+  .page-head { padding-top: 28px; padding-bottom: 32px; }
+  .page-head h1 { font-size: clamp(2.1rem, 9vw, 2.6rem); }
+  .page-head--art { gap: 24px; }
+  .page-head--art .art .portrait__img { aspect-ratio: 16 / 8; }
+}
+
+/* Never scroll sideways on phones (clip keeps the sticky header working) */
+html, body { overflow-x: clip; }

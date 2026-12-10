@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { Breadcrumbs, JsonLd, PostCard, SectionHead } from '@/components/ui'
+import { ArtHead, Breadcrumbs, JsonLd, PostCard, SectionHead } from '@/components/ui'
 import { getCategories, getPosts } from '@/lib/data'
 import { href, isLocale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph } from '@/lib/jsonld'
@@ -29,10 +29,10 @@ export default async function Blog({ params }: Props) {
   ]
   return (
     <div className="wrap">
-      <div className="page-head page-head--indigo">
+      <ArtHead art="blog" locale={locale} className="page-head--indigo">
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={d.blogTitle} intro={d.blogIntro} />
-      </div>
+      </ArtHead>
       <nav aria-label={d.categories}>
         <ul className="chips">
           <li>

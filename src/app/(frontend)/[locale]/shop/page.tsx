@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 
 import { LeadMagnetForm, NewsletterForm } from '@/components/Forms'
-import { Breadcrumbs, Img, SectionHead } from '@/components/ui'
+import { ArtHead, Breadcrumbs, Img, SectionHead } from '@/components/ui'
 import type { LeadMagnet } from '@/payload-types'
 import { getPayloadClient } from '@/lib/data'
 import { href, isLocale, t } from '@/lib/i18n'
@@ -27,7 +27,7 @@ export default async function Shop({ params }: Props) {
     .docs as LeadMagnet[]
   return (
     <div className="wrap">
-      <div className="page-head">
+      <ArtHead art="shop" locale={locale}>
         <Breadcrumbs
           items={[
             { name: d.home, url: href(locale, '/') },
@@ -35,7 +35,7 @@ export default async function Shop({ params }: Props) {
           ]}
         />
         <SectionHead as="h1" title={d.shopTitle} intro={d.shopIntro} />
-      </div>
+      </ArtHead>
       <div className="callout">
         <div>
           <h2>{d.shopSoon}</h2>

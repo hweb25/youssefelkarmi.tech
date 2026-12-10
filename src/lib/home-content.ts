@@ -27,7 +27,7 @@ export const HOME: Record<Locale, HomeContent> = {
     location: 'Ciudad de México · Remoto',
     focus: ['Retail y belleza', 'Alimentos y consumo', 'Autopartes', 'Joyería personalizada', 'Hotelería', 'Legal tech'],
     brandsTitle: 'Marcas y equipos con los que he trabajado',
-    brands: ['Sephora México', 'Danone · Oikos', 'Happy Family Organics', "O'Reilly Auto Parts", 'Balfour & Co.', "Molly's Custom Silver", 'RIU Hotels & Resorts', 'Avira', 'Farahi Law Firm'],
+    brands: ['Sephora México', 'Zara', 'Mango', 'Danone · Oikos', 'Happy Family Organics', "O'Reilly Auto Parts", 'Balfour & Co.', 'GradImages', "Molly's Custom Silver", 'Smith Silver', 'RIU Hotels & Resorts', 'Avira', 'Farahi Law Firm'],
     stats: [
       { num: '12+', label: 'años en producto, e-commerce y SEO' },
       { num: '10 M USD+', label: 'en ingresos digitales anuales gestionados (5 marcas)' },
@@ -110,7 +110,7 @@ export const HOME: Record<Locale, HomeContent> = {
     location: 'Mexico City · Remote',
     focus: ['Retail & beauty', 'Food & CPG', 'Auto parts', 'Personalised jewellery', 'Hospitality', 'Legal tech'],
     brandsTitle: "Brands and teams I've worked with",
-    brands: ['Sephora México', 'Danone · Oikos', 'Happy Family Organics', "O'Reilly Auto Parts", 'Balfour & Co.', "Molly's Custom Silver", 'RIU Hotels & Resorts', 'Avira', 'Farahi Law Firm'],
+    brands: ['Sephora México', 'Zara', 'Mango', 'Danone · Oikos', 'Happy Family Organics', "O'Reilly Auto Parts", 'Balfour & Co.', 'GradImages', "Molly's Custom Silver", 'Smith Silver', 'RIU Hotels & Resorts', 'Avira', 'Farahi Law Firm'],
     stats: [
       { num: '12+', label: 'years in product, e-commerce and SEO' },
       { num: '$10M+', label: 'in annual digital revenue managed (5 brands)' },

@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { Breadcrumbs, JsonLd, PostCard, SectionHead } from '@/components/ui'
+import type { ArtKind } from '@/components/SectionArt'
+import { ArtHead, Breadcrumbs, JsonLd, PostCard, SectionHead } from '@/components/ui'
 import { getCategories, getCategory, getPosts } from '@/lib/data'
 import { href, isLocale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph } from '@/lib/jsonld'
@@ -26,6 +27,14 @@ export async function generateMetadata({ params }: Props) {
   })
 }
 
+const CATEGORY_ART: Record<string, ArtKind> = {
+  'product-management': 'product',
+  ecommerce: 'ecommerce',
+  'crm-lealtad': 'ecommerce',
+  'seo-geo': 'seo',
+  'ia-para-negocios': 'web',
+}
+
 /** Category = pillar hub that links to every cluster post in the topic. */
 export default async function CategoryPage({ params }: Props) {
   const { locale, slug } = await params
@@ -42,10 +51,10 @@ export default async function CategoryPage({ params }: Props) {
   ]
   return (
     <div className="wrap">
-      <div className="page-head">
+      <ArtHead art={CATEGORY_ART[cat.slug ?? ''] ?? 'blog'} locale={locale}>
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={cat.title} intro={cat.description} />
-      </div>
+      </ArtHead>
       <nav aria-label={d.categories}>
         <ul className="chips">
           <li>

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { Breadcrumbs, JsonLd, PhotoHead, SectionHead } from '@/components/ui'
+import { Breadcrumbs, JsonLd, ArtHead, SectionHead } from '@/components/ui'
 import type { Service } from '@/payload-types'
 import { getPayloadClient, getSettings } from '@/lib/data'
 import { absolute, href, isLocale, t } from '@/lib/i18n'
@@ -37,7 +37,7 @@ export default async function Services({ params }: Props) {
   ]
   return (
     <div className="wrap">
-      <PhotoHead photo={settings.photo}>
+      <ArtHead art="services" locale={locale}>
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={d.servicesTitle} intro={d.servicesIntro} />
         <div className="btn-row">
@@ -50,7 +50,7 @@ export default async function Services({ params }: Props) {
             </a>
           ) : null}
         </div>
-      </PhotoHead>
+      </ArtHead>
       <div className="services">
         {services.map((s) => (
           <article key={s.id} className="service" id={s.slug ?? undefined}>

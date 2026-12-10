@@ -1,9 +1,17 @@
 import Link from 'next/link'
 
-import { Breadcrumbs, JsonLd } from '@/components/ui'
+import type { ArtKind } from '@/components/SectionArt'
+import { ArtHead, Breadcrumbs, JsonLd } from '@/components/ui'
 import { absolute, href, type Locale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph, personId } from '@/lib/jsonld'
 import { ENGAGEMENT, SERVICE_PAGES, servicePath, type ServicePage, type SubService } from '@/lib/service-pages'
+
+const SERVICE_ART: Record<string, ArtKind> = {
+  'consultoria-de-producto': 'product',
+  'seo-y-geo': 'seo',
+  'ecommerce-y-crm': 'ecommerce',
+  'web-y-software': 'web',
+}
 
 const Arrow = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -43,7 +51,7 @@ export function ServiceLanding({ locale, service, sub, bookingUrl }: { locale: L
 
   return (
     <div className="wrap">
-      <div className="page-head">
+      <ArtHead art={SERVICE_ART[service.cmsSlug] ?? 'services'} locale={locale}>
         <Breadcrumbs items={crumbs} />
         <header className="section-head">
           <h1>{c.title}</h1>
@@ -57,7 +65,7 @@ export function ServiceLanding({ locale, service, sub, bookingUrl }: { locale: L
             {L.contact}
           </Link>
         </div>
-      </div>
+      </ArtHead>
 
       <div className="lp">
         <section className="lp__block" aria-labelledby="lp-who">

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import type { Category, Post } from '@/payload-types'
 import { formatDate, href, type Dict, type Locale } from '@/lib/i18n'
 import { mediaOf } from '@/lib/data'
+import { type ArtKind, SectionArt } from '@/components/SectionArt'
 
 export function Img({
   media,
@@ -116,6 +117,16 @@ export function PhotoHead({
           </div>
         </div>
       ) : null}
+    </div>
+  )
+}
+
+/** Page header with a section illustration on the right (the owner's photo is kept for Home and About). */
+export function ArtHead({ art, locale, className, children }: { art: ArtKind; locale: Locale; className?: string; children: React.ReactNode }) {
+  return (
+    <div className={['page-head', className, 'page-head--photo page-head--art'].filter(Boolean).join(' ')}>
+      <div>{children}</div>
+      <SectionArt kind={art} locale={locale} />
     </div>
   )
 }

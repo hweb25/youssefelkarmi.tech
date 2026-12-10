@@ -91,6 +91,18 @@ export default async function PostPage({ params }: Props) {
 
       <div className="wrap article-layout">
         <div>
+          {headings.length > 1 ? (
+            <details className="toc toc--mobile">
+              <summary>{d.toc}</summary>
+              <ol>
+                {headings.map((h) => (
+                  <li key={h.id} className={h.level === 3 ? 'lvl3' : undefined}>
+                    <a href={`#${h.id}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          ) : null}
           {post.excerpt ? <p className="answer">{post.excerpt}</p> : null}
 
           {post.keyTakeaways?.length ? (
