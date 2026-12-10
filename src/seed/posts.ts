@@ -1,0 +1,769 @@
+import type { Payload } from 'payload'
+
+import { richText } from './richtext'
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+/**
+ * Starter articles (two per topic), written from Youssef's own CV facts.
+ * Created once each, by slug: an article that already exists (published, draft or
+ * edited in the admin) is never touched again, so editing or deleting one is safe.
+ */
+type Lang = {
+  title: string
+  excerpt: string
+  keyword: string
+  body: string[]
+  takeaways: string[]
+  faq: [string, string][]
+}
+type Article = { slug: string; category: string; date: string; es: Lang; en: Lang }
+
+const ARTICLES: Article[] = [
+  // ---------------------------------------------------------------- Product Management
+  {
+    slug: 'como-escribir-un-brd-que-tu-equipo-si-use',
+    category: 'product-management',
+    date: '2026-11-17T15:00:00.000Z',
+    es: {
+      title: 'Cómo escribir un BRD que tu equipo de desarrollo sí use',
+      excerpt: 'Un documento de requisitos de negocio útil es corto, verificable y vive junto al backlog. Esta es la estructura que uso en proyectos de e-commerce y ERP.',
+      keyword: 'cómo escribir un BRD',
+      body: [
+        'Un BRD (Business Requirements Document) no existe para archivarse. Existe para que negocio, diseño y desarrollo tomen las mismas decisiones sin repetir la misma reunión tres veces. En proyectos de e-commerce y de implementación de ERP he visto el mismo patrón: el BRD largo se aprueba y nadie lo vuelve a abrir; el BRD corto y verificable se consulta cada sprint.',
+        '## 1. Empieza por el problema, no por la solución',
+        'La primera sección debe responder tres preguntas en pocas líneas: qué problema de negocio resolvemos, para quién y cómo sabremos que funcionó. Si no puedes escribir la métrica de éxito, el proyecto todavía no está listo para requisitos.',
+        '## 2. Alcance: lo que entra y lo que no',
+        'Una lista explícita de "fuera de alcance" ahorra más discusiones que cualquier otra sección. Cuando trabajé como analista en la implementación de Microsoft Dynamics ERP, dejar por escrito qué integraciones quedaban para una segunda fase evitó semanas de cambios de último minuto.',
+        '## 3. Requisitos que se puedan probar',
+        'Cada requisito debe poder convertirse en un criterio de aceptación. "El catálogo debe ser rápido" no se puede probar; "la búsqueda por número VIN devuelve resultados en menos de dos segundos" sí. Numera los requisitos para poder enlazarlos desde las historias de usuario.',
+        '## 4. Reglas de negocio y datos',
+        'Las reglas (precios, impuestos, disponibilidad, permisos) y las fuentes de datos son donde más se equivocan los equipos. Una tabla sencilla con regla, ejemplo y sistema responsable vale más que tres páginas de texto.',
+        '## 5. Del BRD al backlog',
+        'El BRD describe el qué y el porqué; el backlog, el cómo y el cuándo. Yo enlazo cada épica del backlog a los requisitos que cubre y priorizo con MoSCoW o RICE. Así, cuando cambia una prioridad, sabemos qué requisito se mueve con ella.',
+        '## 6. Mantenlo vivo',
+        'Versiona el documento, registra quién aprobó cada cambio y revísalo al cerrar cada fase. Un BRD que refleja la realidad es la mejor herramienta de alineación que tiene un Product Owner.',
+      ],
+      takeaways: [
+        'Define la métrica de éxito antes de escribir requisitos.',
+        'Incluye una lista explícita de lo que queda fuera de alcance.',
+        'Cada requisito debe poder convertirse en un criterio de aceptación.',
+        'Enlaza las épicas del backlog con los requisitos que cubren.',
+      ],
+      faq: [
+        ['¿Qué diferencia hay entre un BRD y un SDD?', 'El BRD describe qué necesita el negocio y por qué. El SDD (documento de diseño de software) describe cómo lo construirá el equipo técnico: arquitectura, integraciones y modelos de datos.'],
+        ['¿Qué tan largo debe ser un BRD?', 'Lo suficiente para que cada requisito sea verificable. En la mayoría de los proyectos de e-commerce bastan entre 6 y 15 páginas; lo importante es que se consulte, no que sea extenso.'],
+        ['¿Un equipo ágil necesita BRD?', 'Sí, en versión ligera. Sirve como fuente de verdad del alcance y de las reglas de negocio, mientras el backlog gestiona el detalle y el orden de entrega.'],
+      ],
+    },
+    en: {
+      title: 'How to write a BRD your development team will actually use',
+      excerpt: 'A useful business requirements document is short, testable and lives next to the backlog. This is the structure I use on e-commerce and ERP projects.',
+      keyword: 'how to write a BRD',
+      body: [
+        'A BRD (Business Requirements Document) is not meant to be filed away. It exists so that business, design and engineering make the same decisions without repeating the same meeting three times. On e-commerce and ERP projects I keep seeing the same pattern: the long BRD gets approved and never opened again; the short, testable one is checked every sprint.',
+        '## 1. Start with the problem, not the solution',
+        'The first section should answer three questions in a few lines: what business problem we are solving, for whom, and how we will know it worked. If you cannot write down the success metric, the project is not ready for requirements yet.',
+        '## 2. Scope: what is in and what is out',
+        'An explicit "out of scope" list saves more arguments than any other section. When I worked as an analyst on a Microsoft Dynamics ERP implementation, writing down which integrations were left for a second phase avoided weeks of last-minute changes.',
+        '## 3. Requirements you can test',
+        'Every requirement should turn into an acceptance criterion. "The catalogue must be fast" cannot be tested; "searching by VIN returns results in under two seconds" can. Number your requirements so user stories can link to them.',
+        '## 4. Business rules and data',
+        'Rules (pricing, taxes, availability, permissions) and data sources are where teams get things wrong most often. A simple table with rule, example and owning system is worth more than three pages of prose.',
+        '## 5. From BRD to backlog',
+        'The BRD describes the what and the why; the backlog, the how and the when. I link every backlog epic to the requirements it covers and prioritise with MoSCoW or RICE. When a priority changes, we know which requirement moves with it.',
+        '## 6. Keep it alive',
+        'Version the document, record who approved each change and review it at the end of every phase. A BRD that reflects reality is the best alignment tool a Product Owner has.',
+      ],
+      takeaways: [
+        'Define the success metric before writing requirements.',
+        'Include an explicit list of what is out of scope.',
+        'Every requirement should become an acceptance criterion.',
+        'Link backlog epics to the requirements they cover.',
+      ],
+      faq: [
+        ['What is the difference between a BRD and an SDD?', 'The BRD describes what the business needs and why. The SDD (software design document) describes how the technical team will build it: architecture, integrations and data models.'],
+        ['How long should a BRD be?', 'Long enough for every requirement to be testable. For most e-commerce projects 6 to 15 pages are enough; what matters is that people use it, not its length.'],
+        ['Does an agile team need a BRD?', 'Yes, a lightweight one. It is the source of truth for scope and business rules, while the backlog handles detail and delivery order.'],
+      ],
+    },
+  },
+  {
+    slug: 'priorizar-backlog-moscow-vs-rice',
+    category: 'product-management',
+    date: '2026-11-24T15:00:00.000Z',
+    es: {
+      title: 'MoSCoW vs RICE: cómo priorizar un backlog sin pelear con negocio',
+      excerpt: 'Dos métodos de priorización, cuándo usar cada uno y cómo combinarlos para que las decisiones del backlog se puedan explicar.',
+      keyword: 'priorizar backlog MoSCoW RICE',
+      body: [
+        'Priorizar es decidir qué no se hace todavía. El método importa menos que poder explicar la decisión a quien pidió la funcionalidad. En proyectos como el de oikos.com y happyfamilyorganics.com, donde priorizamos más de 200 elementos de backlog a lo largo de 43 sprints, esa transparencia fue lo que mantuvo la confianza del cliente.',
+        '## MoSCoW: para fechas fijas',
+        'MoSCoW clasifica cada elemento en Must, Should, Could y Won’t (por ahora). Funciona mejor cuando hay una fecha de lanzamiento que no se mueve: obliga a separar lo indispensable para salir de lo deseable. La regla que aplico es que los "Must" no deben superar el 60 % de la capacidad del equipo.',
+        '## RICE: para comparar ideas distintas',
+        'RICE puntúa con Reach (alcance), Impact (impacto), Confidence (confianza) y Effort (esfuerzo). Es útil cuando compites entre ideas muy distintas, por ejemplo una mejora de checkout contra una integración de CRM. La puntuación no decide por ti, pero hace visibles los supuestos.',
+        '## Cómo los combino',
+        'Uso MoSCoW para el alcance de cada lanzamiento y RICE para ordenar lo que queda dentro de "Should" y "Could". Así, negocio ve primero qué entra en la fecha y después por qué una idea va antes que otra.',
+        '## Errores comunes',
+        'Puntuar sin datos (la confianza siempre en 100 %), no revisar la prioridad cuando cambia el contexto y dejar fuera los requisitos técnicos. En cada sprint incluyo trabajo de SEO técnico y deuda técnica; si no se prioriza, nunca llega.',
+        '## Una plantilla sencilla',
+        'Una tabla con elemento, categoría MoSCoW, puntuación RICE, supuestos y fecha de revisión es suficiente. Compártela con negocio y revísala en cada refinamiento.',
+      ],
+      takeaways: [
+        'MoSCoW sirve para fechas fijas; RICE, para comparar ideas distintas.',
+        'Mantén los "Must" por debajo del 60 % de la capacidad.',
+        'Escribe los supuestos detrás de cada puntuación.',
+        'Reserva espacio para SEO técnico y deuda técnica en cada sprint.',
+      ],
+      faq: [
+        ['¿Cuál es mejor, MoSCoW o RICE?', 'Ninguno es mejor en general. MoSCoW es más rápido y útil con fechas fijas; RICE es más analítico y útil para comparar iniciativas de distinto tipo. Combinarlos funciona bien.'],
+        ['¿Cada cuánto se repriorizar el backlog?', 'Al menos en cada refinamiento y siempre que cambie un supuesto importante: una fecha, un presupuesto o un dato de uso.'],
+        ['¿Quién decide la prioridad final?', 'El Product Owner, con la información de negocio, tecnología y usuarios. La clave es que la decisión se pueda explicar.'],
+      ],
+    },
+    en: {
+      title: 'MoSCoW vs RICE: how to prioritise a backlog without fighting the business',
+      excerpt: 'Two prioritisation methods, when to use each and how to combine them so backlog decisions can be explained.',
+      keyword: 'backlog prioritisation MoSCoW RICE',
+      body: [
+        'Prioritising means deciding what does not get done yet. The method matters less than being able to explain the decision to whoever asked for the feature. On projects like oikos.com and happyfamilyorganics.com, where we prioritised more than 200 backlog items across 43 sprints, that transparency is what kept the client’s trust.',
+        '## MoSCoW: for fixed dates',
+        'MoSCoW sorts each item into Must, Should, Could and Won’t (for now). It works best when there is a launch date that will not move: it forces you to separate what you need to ship from what would be nice. My rule is that "Musts" should not exceed 60% of the team’s capacity.',
+        '## RICE: for comparing different ideas',
+        'RICE scores Reach, Impact, Confidence and Effort. It is useful when very different ideas compete, such as a checkout improvement versus a CRM integration. The score does not decide for you, but it makes the assumptions visible.',
+        '## How I combine them',
+        'I use MoSCoW for the scope of each release and RICE to order what sits inside "Should" and "Could". The business sees first what makes the date and then why one idea comes before another.',
+        '## Common mistakes',
+        'Scoring without data (confidence always at 100%), not revisiting priority when the context changes, and leaving technical requirements out. In every sprint I include technical SEO and tech-debt work; if it is not prioritised, it never happens.',
+        '## A simple template',
+        'A table with item, MoSCoW category, RICE score, assumptions and review date is enough. Share it with the business and review it at every refinement.',
+      ],
+      takeaways: [
+        'MoSCoW suits fixed dates; RICE suits comparing different ideas.',
+        'Keep "Musts" under 60% of capacity.',
+        'Write down the assumptions behind each score.',
+        'Reserve room for technical SEO and tech debt every sprint.',
+      ],
+      faq: [
+        ['Which is better, MoSCoW or RICE?', 'Neither is better in general. MoSCoW is faster and useful with fixed dates; RICE is more analytical and useful for comparing different kinds of initiatives. Combining them works well.'],
+        ['How often should you reprioritise the backlog?', 'At least at every refinement, and whenever an important assumption changes: a date, a budget or usage data.'],
+        ['Who makes the final priority call?', 'The Product Owner, using input from the business, engineering and users. The key is that the decision can be explained.'],
+      ],
+    },
+  },
+  // ---------------------------------------------------------------- E-commerce
+  {
+    slug: 'migrar-tienda-online-sin-perder-trafico-seo',
+    category: 'ecommerce',
+    date: '2026-11-19T15:00:00.000Z',
+    es: {
+      title: 'Cómo migrar tu tienda online sin perder tráfico de Google',
+      excerpt: 'Una lista práctica para cambiar de plataforma de e-commerce protegiendo el posicionamiento: inventario de URLs, redirecciones, pruebas y monitoreo.',
+      keyword: 'migrar tienda online sin perder SEO',
+      body: [
+        'Cambiar de plataforma (por ejemplo de Magento a Shopify o a Salesforce Commerce Cloud) es una de las decisiones más arriesgadas para el tráfico orgánico. Bien planeada, la caída es pequeña y temporal. En un portafolio de cinco marcas que gestioné, replataformamos sin pérdida duradera de posiciones; este es el proceso.',
+        '## 1. Inventario de URLs antes de tocar nada',
+        'Exporta todas las URLs que reciben tráfico o enlaces: rastreo completo, Search Console, analítica y herramientas de backlinks. Esa lista es tu contrato: cada URL debe tener un destino en la nueva tienda.',
+        '## 2. Mapa de redirecciones 301',
+        'Cada URL antigua redirige a su equivalente más cercano, no a la portada. Productos a productos, categorías a categorías. Evita cadenas de redirecciones y prueba el mapa completo antes del lanzamiento.',
+        '## 3. Conserva lo que ya funciona',
+        'Títulos, meta descripciones, contenido de categorías, datos estructurados y enlaces internos. Si la nueva plantilla elimina el texto de las categorías, perderás relevancia aunque las redirecciones estén perfectas.',
+        '## 4. Un entorno de pruebas bloqueado para buscadores',
+        'Revisa en staging el rendimiento (Core Web Vitals), la indexabilidad, los canonicals, el hreflang si tienes varios idiomas y el robots.txt. Bloquea el entorno de pruebas con contraseña, no solo con robots.txt.',
+        '## 5. Día de lanzamiento',
+        'Publica las redirecciones, envía los nuevos sitemaps en Search Console, revisa los errores de rastreo en las primeras horas y compara el tráfico por plantilla, no solo el total.',
+        '## 6. Las siguientes ocho semanas',
+        'Monitorea posiciones de las palabras clave principales, errores 404 y la cobertura del índice. Corrige rápido: la mayoría de las caídas duraderas vienen de redirecciones olvidadas o contenido eliminado.',
+      ],
+      takeaways: [
+        'Haz un inventario completo de URLs antes de migrar.',
+        'Redirige cada URL a su equivalente más cercano, nunca todo a la portada.',
+        'Conserva textos, datos estructurados y enlaces internos.',
+        'Monitorea al menos ocho semanas después del lanzamiento.',
+      ],
+      faq: [
+        ['¿Es normal perder tráfico al migrar una tienda?', 'Una fluctuación de algunas semanas es habitual. Una caída duradera suele indicar redirecciones incompletas, contenido eliminado o problemas de indexación.'],
+        ['¿Cuánto tiempo antes debo preparar la migración SEO?', 'Idealmente desde la definición del proyecto. El inventario de URLs y el mapa de redirecciones deben estar listos antes de las pruebas finales.'],
+        ['¿Debo cambiar las URLs al migrar?', 'Solo si hay una buena razón. Mantener la misma estructura reduce el riesgo; si cambian, cada URL antigua necesita su redirección 301.'],
+      ],
+    },
+    en: {
+      title: 'How to migrate your online store without losing Google traffic',
+      excerpt: 'A practical checklist for changing e-commerce platform while protecting rankings: URL inventory, redirects, testing and monitoring.',
+      keyword: 'ecommerce migration without losing SEO',
+      body: [
+        'Changing platform (for example from Magento to Shopify or Salesforce Commerce Cloud) is one of the riskiest decisions for organic traffic. Planned well, the dip is small and temporary. Across a portfolio of five brands I managed, we replatformed with no lasting loss of rankings; this is the process.',
+        '## 1. Inventory your URLs before touching anything',
+        'Export every URL that receives traffic or links: a full crawl, Search Console, analytics and backlink tools. That list is your contract: every URL needs a destination in the new store.',
+        '## 2. A 301 redirect map',
+        'Each old URL redirects to its closest equivalent, not to the homepage. Products to products, categories to categories. Avoid redirect chains and test the full map before launch.',
+        '## 3. Keep what already works',
+        'Titles, meta descriptions, category copy, structured data and internal links. If the new template drops category text, you will lose relevance even with perfect redirects.',
+        '## 4. A staging site blocked from search engines',
+        'On staging, check performance (Core Web Vitals), indexability, canonicals, hreflang if you run several languages, and robots.txt. Protect staging with a password, not just robots.txt.',
+        '## 5. Launch day',
+        'Publish the redirects, submit the new sitemaps in Search Console, watch crawl errors in the first hours and compare traffic by template, not just the total.',
+        '## 6. The next eight weeks',
+        'Monitor rankings for your main keywords, 404 errors and index coverage. Fix things fast: most lasting drops come from forgotten redirects or deleted content.',
+      ],
+      takeaways: [
+        'Build a complete URL inventory before migrating.',
+        'Redirect each URL to its closest equivalent, never everything to the homepage.',
+        'Keep copy, structured data and internal links.',
+        'Monitor for at least eight weeks after launch.',
+      ],
+      faq: [
+        ['Is it normal to lose traffic when migrating a store?', 'A few weeks of fluctuation is common. A lasting drop usually points to incomplete redirects, deleted content or indexing problems.'],
+        ['How early should I prepare the SEO side of a migration?', 'Ideally from the start of the project. The URL inventory and redirect map should be ready before final testing.'],
+        ['Should I change URLs when migrating?', 'Only with a good reason. Keeping the same structure reduces risk; if they change, every old URL needs a 301 redirect.'],
+      ],
+    },
+  },
+  {
+    slug: 'velocidad-tienda-online-core-web-vitals',
+    category: 'ecommerce',
+    date: '2026-11-26T15:00:00.000Z',
+    es: {
+      title: 'Velocidad de una tienda online: qué mejorar primero en Core Web Vitals',
+      excerpt: 'Las mejoras de rendimiento que más impacto tienen en conversión y SEO, ordenadas por esfuerzo, para equipos de e-commerce.',
+      keyword: 'velocidad tienda online Core Web Vitals',
+      body: [
+        'Una tienda lenta pierde ventas antes de que el cliente vea el producto. En el lanzamiento de oikos.com y happyfamilyorganics.com, tratar el rendimiento como requisito de cada sprint y no como tarea final nos dejó páginas un 35 % más rápidas y cero defectos críticos al salir. Esto es lo que priorizo.',
+        '## Mide en usuarios reales',
+        'Las pruebas de laboratorio ayudan, pero Google evalúa datos de usuarios reales (CrUX). Revisa en Search Console qué plantillas fallan: casi siempre son la ficha de producto y el listado de categoría.',
+        '## LCP: la imagen principal',
+        'El Largest Contentful Paint suele ser la foto del producto o el banner. Sírvela en formato moderno (WebP o AVIF), con el tamaño correcto para cada pantalla y con prioridad de carga alta. No la cargues con JavaScript.',
+        '## INP: menos JavaScript',
+        'Los scripts de terceros (chat, reseñas, pixeles, pruebas A/B) son la causa más común de una interacción lenta. Haz un inventario, elimina lo que nadie usa y carga el resto después de la interacción inicial.',
+        '## CLS: reserva el espacio',
+        'Define ancho y alto de imágenes, reserva espacio para banners y evita insertar avisos encima del contenido. Un diseño que no salta también vende más.',
+        '## Conviértelo en requisito',
+        'Añade presupuestos de rendimiento a los criterios de aceptación: peso máximo de página, número de scripts y objetivo de LCP. Lo que no se mide en cada entrega se degrada con el tiempo.',
+      ],
+      takeaways: [
+        'Prioriza las plantillas de producto y categoría.',
+        'Optimiza la imagen principal para mejorar el LCP.',
+        'Audita y retrasa los scripts de terceros para mejorar el INP.',
+        'Incluye presupuestos de rendimiento en los criterios de aceptación.',
+      ],
+      faq: [
+        ['¿Core Web Vitals afecta al posicionamiento?', 'Sí, como parte de las señales de experiencia de página. Su efecto en conversión suele ser todavía más visible que en posiciones.'],
+        ['¿Qué herramienta uso para medir?', 'Search Console y el informe de CrUX para datos reales; PageSpeed Insights y Lighthouse para diagnosticar.'],
+        ['¿Shopify o Salesforce Commerce Cloud son lentos?', 'Ninguna plataforma es lenta por sí sola; lo son las plantillas pesadas y el exceso de aplicaciones y scripts.'],
+      ],
+    },
+    en: {
+      title: 'Online store speed: what to fix first in Core Web Vitals',
+      excerpt: 'The performance improvements with the biggest impact on conversion and SEO, ordered by effort, for e-commerce teams.',
+      keyword: 'online store speed Core Web Vitals',
+      body: [
+        'A slow store loses sales before the customer sees the product. When we launched oikos.com and happyfamilyorganics.com, treating performance as a requirement in every sprint rather than a final task left us with pages 35% faster and zero critical defects at launch. This is what I prioritise.',
+        '## Measure real users',
+        'Lab tests help, but Google evaluates real-user data (CrUX). Check in Search Console which templates fail: it is almost always the product page and the category listing.',
+        '## LCP: the main image',
+        'Largest Contentful Paint is usually the product photo or the banner. Serve it in a modern format (WebP or AVIF), at the right size for each screen and with high fetch priority. Do not load it with JavaScript.',
+        '## INP: less JavaScript',
+        'Third-party scripts (chat, reviews, pixels, A/B tests) are the most common cause of slow interactions. Inventory them, remove what nobody uses and load the rest after the first interaction.',
+        '## CLS: reserve the space',
+        'Set image width and height, reserve space for banners and avoid inserting notices above content. A layout that does not jump also sells more.',
+        '## Make it a requirement',
+        'Add performance budgets to acceptance criteria: maximum page weight, number of scripts and an LCP target. What is not measured at every release degrades over time.',
+      ],
+      takeaways: [
+        'Prioritise product and category templates.',
+        'Optimise the main image to improve LCP.',
+        'Audit and defer third-party scripts to improve INP.',
+        'Put performance budgets in acceptance criteria.',
+      ],
+      faq: [
+        ['Do Core Web Vitals affect rankings?', 'Yes, as part of the page experience signals. Their effect on conversion is often even more visible than on rankings.'],
+        ['Which tool should I use to measure?', 'Search Console and the CrUX report for real-user data; PageSpeed Insights and Lighthouse to diagnose.'],
+        ['Are Shopify or Salesforce Commerce Cloud slow?', 'No platform is slow on its own; heavy themes and too many apps and scripts are.'],
+      ],
+    },
+  },
+  // ---------------------------------------------------------------- SEO & GEO
+  {
+    slug: 'que-es-geo-optimizacion-para-motores-de-ia',
+    category: 'seo-geo',
+    date: '2026-11-18T15:00:00.000Z',
+    es: {
+      title: 'Qué es GEO: cómo aparecer en ChatGPT, Perplexity y Google AI Overviews',
+      excerpt: 'La optimización para motores generativos (GEO) explicada sin humo: qué cambia frente al SEO tradicional y qué hacer desde hoy.',
+      keyword: 'qué es GEO optimización motores generativos',
+      body: [
+        'GEO (Generative Engine Optimization) es el trabajo de lograr que los motores de respuesta con IA, como ChatGPT, Perplexity o los AI Overviews de Google, entiendan, citen y recomienden tu marca. No sustituye al SEO: se apoya en él.',
+        '## Qué cambia frente al SEO tradicional',
+        'En SEO compites por una posición en una lista de enlaces. En GEO compites por ser una fuente dentro de una respuesta redactada. Eso premia la información clara, verificable y fácil de extraer, y penaliza el texto genérico.',
+        '## 1. Responde preguntas concretas',
+        'Estructura el contenido alrededor de preguntas reales de tus clientes, con una respuesta directa al inicio de cada sección y el detalle después. Las preguntas frecuentes con datos estructurados FAQ ayudan a que la respuesta se pueda citar.',
+        '## 2. Deja claro quién eres',
+        'Los modelos necesitan entender la entidad detrás del contenido: quién escribe, qué experiencia tiene y dónde más aparece. Datos estructurados de Person y Organization, una página "Sobre mí" completa y perfiles coherentes en LinkedIn y otros sitios refuerzan esa identidad.',
+        '## 3. Facilita el rastreo a los bots de IA',
+        'Revisa que tu robots.txt no bloquee a los rastreadores que te interesan y considera publicar un archivo llms.txt con un resumen de tu sitio. Sirve HTML rápido y limpio: si el contenido depende de JavaScript pesado, algunos bots no lo verán.',
+        '## 4. Aporta datos propios',
+        'Casos, cifras de proyectos reales, comparativas y procesos propios son lo que hace que una IA te cite a ti y no a un resumen de otros. Lo genérico ya lo sabe el modelo.',
+        '## Cómo medirlo',
+        'Revisa el tráfico de referencia desde chatgpt.com, perplexity.ai y similares, haz búsquedas periódicas de tus temas clave en cada motor y registra cuándo te citan. Es una métrica joven: empieza a medir pronto para tener una línea base.',
+      ],
+      takeaways: [
+        'GEO se apoya en el SEO; no lo reemplaza.',
+        'Responde preguntas concretas con respuestas directas.',
+        'Refuerza tu identidad con datos estructurados y perfiles coherentes.',
+        'Los datos propios son lo que hace que una IA te cite.',
+      ],
+      faq: [
+        ['¿GEO y AEO son lo mismo?', 'Son muy parecidos. AEO (Answer Engine Optimization) se centra en aparecer como respuesta directa; GEO incluye además los motores generativos como ChatGPT y Perplexity.'],
+        ['¿Necesito un archivo llms.txt?', 'No es obligatorio ni un estándar oficial, pero es barato de publicar y ayuda a algunos sistemas a entender tu sitio.'],
+        ['¿Cuánto tarda en notarse?', 'Depende de cada motor y de cada cuánto actualiza sus fuentes. Lo habitual es ver los primeros cambios en semanas o pocos meses.'],
+      ],
+    },
+    en: {
+      title: 'What is GEO: how to appear in ChatGPT, Perplexity and Google AI Overviews',
+      excerpt: 'Generative Engine Optimisation (GEO) explained without hype: what changes compared with traditional SEO and what to do today.',
+      keyword: 'what is generative engine optimization',
+      body: [
+        'GEO (Generative Engine Optimisation) is the work of getting AI answer engines, such as ChatGPT, Perplexity or Google’s AI Overviews, to understand, cite and recommend your brand. It does not replace SEO: it builds on it.',
+        '## What changes compared with traditional SEO',
+        'In SEO you compete for a position in a list of links. In GEO you compete to be a source inside a written answer. That rewards clear, verifiable, easy-to-extract information and penalises generic text.',
+        '## 1. Answer specific questions',
+        'Structure content around your customers’ real questions, with a direct answer at the start of each section and the detail after. FAQs with FAQ structured data help make the answer quotable.',
+        '## 2. Make it clear who you are',
+        'Models need to understand the entity behind the content: who writes it, what experience they have and where else they appear. Person and Organization structured data, a complete About page and consistent profiles on LinkedIn and elsewhere reinforce that identity.',
+        '## 3. Make crawling easy for AI bots',
+        'Check that your robots.txt does not block the crawlers you care about and consider publishing an llms.txt file summarising your site. Serve fast, clean HTML: if content depends on heavy JavaScript, some bots will not see it.',
+        '## 4. Bring your own data',
+        'Cases, figures from real projects, comparisons and your own processes are what make an AI cite you instead of a summary of others. The model already knows the generic material.',
+        '## How to measure it',
+        'Track referral traffic from chatgpt.com, perplexity.ai and similar, run regular searches for your key topics in each engine and log when you are cited. It is a young metric: start measuring early to have a baseline.',
+      ],
+      takeaways: [
+        'GEO builds on SEO; it does not replace it.',
+        'Answer specific questions with direct answers.',
+        'Reinforce your identity with structured data and consistent profiles.',
+        'Your own data is what makes an AI cite you.',
+      ],
+      faq: [
+        ['Are GEO and AEO the same?', 'They are very close. AEO (Answer Engine Optimisation) focuses on appearing as the direct answer; GEO also covers generative engines such as ChatGPT and Perplexity.'],
+        ['Do I need an llms.txt file?', 'It is neither required nor an official standard, but it is cheap to publish and helps some systems understand your site.'],
+        ['How long until I see results?', 'It depends on each engine and how often it refreshes its sources. Typically the first changes show within weeks to a few months.'],
+      ],
+    },
+  },
+  {
+    slug: 'datos-estructurados-schema-para-ecommerce',
+    category: 'seo-geo',
+    date: '2026-11-25T15:00:00.000Z',
+    es: {
+      title: 'Datos estructurados para e-commerce: los schemas que sí mueven el CTR',
+      excerpt: 'Product, FAQ, LocalBusiness y Breadcrumb: qué schema implementar primero en una tienda online y cómo validarlo.',
+      keyword: 'datos estructurados schema ecommerce',
+      body: [
+        'Los datos estructurados (schema.org en formato JSON-LD) no mejoran posiciones por sí solos, pero hacen que tus resultados ocupen más espacio y den más información en Google. En el sitio de una joyería de plata en Guadalajara, implementar schema de producto, negocio local y FAQ coincidió con un aumento cercano al 15 % en el CTR.',
+        '## 1. Product y Offer',
+        'Es el más importante en una tienda: nombre, imagen, precio, moneda, disponibilidad y, si las tienes, reseñas. Los datos deben coincidir exactamente con lo que se ve en la página; si no, Google puede ignorarlos.',
+        '## 2. BreadcrumbList',
+        'Muestra la ruta de categorías en el resultado y ayuda a entender la estructura del sitio. Es fácil de generar desde la plantilla y casi no tiene riesgo.',
+        '## 3. LocalBusiness',
+        'Si tienes tienda física o atiendes una zona, añade dirección, horario y teléfono, y que coincidan con tu perfil de Google Business.',
+        '## 4. FAQPage',
+        'Útil en categorías y guías de compra con preguntas reales. Además de los resultados de Google, ayuda a que los motores de respuesta con IA extraigan respuestas claras.',
+        '## 5. Organization y Person',
+        'Definen la entidad detrás del sitio: logo, perfiles sociales y, en marcas personales, quién eres. Es la base para el trabajo de GEO.',
+        '## Cómo validarlo',
+        'Usa la prueba de resultados enriquecidos de Google y el validador de schema.org, y revisa los informes de mejoras en Search Console tras cada lanzamiento. Genera el schema desde la plantilla, nunca a mano por página.',
+      ],
+      takeaways: [
+        'Empieza por Product con precio y disponibilidad reales.',
+        'BreadcrumbList y Organization son fáciles y de bajo riesgo.',
+        'El schema debe coincidir con lo que se ve en la página.',
+        'Genera el schema desde las plantillas y valídalo en cada lanzamiento.',
+      ],
+      faq: [
+        ['¿El schema mejora mi posición en Google?', 'No directamente. Mejora la presentación del resultado, lo que suele aumentar el CTR, y ayuda a los buscadores a entender el contenido.'],
+        ['¿JSON-LD o microdatos?', 'JSON-LD. Es el formato recomendado por Google y es más fácil de mantener porque no se mezcla con el HTML visible.'],
+        ['¿Puedo marcar reseñas que no están en la página?', 'No. Marcar información que el usuario no ve va contra las directrices de Google y puede provocar una acción manual.'],
+      ],
+    },
+    en: {
+      title: 'Structured data for e-commerce: the schemas that actually move CTR',
+      excerpt: 'Product, FAQ, LocalBusiness and Breadcrumb: which schema to implement first on an online store and how to validate it.',
+      keyword: 'ecommerce structured data schema',
+      body: [
+        'Structured data (schema.org in JSON-LD) does not improve rankings on its own, but it makes your results take up more space and carry more information in Google. On the site of a silver jewellery shop in Guadalajara, adding product, local business and FAQ schema coincided with a roughly 15% increase in CTR.',
+        '## 1. Product and Offer',
+        'The most important one for a store: name, image, price, currency, availability and, if you have them, reviews. The data must match exactly what is shown on the page; otherwise Google may ignore it.',
+        '## 2. BreadcrumbList',
+        'Shows the category path in the result and helps explain the site structure. Easy to generate from the template, with almost no risk.',
+        '## 3. LocalBusiness',
+        'If you have a physical shop or serve an area, add address, opening hours and phone, matching your Google Business Profile.',
+        '## 4. FAQPage',
+        'Useful on categories and buying guides with real questions. Beyond Google results, it helps AI answer engines extract clear answers.',
+        '## 5. Organization and Person',
+        'They define the entity behind the site: logo, social profiles and, for personal brands, who you are. It is the foundation for GEO work.',
+        '## How to validate it',
+        'Use Google’s Rich Results Test and the schema.org validator, and check the enhancement reports in Search Console after each release. Generate schema from templates, never by hand page by page.',
+      ],
+      takeaways: [
+        'Start with Product using real price and availability.',
+        'BreadcrumbList and Organization are easy and low-risk.',
+        'Schema must match what is visible on the page.',
+        'Generate schema from templates and validate it every release.',
+      ],
+      faq: [
+        ['Does schema improve my Google ranking?', 'Not directly. It improves how the result is presented, which usually raises CTR, and helps search engines understand the content.'],
+        ['JSON-LD or microdata?', 'JSON-LD. It is the format Google recommends and is easier to maintain because it is kept separate from the visible HTML.'],
+        ['Can I mark up reviews that are not on the page?', 'No. Marking up information users cannot see goes against Google’s guidelines and can lead to a manual action.'],
+      ],
+    },
+  },
+  // ---------------------------------------------------------------- AI for business
+  {
+    slug: 'casos-de-uso-de-ia-para-negocios',
+    category: 'ia-para-negocios',
+    date: '2026-11-20T15:00:00.000Z',
+    es: {
+      title: '6 casos de uso de IA que un negocio puede implementar este trimestre',
+      excerpt: 'Aplicaciones prácticas de inteligencia artificial para vender y operar mejor, con el esfuerzo y los riesgos de cada una.',
+      keyword: 'casos de uso de IA para negocios',
+      body: [
+        'La pregunta útil no es "¿qué puede hacer la IA?", sino "¿qué tarea repetitiva y medible nos cuesta más tiempo hoy?". Estos son seis casos que he visto funcionar en equipos de e-commerce, servicios y marketing.',
+        '## 1. Descripciones de producto y categorías',
+        'Un modelo de lenguaje puede redactar borradores a partir de los atributos del catálogo. La clave es una plantilla clara, revisión humana y datos de producto correctos: la IA no arregla un catálogo desordenado.',
+        '## 2. Atención al cliente de primer nivel',
+        'Respuestas a preguntas frecuentes sobre envíos, devoluciones y estado de pedidos, conectadas a tus datos reales y con paso a una persona cuando hace falta.',
+        '## 3. Resumen de reuniones y requisitos',
+        'Convertir notas o transcripciones en historias de usuario y criterios de aceptación ahorra horas al equipo de producto, siempre que alguien valide el resultado.',
+        '## 4. Análisis de datos en lenguaje natural',
+        'Preguntar a tus datos de ventas o CRM sin escribir SQL. Funciona bien sobre un modelo de datos limpio, como un data lake en BigQuery, y con consultas revisables.',
+        '## 5. Agentes de voz para citas y calificación',
+        'Agentes que contestan llamadas, agendan citas y registran la información en el CRM. Ideales para despachos y servicios con mucho volumen de llamadas repetitivas.',
+        '## 6. Investigación y contenido para SEO',
+        'Agrupar palabras clave, detectar preguntas frecuentes y preparar esquemas de contenido. La redacción final y los datos propios siguen siendo trabajo humano.',
+        '## Cómo empezar',
+        'Elige un caso, define una métrica (tiempo ahorrado, tasa de resolución, conversión), haz una prueba de cuatro a seis semanas y decide con datos. Y revisa siempre qué información envías a cada proveedor.',
+      ],
+      takeaways: [
+        'Empieza por una tarea repetitiva y medible.',
+        'La IA rinde tanto como la calidad de tus datos.',
+        'Mantén revisión humana en lo que llega al cliente.',
+        'Prueba de 4 a 6 semanas con una métrica clara.',
+      ],
+      faq: [
+        ['¿Necesito un equipo técnico para usar IA?', 'Para empezar, no siempre. Muchas herramientas funcionan sin código; para integraciones con tu CRM o tus datos sí conviene apoyo técnico.'],
+        ['¿Es seguro enviar datos de clientes a una IA?', 'Depende del proveedor y del contrato. Revisa las políticas de uso de datos, evita enviar información sensible innecesaria y cumple con tu aviso de privacidad.'],
+        ['¿Qué caso de uso da resultados más rápido?', 'Normalmente la atención al cliente de primer nivel y la generación de borradores de contenido, porque el volumen es alto y el resultado es fácil de medir.'],
+      ],
+    },
+    en: {
+      title: '6 AI use cases a business can implement this quarter',
+      excerpt: 'Practical artificial intelligence applications to sell and operate better, with the effort and risks of each.',
+      keyword: 'AI use cases for business',
+      body: [
+        'The useful question is not "what can AI do?" but "which repetitive, measurable task costs us the most time today?". These are six cases I have seen work in e-commerce, services and marketing teams.',
+        '## 1. Product and category descriptions',
+        'A language model can draft copy from catalogue attributes. The keys are a clear template, human review and correct product data: AI does not fix a messy catalogue.',
+        '## 2. First-line customer support',
+        'Answers to common questions about shipping, returns and order status, connected to your real data and with a hand-off to a person when needed.',
+        '## 3. Meeting and requirements summaries',
+        'Turning notes or transcripts into user stories and acceptance criteria saves the product team hours, as long as someone validates the result.',
+        '## 4. Data analysis in plain language',
+        'Asking questions of your sales or CRM data without writing SQL. It works well on a clean data model, such as a BigQuery data lake, with reviewable queries.',
+        '## 5. Voice agents for bookings and qualification',
+        'Agents that answer calls, book appointments and log the details in the CRM. Ideal for firms and services with a high volume of repetitive calls.',
+        '## 6. SEO research and content',
+        'Clustering keywords, spotting frequent questions and preparing content outlines. Final writing and first-hand data are still human work.',
+        '## How to start',
+        'Pick one case, define a metric (time saved, resolution rate, conversion), run a four-to-six-week pilot and decide with data. And always check what information you send to each provider.',
+      ],
+      takeaways: [
+        'Start with a repetitive, measurable task.',
+        'AI performs only as well as your data.',
+        'Keep human review on anything that reaches customers.',
+        'Pilot for 4 to 6 weeks with one clear metric.',
+      ],
+      faq: [
+        ['Do I need a technical team to use AI?', 'Not always to get started. Many tools work without code; for integrations with your CRM or data, technical support helps.'],
+        ['Is it safe to send customer data to an AI?', 'It depends on the provider and the contract. Review data-use policies, avoid sending unnecessary sensitive information and follow your privacy notice.'],
+        ['Which use case pays off fastest?', 'Usually first-line support and content drafting, because volume is high and results are easy to measure.'],
+      ],
+    },
+  },
+  {
+    slug: 'tablero-de-kpis-con-sql-e-ia',
+    category: 'ia-para-negocios',
+    date: '2026-11-27T15:00:00.000Z',
+    es: {
+      title: 'Cómo armar un tablero de KPIs con SQL e IA sin un equipo de datos',
+      excerpt: 'Un proceso en cinco pasos para pasar de hojas de cálculo dispersas a un tablero confiable, usando SQL, BigQuery o Looker Studio y ayuda de IA.',
+      keyword: 'tablero de KPIs con SQL',
+      body: [
+        'Muchos negocios tienen los datos, pero repartidos entre el CRM, la tienda, la analítica web y varias hojas de cálculo. Un tablero de KPIs bien hecho junta lo esencial en un solo lugar. En un portafolio de 15 sitios construimos el CRM de prospección y su tablero de KPIs con SQL y APIs REST; este es el método.',
+        '## 1. Pocas métricas, bien definidas',
+        'Elige entre cinco y ocho indicadores que alguien use para decidir: ventas, conversión, costo por adquisición, recompra, leads calificados. Escribe la definición exacta de cada uno: qué cuenta, qué no y de qué sistema sale.',
+        '## 2. Una sola fuente de verdad',
+        'Lleva los datos a un mismo lugar: una base de datos o un almacén como BigQuery. Las APIs de tu CRM, tienda y analítica permiten automatizar la carga diaria.',
+        '## 3. Consultas SQL revisables',
+        'Cada KPI es una consulta guardada y versionada. Aquí la IA ayuda mucho: puede escribir el primer borrador del SQL a partir de la definición, pero alguien debe revisarlo con datos conocidos antes de publicarlo.',
+        '## 4. Visualización simple',
+        'Looker Studio u otra herramienta similar es suficiente. Un número grande con su tendencia y su meta comunica más que diez gráficas.',
+        '## 5. Rutina de revisión',
+        'Un tablero sin reunión no cambia nada. Revisa los KPIs cada semana, anota las decisiones y ajusta las definiciones cuando cambie el negocio.',
+        '## Dónde más ayuda la IA',
+        'Documentar las consultas, detectar valores atípicos y responder preguntas en lenguaje natural sobre datos ya validados. Donde no debe decidir sola es en la definición de las métricas.',
+      ],
+      takeaways: [
+        'Entre cinco y ocho KPIs con definiciones escritas.',
+        'Centraliza los datos en una sola fuente de verdad.',
+        'Usa la IA para borradores de SQL, pero valida con datos conocidos.',
+        'Un tablero necesita una reunión de revisión semanal.',
+      ],
+      faq: [
+        ['¿Necesito BigQuery o basta con una hoja de cálculo?', 'Para empezar, una hoja bien estructurada sirve. Cuando hay varias fuentes o mucho volumen, un almacén como BigQuery evita errores y trabajo manual.'],
+        ['¿La IA puede escribir el SQL por mí?', 'Puede escribir un buen primer borrador. Siempre conviene revisarlo con resultados que ya conoces antes de usarlo para decidir.'],
+        ['¿Qué herramienta de visualización recomiendas?', 'Looker Studio es gratuita y se conecta bien con BigQuery y Google Analytics; para empezar es más que suficiente.'],
+      ],
+    },
+    en: {
+      title: 'How to build a KPI dashboard with SQL and AI without a data team',
+      excerpt: 'A five-step process to go from scattered spreadsheets to a reliable dashboard, using SQL, BigQuery or Looker Studio and AI assistance.',
+      keyword: 'KPI dashboard with SQL',
+      body: [
+        'Many businesses have the data, but spread across the CRM, the store, web analytics and several spreadsheets. A well-built KPI dashboard brings the essentials into one place. For a portfolio of 15 sites we built the business-development CRM and its KPI dashboard with SQL and REST APIs; this is the method.',
+        '## 1. Few metrics, well defined',
+        'Pick five to eight indicators someone actually uses to decide: sales, conversion, acquisition cost, repeat purchase, qualified leads. Write down each one’s exact definition: what counts, what does not and which system it comes from.',
+        '## 2. One source of truth',
+        'Bring the data into one place: a database or a warehouse such as BigQuery. Your CRM, store and analytics APIs let you automate the daily load.',
+        '## 3. Reviewable SQL queries',
+        'Each KPI is a saved, versioned query. This is where AI helps a lot: it can write the first draft of the SQL from the definition, but someone must check it against known data before publishing.',
+        '## 4. Simple visualisation',
+        'Looker Studio or a similar tool is enough. One big number with its trend and target communicates more than ten charts.',
+        '## 5. A review routine',
+        'A dashboard without a meeting changes nothing. Review the KPIs weekly, write down the decisions and adjust definitions when the business changes.',
+        '## Where AI helps most',
+        'Documenting queries, spotting outliers and answering plain-language questions about already validated data. Where it should not decide alone is in defining the metrics.',
+      ],
+      takeaways: [
+        'Five to eight KPIs with written definitions.',
+        'Centralise data in one source of truth.',
+        'Use AI for SQL drafts, but validate against known data.',
+        'A dashboard needs a weekly review meeting.',
+      ],
+      faq: [
+        ['Do I need BigQuery or is a spreadsheet enough?', 'A well-structured spreadsheet is fine to start. With several sources or high volume, a warehouse such as BigQuery avoids errors and manual work.'],
+        ['Can AI write the SQL for me?', 'It can write a good first draft. Always check it against results you already know before using it to make decisions.'],
+        ['Which visualisation tool do you recommend?', 'Looker Studio is free and connects well with BigQuery and Google Analytics; to start, it is more than enough.'],
+      ],
+    },
+  },
+  // ---------------------------------------------------------------- CRM & loyalty
+  {
+    slug: 'programa-de-lealtad-que-genera-recompra',
+    category: 'crm-lealtad',
+    date: '2026-11-21T15:00:00.000Z',
+    es: {
+      title: 'Cómo diseñar un programa de lealtad que genere recompra (no solo puntos)',
+      excerpt: 'Lecciones de producto para programas de lealtad en retail: beneficios, datos, integraciones y cómo medir si de verdad funciona.',
+      keyword: 'programa de lealtad retail',
+      body: [
+        'Un programa de lealtad no es un sistema de puntos: es una razón para volver. Como Product Owner del programa Maxxim de Sephora México, trabajé el backlog, el roadmap y las integraciones con un squad de cinco personas. Estas son las lecciones que aplico en cualquier programa.',
+        '## 1. Empieza por el comportamiento que quieres cambiar',
+        '¿Quieres más frecuencia, ticket más alto o que prueben otra categoría? Cada objetivo pide beneficios distintos. Un programa que intenta todo a la vez no cambia nada.',
+        '## 2. Beneficios que se sienten',
+        'Los puntos que tardan meses en valer algo no motivan. Combina recompensas inmediatas (envío gratis, muestras, acceso anticipado) con niveles que den estatus.',
+        '## 3. Una sola vista del cliente',
+        'La lealtad falla cuando la tienda física, el e-commerce y la app no se hablan. Unificar en un data lake las ventas del punto de venta, los pedidos en línea, el CRM y la app es lo que permite reconocer al cliente en cualquier canal.',
+        '## 4. Comunicación en el momento correcto',
+        'Con una plataforma como Braze conectada a Salesforce Marketing Cloud y Commerce Cloud, los mensajes se disparan por comportamiento: puntos por vencer, nivel cercano, producto que suele recomprar. La relevancia importa más que la frecuencia.',
+        '## 5. Mide la recompra, no la inscripción',
+        'El número de miembros es una métrica de vanidad. Mide la tasa de recompra, la frecuencia y el valor de vida de los miembros frente a un grupo comparable que no participa.',
+        '## 6. Itera como un producto',
+        'Trata el programa como un producto con backlog propio: prueba beneficios, retira los que no funcionan y revisa los costos de cada recompensa.',
+      ],
+      takeaways: [
+        'Define el comportamiento que quieres cambiar.',
+        'Combina recompensas inmediatas con niveles de estatus.',
+        'Unifica datos de tienda, e-commerce, CRM y app.',
+        'Mide recompra y valor de vida, no inscripciones.',
+      ],
+      faq: [
+        ['¿Qué tan caro es un programa de lealtad?', 'Depende del costo de las recompensas y de la tecnología. Por eso conviene medir el margen incremental de los miembros frente a quienes no participan.'],
+        ['¿Puntos o descuentos?', 'Los descuentos directos son fáciles pero erosionan el margen. Los puntos y beneficios exclusivos construyen relación si se pueden usar pronto.'],
+        ['¿Qué plataforma uso?', 'Depende de tu stack. Braze, Salesforce Marketing Cloud y otras funcionan bien si están integradas con tus ventas y tu CRM.'],
+      ],
+    },
+    en: {
+      title: 'How to design a loyalty programme that drives repeat purchases (not just points)',
+      excerpt: 'Product lessons for retail loyalty programmes: benefits, data, integrations and how to measure whether it really works.',
+      keyword: 'retail loyalty programme design',
+      body: [
+        'A loyalty programme is not a points system: it is a reason to come back. As Product Owner for Sephora Mexico’s Maxxim programme, I worked on the backlog, roadmap and integrations with a five-person squad. These are the lessons I apply to any programme.',
+        '## 1. Start with the behaviour you want to change',
+        'Do you want more frequency, a higher basket or trial of another category? Each goal needs different benefits. A programme that tries everything at once changes nothing.',
+        '## 2. Benefits people feel',
+        'Points that take months to be worth anything do not motivate. Combine immediate rewards (free shipping, samples, early access) with tiers that give status.',
+        '## 3. A single customer view',
+        'Loyalty fails when the physical store, e-commerce and the app do not talk to each other. Unifying POS sales, online orders, CRM and app data in a data lake is what lets you recognise the customer on any channel.',
+        '## 4. Messages at the right moment',
+        'With a platform such as Braze connected to Salesforce Marketing Cloud and Commerce Cloud, messages are triggered by behaviour: points about to expire, a tier within reach, a product they usually rebuy. Relevance matters more than frequency.',
+        '## 5. Measure repeat purchase, not sign-ups',
+        'Member count is a vanity metric. Measure repeat rate, frequency and member lifetime value against a comparable group that does not take part.',
+        '## 6. Iterate like a product',
+        'Treat the programme as a product with its own backlog: test benefits, retire those that do not work and review the cost of every reward.',
+      ],
+      takeaways: [
+        'Define the behaviour you want to change.',
+        'Combine immediate rewards with status tiers.',
+        'Unify store, e-commerce, CRM and app data.',
+        'Measure repeat purchase and lifetime value, not sign-ups.',
+      ],
+      faq: [
+        ['How expensive is a loyalty programme?', 'It depends on reward costs and technology. That is why you should measure members’ incremental margin against non-members.'],
+        ['Points or discounts?', 'Straight discounts are easy but erode margin. Points and exclusive benefits build a relationship if they can be used soon.'],
+        ['Which platform should I use?', 'It depends on your stack. Braze, Salesforce Marketing Cloud and others work well when integrated with your sales and CRM.'],
+      ],
+    },
+  },
+  {
+    slug: 'crm-omnicanal-unificar-datos-de-clientes',
+    category: 'crm-lealtad',
+    date: '2026-11-28T15:00:00.000Z',
+    es: {
+      title: 'CRM omnicanal: cómo unificar los datos de tus clientes en 5 pasos',
+      excerpt: 'Del punto de venta al e-commerce y la app: un plan práctico para tener una sola vista del cliente y usarla en marketing y atención.',
+      keyword: 'CRM omnicanal unificar datos',
+      body: [
+        'Cuando cada canal guarda sus propios datos, el cliente recibe mensajes que no tienen sentido: promociones de algo que ya compró en tienda o encuestas de un pedido que nunca llegó. Un CRM omnicanal resuelve eso. Así lo abordamos al integrar Braze en cinco canales con un data lake en BigQuery.',
+        '## 1. Mapa de fuentes y del identificador',
+        'Haz una lista de todos los sistemas con datos de clientes: punto de venta, e-commerce, app, CRM, atención y programa de lealtad. Decide cuál es el identificador común (correo, teléfono o número de socio) y cómo se enlazan los registros.',
+        '## 2. Un modelo de datos sencillo',
+        'Cliente, pedido, producto, interacción y consentimiento. No hace falta más al principio. Documenta qué sistema es dueño de cada dato para evitar sobrescrituras.',
+        '## 3. Integraciones confiables',
+        'APIs REST o cargas programadas hacia el data lake, con alertas cuando algo falla. En integraciones entre POS, ERP y catálogo, validar los datos en el origen reduce mucho los errores manuales.',
+        '## 4. Activación en los canales',
+        'Con los datos unificados, la plataforma de mensajería puede segmentar por comportamiento real y coordinar correo, push, SMS y app sin repetir mensajes.',
+        '## 5. Consentimiento y privacidad',
+        'Cada canal necesita su permiso. Registra cuándo y cómo se obtuvo cada consentimiento y respeta las bajas en todos los sistemas a la vez.',
+        '## Cómo saber si funciona',
+        'Menos mensajes duplicados, mayor tasa de apertura y conversión por segmento, y un equipo de atención que ve el historial completo del cliente en una sola pantalla.',
+      ],
+      takeaways: [
+        'Define un identificador común de cliente.',
+        'Empieza con un modelo de datos sencillo y documentado.',
+        'Automatiza las integraciones y alerta cuando fallan.',
+        'Gestiona el consentimiento por canal y de forma centralizada.',
+      ],
+      faq: [
+        ['¿Qué es un CRM omnicanal?', 'Es un sistema que une los datos de un cliente de todos los canales (tienda, web, app, atención) para tratarlo de forma coherente en cada punto de contacto.'],
+        ['¿Necesito un data lake?', 'Cuando hay varias fuentes y volumen alto, sí ayuda. Para negocios pequeños, un CRM bien integrado puede ser suficiente al principio.'],
+        ['¿Cuánto tarda un proyecto así?', 'Una primera versión con las fuentes principales suele tomar de dos a cuatro meses, según el número de sistemas y la calidad de los datos.'],
+      ],
+    },
+    en: {
+      title: 'Omnichannel CRM: how to unify your customer data in 5 steps',
+      excerpt: 'From point of sale to e-commerce and the app: a practical plan for a single customer view you can use in marketing and support.',
+      keyword: 'omnichannel CRM customer data',
+      body: [
+        'When every channel keeps its own data, customers get messages that make no sense: promotions for something they already bought in store, or surveys about an order that never arrived. An omnichannel CRM fixes that. This is how we approached it when integrating Braze across five channels with a BigQuery data lake.',
+        '## 1. Map your sources and the identifier',
+        'List every system holding customer data: point of sale, e-commerce, app, CRM, support and the loyalty programme. Decide on the common identifier (email, phone or member number) and how records are linked.',
+        '## 2. A simple data model',
+        'Customer, order, product, interaction and consent. You do not need more at first. Document which system owns each field to avoid overwrites.',
+        '## 3. Reliable integrations',
+        'REST APIs or scheduled loads into the data lake, with alerts when something fails. In integrations between POS, ERP and catalogue, validating data at the source greatly reduces manual errors.',
+        '## 4. Activation across channels',
+        'With unified data, the messaging platform can segment by real behaviour and coordinate email, push, SMS and app without repeating messages.',
+        '## 5. Consent and privacy',
+        'Each channel needs its own permission. Record when and how each consent was obtained and honour opt-outs across all systems at once.',
+        '## How to know it works',
+        'Fewer duplicate messages, higher open and conversion rates per segment, and a support team that sees the customer’s full history on one screen.',
+      ],
+      takeaways: [
+        'Define a common customer identifier.',
+        'Start with a simple, documented data model.',
+        'Automate integrations and alert when they fail.',
+        'Manage consent per channel, centrally.',
+      ],
+      faq: [
+        ['What is an omnichannel CRM?', 'A system that joins a customer’s data from every channel (store, web, app, support) so they are treated consistently at every touchpoint.'],
+        ['Do I need a data lake?', 'With several sources and high volume, it helps. For small businesses, a well-integrated CRM can be enough at first.'],
+        ['How long does a project like this take?', 'A first version with the main sources usually takes two to four months, depending on the number of systems and data quality.'],
+      ],
+    },
+  },
+]
+
+const toLocale = (l: Lang) => ({
+  title: l.title,
+  excerpt: l.excerpt,
+  focusKeyword: l.keyword,
+  content: richText(l.body),
+  keyTakeaways: l.takeaways.map((text) => ({ text })),
+  faq: l.faq.map(([question, answer]) => ({ question, answer })),
+})
+
+export async function ensureStarterPosts(payload: Payload): Promise<void> {
+  const cats = await payload.find({ collection: 'categories', limit: 50, depth: 0, pagination: false })
+  const catId = new Map(cats.docs.map((c: any) => [c.slug, c.id]))
+  const owner = await payload.find({ collection: 'users', where: { roles: { contains: 'owner' } }, limit: 1, depth: 0 })
+  const user: any = owner.docs[0]
+  // Act as the owner: without a user, the review hook would turn these into community drafts.
+  if (!user) return
+  const author = user.id
+  if (!user.collection) user.collection = 'users'
+
+  let created = 0
+  for (const a of ARTICLES) {
+    const exists = await payload.count({ collection: 'posts', where: { slug: { equals: a.slug } }, draft: true } as any)
+    if (exists.totalDocs > 0) continue
+    const category = catId.get(a.category)
+    const doc: any = await payload.create({
+      collection: 'posts',
+      locale: 'es',
+      draft: false,
+      user,
+      overrideAccess: true,
+      data: {
+        ...toLocale(a.es),
+        slug: a.slug,
+        _status: 'published',
+        publishedAt: a.date,
+        source: 'owner',
+        aiAssisted: true,
+        ...(category ? { categories: [category] } : {}),
+        author,
+      } as any,
+    })
+    await payload.update({
+      collection: 'posts',
+      id: doc.id,
+      locale: 'en',
+      draft: false,
+      user,
+      overrideAccess: true,
+      data: { ...toLocale(a.en), _status: 'published' } as any,
+    })
+    created++
+  }
+  if (created) payload.logger.info(`Seed: published ${created} starter article(s)`)
+}
+
+/** Spanish names for the About page skill groups (they were only filled in English). */
+const SKILL_GROUPS_ES: Record<string, string> = {
+  'Product & analysis': 'Producto y análisis',
+  'SEO & AI search': 'SEO y búsqueda con IA',
+  'E-commerce & CRM': 'E-commerce y CRM',
+  'Systems & data': 'Sistemas y datos',
+  AI: 'IA',
+}
+
+export async function repairSpanishSkillGroups(payload: Payload): Promise<void> {
+  const es: any = await payload.findGlobal({ slug: 'about-page', locale: 'es', fallbackLocale: false, depth: 0 })
+  const rows: any[] = es?.skills ?? []
+  if (!rows.length || rows.every((r) => r.group)) return
+  const en: any = await payload.findGlobal({ slug: 'about-page', locale: 'en', fallbackLocale: false, depth: 0 })
+  const enRows: any[] = en?.skills ?? []
+  const fixed = rows.map((r, i) => (r.group ? r : { ...r, group: SKILL_GROUPS_ES[enRows[i]?.group] ?? enRows[i]?.group ?? '' }))
+  await payload.updateGlobal({ slug: 'about-page', locale: 'es', data: { skills: fixed } as any })
+  payload.logger.info('Seed: filled Spanish skill group names')
+}

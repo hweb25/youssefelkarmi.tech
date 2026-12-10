@@ -1,5 +1,6 @@
 import type { Payload } from 'payload'
 
+import { ensureStarterPosts, repairSpanishSkillGroups } from './posts'
 import { richText } from './richtext'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -95,6 +96,13 @@ export async function seed(payload: Payload): Promise<void> {
     const settings: any = await payload.findGlobal({ slug: 'site-settings', locale: 'es', fallbackLocale: false })
     if (settings?.tagline) {
       await repairHomePillars(payload)
+      for (const step of [repairSpanishSkillGroups, ensureStarterPosts]) {
+        try {
+          await step(payload)
+        } catch (err) {
+          payload.logger.error({ err }, `Seed step ${step.name} failed`)
+        }
+      }
       return // already seeded
     }
 
