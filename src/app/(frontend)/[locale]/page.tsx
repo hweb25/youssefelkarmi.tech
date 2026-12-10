@@ -324,7 +324,7 @@ export default async function Home({ params }: Props) {
             <h2>{h.toolbox.title}</h2>
             <p className="lead">{h.toolbox.text}</p>
           </header>
-          <div className="pillars reveal">
+          <div className="pillars reveal" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
             {h.toolbox.groups.map((g, i) => (
               <div key={g.title} className="pillar">
                 <span className="pillar__num">{String(i + 1).padStart(2, '0')}</span>
@@ -377,7 +377,7 @@ export default async function Home({ params }: Props) {
             <h2>{h.work.title}</h2>
             <p className="lead">{h.work.text}</p>
           </header>
-          <div className="topics reveal">
+          <div className="topics reveal" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
             {h.work.cards.map((w, i) => (
               <Link key={w.title} href={href(locale, '/experience')} className={`topic tone-${(i % 4) + 1}`}>
                 <p className="kicker" style={{ margin: 0 }}>
@@ -403,7 +403,7 @@ export default async function Home({ params }: Props) {
             <h2>{h.process.title}</h2>
             <p className="lead">{h.process.text}</p>
           </header>
-          <ol className="lp__steps reveal">
+          <ol className="lp__steps reveal" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
             {h.process.steps.map((st, i) => (
               <li key={st.title}>
                 <span className="lp__num">{String(i + 1).padStart(2, '0')}</span>
