@@ -63,6 +63,9 @@ const copy: Record<Locale, Record<string, string>> = {
     roleA: 'Consultor de',
     and: 'y',
     bubbles: 'Producto|E-commerce|SEO / GEO|IA',
+    expNum: '12+',
+    expLabel: 'años de experiencia',
+    brandsLabel: 'He trabajado con',
     topicsKicker: 'Especialidades',
     topicsTitle: 'Áreas en las que te ayudo',
     topicsText: 'Estrategia y ejecución conectadas: producto, tienda en línea, posicionamiento e inteligencia artificial.',
@@ -86,6 +89,9 @@ const copy: Record<Locale, Record<string, string>> = {
     roleA: 'Consultant in',
     and: 'and',
     bubbles: 'Product|E-commerce|SEO / GEO|AI',
+    expNum: '12+',
+    expLabel: 'years of experience',
+    brandsLabel: "I've worked with",
     topicsKicker: 'Specialties',
     topicsTitle: 'Where I can help you',
     topicsText: 'Strategy and execution that connect: product, online store, search visibility and artificial intelligence.',
@@ -163,7 +169,13 @@ export default async function Home({ params }: Props) {
                     <li key={s.id}>
                       <a href={s.url} rel="me noopener" target="_blank" aria-label={s.network ?? s.url}>
                         {path ? (
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <svg
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                            {...(key === 'linkedin' || key === 'facebook'
+                              ? { fill: 'currentColor' }
+                              : { fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const })}
+                          >
                             <path d={path} />
                           </svg>
                         ) : (
@@ -175,12 +187,8 @@ export default async function Home({ params }: Props) {
                 })}
               </ul>
             ) : null}
-            <div>
-              <a className="scroll-hint" href="#specialties" aria-label={c.topicsTitle} />
-            </div>
           </div>
           <div className="portrait">
-            <span className="portrait__ring" aria-hidden="true" />
             <span className="portrait__blob" aria-hidden="true" />
             <div className="portrait__img">
               {portrait ? (
@@ -191,14 +199,14 @@ export default async function Home({ params }: Props) {
                 </span>
               )}
             </div>
-            {bubbles.map((b, i) => (
-              <span key={b} className={`bubble bubble--${i + 1}`} aria-hidden="true">
-                <i>
-                  <Icon d={TOPIC_ICONS[i % 4]} />
-                </i>
-                {b}
-              </span>
-            ))}
+            <p className="chip chip--exp">
+              <strong>{c.expNum}</strong>
+              <span>{c.expLabel}</span>
+            </p>
+            <p className="chip chip--brands">
+              <span>{c.brandsLabel}</span>
+              <strong>Sephora · Danone · O&apos;Reilly</strong>
+            </p>
           </div>
         </div>
       </section>

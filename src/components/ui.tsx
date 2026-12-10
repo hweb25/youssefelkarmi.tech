@@ -22,7 +22,9 @@ export function Img({
   if (!m?.url) return null
   type Variant = { url?: string | null; width?: number | null; height?: number | null }
   const variant: Variant | null = size ? ((m.sizes as Record<string, Variant> | undefined)?.[size] ?? null) : null
-  const src = variant?.url ?? m.url
+  // Payload returns absolute URLs (https://site/api/media/file/...). next/image only allows our own
+  // relative /api/media/file/** path (localPatterns), so strip the origin or the optimizer answers 400.
+  const src = (variant?.url ?? m.url).replace(/^https?:\/\/[^/]+(?=\/api\/media\/file\/)/, '')
   const width = variant?.width ?? m.width ?? 1200
   const height = variant?.height ?? m.height ?? 800
   return (

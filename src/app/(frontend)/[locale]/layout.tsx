@@ -11,9 +11,13 @@ import { isLocale, siteUrl } from '@/lib/i18n'
 import { graph, personSchema, websiteSchema } from '@/lib/jsonld'
 
 import '../styles.css'
+import '../portrait.css'
 
 // One variable family for everything: fewer bytes, one preload.
 const body = Manrope({ subsets: ['latin'], variable: '--font-body', display: 'optional' })
+
+const GA_ID = 'G-ZQ3518C1W1'
+const GA_HOST = 'youssefelkarmi.tech'
 
 export const revalidate = 3600
 export const dynamicParams = true
@@ -68,6 +72,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <main id="main">{children}</main>
         <Footer locale={locale} />
         <JsonLd data={graph(personSchema(s), websiteSchema(s, locale))} />
+        {/* Google Analytics 4: loads after the page is idle, and only on the live domain
+            (the password-protected dev site runs the same build and must not be counted). */}
+        <Script id="ga4" strategy="lazyOnload">
+          {`(function(){if(location.hostname!=='${GA_HOST}')return;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(g)})()`}
+        </Script>
         {s.plausibleDomain ? (
           <Script defer data-domain={s.plausibleDomain} src="https://plausible.io/js/script.js" strategy="lazyOnload" />
         ) : null}

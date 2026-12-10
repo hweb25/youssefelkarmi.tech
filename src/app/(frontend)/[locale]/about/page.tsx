@@ -24,6 +24,7 @@ export default async function About({ params }: Props) {
   const d = t(locale)
   const [about, settings] = await Promise.all([getGlobal('about-page', locale), getSettings(locale)])
   const cv = mediaOf(settings.cv)
+  const photo = mediaOf(settings.photo) ? settings.photo : null
   const crumbs = [
     { name: d.home, url: href(locale, '/') },
     { name: about.title, url: href(locale, '/about') },
@@ -31,19 +32,29 @@ export default async function About({ params }: Props) {
   return (
     <>
       <div className="wrap">
-        <div className="page-head">
-          <Breadcrumbs items={crumbs} />
-          <SectionHead as="h1" title={about.title} intro={about.intro} />
-          <div className="btn-row">
-            <Link className="btn btn--primary" href={settings.bookingUrl || href(locale, '/contact')}>
-              {d.bookCall}
-            </Link>
-            {cv?.url ? (
-              <a className="btn" href={cv.url} download>
-                {d.downloadCv}
-              </a>
-            ) : null}
+        <div className={`page-head${photo ? ' page-head--photo' : ''}`}>
+          <div>
+            <Breadcrumbs items={crumbs} />
+            <SectionHead as="h1" title={about.title} intro={about.intro} />
+            <div className="btn-row">
+              <Link className="btn btn--primary" href={settings.bookingUrl || href(locale, '/contact')}>
+                {d.bookCall}
+              </Link>
+              {cv?.url ? (
+                <a className="btn" href={cv.url} download>
+                  {d.downloadCv}
+                </a>
+              ) : null}
+            </div>
           </div>
+          {photo ? (
+            <div className="portrait portrait--about">
+              <span className="portrait__blob" aria-hidden="true" />
+              <div className="portrait__img">
+                <Img media={photo} priority sizes="(max-width: 900px) 70vw, 380px" />
+              </div>
+            </div>
+          ) : null}
         </div>
       </div>
       <section className="section">
@@ -92,7 +103,27 @@ export default async function About({ params }: Props) {
             ) : null}
           </div>
           <aside className="article-aside">
-            {mediaOf(settings.photo) ? <Img media={settings.photo} size="card" sizes="260px" priority /> : null}
+            <div className="profile-card">
+              {photo ? (
+                <div className="profile-card__img">
+                  <Img media={photo} size="thumb" sizes="72px" />
+                </div>
+              ) : null}
+              <p className="profile-card__name">{settings.personName || 'Youssef El Karmi'}</p>
+              {settings.jobTitle ? <p className="profile-card__role">{settings.jobTitle}</p> : null}
+              <Link className="btn btn--primary" href={settings.bookingUrl || href(locale, '/contact')}>
+                {d.bookCall}
+              </Link>
+              {settings.sameAs?.length ? (
+                <p className="profile-card__links">
+                  {settings.sameAs.map((x) => (
+                    <a key={x.id} href={x.url} rel="me noopener" target="_blank">
+                      {x.network}
+                    </a>
+                  ))}
+                </p>
+              ) : null}
+            </div>
           </aside>
         </div>
         {Array.isArray(about.gallery) && about.gallery.length ? (
