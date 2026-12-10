@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Schibsted_Grotesk } from 'next/font/google'
+import { Manrope } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
 import React from 'react'
@@ -12,8 +12,8 @@ import { graph, personSchema, websiteSchema } from '@/lib/jsonld'
 
 import '../styles.css'
 
-const display = Bricolage_Grotesque({ subsets: ['latin'], weight: '800', variable: '--font-display', display: 'swap' })
-const body = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
+// One variable family for everything: fewer bytes, one preload.
+const body = Manrope({ subsets: ['latin'], variable: '--font-body', display: 'optional' })
 
 export const revalidate = 3600
 export const dynamicParams = true
@@ -23,8 +23,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F3F1EE' },
-    { media: '(prefers-color-scheme: dark)', color: '#17121A' },
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#0F0D17' },
   ],
 }
 
@@ -54,7 +54,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const s = await getSettings(locale)
 
   return (
-    <html lang={locale === 'es' ? 'es-MX' : 'en'} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang={locale === 'es' ? 'es-MX' : 'en'} className={body.variable} suppressHydrationWarning>
       <head>
         {/* Apply the visitor's saved light/dark choice before first paint (no flash). */}
         <script
