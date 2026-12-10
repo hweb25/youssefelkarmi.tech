@@ -87,7 +87,7 @@ export async function Footer({ locale }: { locale: Locale }) {
   const cols = nav.footerColumns ?? []
   const hasLegalCol = cols.some((c) => /legal/i.test(c.title))
   return (
-    <footer className="site-footer">
+    <footer className="site-footer wall wall--night">
       <div className="wrap">
         <div className="site-footer__news">
           <div>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import { Bricolage_Grotesque, Schibsted_Grotesk } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
 import React from 'react'
@@ -12,8 +12,8 @@ import { graph, personSchema, websiteSchema } from '@/lib/jsonld'
 
 import '../styles.css'
 
-const display = Space_Grotesk({ subsets: ['latin'], weight: ['500', '700'], variable: '--font-display', display: 'swap' })
-const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
+const display = Bricolage_Grotesque({ subsets: ['latin'], weight: '800', variable: '--font-display', display: 'swap' })
+const body = Schibsted_Grotesk({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
 
 export const revalidate = 3600
 export const dynamicParams = true
@@ -23,8 +23,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ECEEFB' },
-    { media: '(prefers-color-scheme: dark)', color: '#070B16' },
+    { media: '(prefers-color-scheme: light)', color: '#F3F1EE' },
+    { media: '(prefers-color-scheme: dark)', color: '#17121A' },
   ],
 }
 

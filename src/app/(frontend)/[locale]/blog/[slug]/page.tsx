@@ -70,9 +70,9 @@ export default async function PostPage({ params }: Props) {
     <article>
       <header className="wrap narrow article-head" style={{ maxWidth: 1000 }}>
         <Breadcrumbs items={crumbs} />
-        {cat ? <p className="eyebrow">{cat.title}</p> : null}
         <h1>{post.title}</h1>
         <p className="meta">
+          {cat ? `${cat.title} · ` : ''}
           {settings.personName} · {d.published} {formatDate(post.publishedAt, locale)}
           {post.updatedAt && post.publishedAt && post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10)
             ? ` · ${d.updated} ${formatDate(post.updatedAt, locale)}`

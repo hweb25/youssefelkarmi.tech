@@ -35,7 +35,7 @@ export default async function Services({ params }: Props) {
   ]
   return (
     <div className="wrap">
-      <div className="page-head">
+      <div className="page-head page-head--ochre">
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={d.servicesTitle} intro={d.servicesIntro} />
         <div className="btn-row">

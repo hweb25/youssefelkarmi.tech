@@ -69,12 +69,12 @@ export function PostCard({ post, locale, d, priority }: { post: CardPost; locale
         </Link>
       ) : null}
       <div className="card__body">
-        {cat ? <p className="eyebrow">{cat.title}</p> : null}
         <h3 className="card__title">
           <Link href={href(locale, `/blog/${post.slug}`)}>{post.title}</Link>
         </h3>
         {post.excerpt ? <p className="card__text">{post.excerpt}</p> : null}
         <p className="meta">
+          {cat ? `${cat.title} · ` : ''}
           {formatDate(post.publishedAt, locale)}
           {post.readingTime ? ` · ${post.readingTime} ${d.minRead}` : ''}
         </p>

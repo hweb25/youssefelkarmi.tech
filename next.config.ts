@@ -43,6 +43,8 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
   compress: false, // Nginx compresses responses
+  // Inline the (small) site stylesheet into each page so first paint never waits on a CSS request.
+  experimental: { inlineCss: true },
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [400, 640, 828, 1080, 1280, 1600],

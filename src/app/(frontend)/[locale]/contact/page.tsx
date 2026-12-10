@@ -31,7 +31,7 @@ export default async function Contact({ params }: Props) {
   ]
   return (
     <div className="wrap">
-      <div className="page-head">
+      <div className="page-head page-head--ochre">
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={d.contactTitle} intro={d.contactIntro} />
       </div>

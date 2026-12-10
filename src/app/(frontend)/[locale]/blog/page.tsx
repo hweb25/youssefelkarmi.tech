@@ -29,7 +29,7 @@ export default async function Blog({ params }: Props) {
   ]
   return (
     <div className="wrap">
-      <div className="page-head">
+      <div className="page-head page-head--indigo">
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={d.blogTitle} intro={d.blogIntro} />
       </div>

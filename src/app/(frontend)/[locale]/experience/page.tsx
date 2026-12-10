@@ -39,7 +39,7 @@ export default async function Experience({ params }: Props) {
 
   return (
     <div className="wrap">
-      <div className="page-head">
+      <div className="page-head page-head--violet">
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={d.experienceTitle} intro={d.experienceIntro} />
         <Link className="btn btn--primary" href={settings.bookingUrl || href(locale, '/contact')}>

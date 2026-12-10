@@ -38,7 +38,7 @@ export default async function CategoryPage({ params }: Props) {
   ]
   return (
     <div className="wrap">
-      <div className="page-head">
+      <div className="page-head page-head--indigo">
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={cat.title} intro={cat.description} />
       </div>
