@@ -144,9 +144,6 @@ export default async function Home({ params }: Props) {
       <section className="intro bloom">
         <div className="wrap intro__grid">
           <div>
-            <p className="kicker">
-              {h.availability} · {h.location}
-            </p>
             <p className="intro__hello">{c.hello}</p>
             <h1>{name}</h1>
             <p className="intro__role">
