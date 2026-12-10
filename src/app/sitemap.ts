@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 
 import { getPayloadClient } from '@/lib/data'
 import { absolute, href, type Locale, locales } from '@/lib/i18n'
+import { SERVICE_PAGES, servicePath } from '@/lib/service-pages'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,6 +18,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const p of staticPaths)
     for (const l of locales)
       entries.push({ url: absolute(href(l, p)), lastModified: now, changeFrequency: p === '/blog' ? 'daily' : 'weekly', priority: p === '/' ? 1 : 0.8, alternates: { languages: alt(p) } })
+
+  // Service and subservice landing pages (slugs differ per language)
+  for (const s of SERVICE_PAGES)
+    for (const sub of [undefined, ...s.subs])
+      for (const l of locales)
+        entries.push({
+          url: absolute(href(l, servicePath(l, s, sub))),
+          lastModified: now,
+          changeFrequency: 'monthly',
+          priority: sub ? 0.8 : 0.9,
+          alternates: { languages: Object.fromEntries(locales.map((x) => [x === 'es' ? 'es-MX' : 'en', absolute(href(x, servicePath(x, s, sub)))])) },
+        })
 
   const [postsEs, postsEn, cats, pages] = await Promise.all([
     payload.find({ collection: 'posts', locale: 'es', where: { _status: { equals: 'published' } }, limit: 5000, depth: 1, select: { slug: true, updatedAt: true, heroImage: true } }),

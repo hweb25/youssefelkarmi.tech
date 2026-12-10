@@ -7,6 +7,7 @@ import { getPayloadClient, getSettings } from '@/lib/data'
 import { absolute, href, isLocale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph, personId } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
+import { SERVICE_PAGES, servicePath } from '@/lib/service-pages'
 
 export const revalidate = 3600
 type Props = { params: Promise<{ locale: string }> }
@@ -29,13 +30,14 @@ export default async function Services({ params }: Props) {
   ])
   const services = res.docs as Service[]
   const booking = settings.bookingUrl || href(locale, '/contact')
+  const landing = (slug?: string | null) => SERVICE_PAGES.find((p) => p.cmsSlug === slug)
   const crumbs = [
     { name: d.home, url: href(locale, '/') },
     { name: d.servicesTitle, url: href(locale, '/services') },
   ]
   return (
     <div className="wrap">
-      <div className="page-head page-head--ochre">
+      <div className="page-head">
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={d.servicesTitle} intro={d.servicesIntro} />
         <div className="btn-row">
@@ -52,12 +54,21 @@ export default async function Services({ params }: Props) {
       <div className="services">
         {services.map((s) => (
           <article key={s.id} className="service" id={s.slug ?? undefined}>
-            <h2 style={{ fontSize: '1.6rem' }}>{s.title}</h2>
+            <h2 style={{ fontSize: '1.6rem' }}>{landing(s.slug) ? <Link href={href(locale, servicePath(locale, landing(s.slug)!))}>{s.title}</Link> : s.title}</h2>
             <p>{s.summary}</p>
             {s.deliverables?.length ? (
               <ul>
                 {s.deliverables.map((x) => (
                   <li key={x.id}>{x.text}</li>
+                ))}
+              </ul>
+            ) : null}
+            {landing(s.slug) ? (
+              <ul className="svc-subs">
+                {landing(s.slug)!.subs.map((sub) => (
+                  <li key={sub.slug[locale]}>
+                    <Link href={href(locale, servicePath(locale, landing(s.slug)!, sub))}>{sub.copy[locale].title}</Link>
+                  </li>
                 ))}
               </ul>
             ) : null}
@@ -78,7 +89,7 @@ export default async function Services({ params }: Props) {
             name: s.title,
             description: s.summary,
             provider: { '@id': personId },
-            url: absolute(href(locale, '/services')) + `#${s.slug}`,
+            url: landing(s.slug) ? absolute(href(locale, servicePath(locale, landing(s.slug)!))) : absolute(href(locale, '/services')) + `#${s.slug}`,
             areaServed: ['MX', 'US', 'ES'],
           })),
         )}

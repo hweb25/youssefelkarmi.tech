@@ -1,6 +1,7 @@
 import { getPayloadClient } from './data'
 import { absolute, href } from './i18n'
 import { lexicalToMarkdown } from './markdown'
+import { SERVICE_PAGES, servicePath } from './service-pages'
 
 /** Builds /llms.txt (index) or /llms-full.txt (full Markdown of every post). */
 export async function buildLlms(full: boolean): Promise<string> {
@@ -47,10 +48,13 @@ export async function buildLlms(full: boolean): Promise<string> {
     out.push(`- [${name}](${absolute(href('es', p))})`)
   if (s.bookingUrl) out.push(`- [Book a consulting call](${s.bookingUrl})`)
 
-  if (services.docs.length) {
-    out.push('\n## Services')
-    for (const sv of services.docs) out.push(`- [${sv.title}](${absolute(href('es', '/services'))}#${sv.slug}): ${sv.summary}`)
+  out.push('\n## Services (landing pages)')
+  for (const s of SERVICE_PAGES) {
+    const c = s.copy.es
+    out.push(`- [${c.title}](${absolute(href('es', servicePath('es', s)))}): ${c.answer} (English: ${absolute(href('en', servicePath('en', s)))})`)
+    for (const sub of s.subs) out.push(`  - [${sub.copy.es.title}](${absolute(href('es', servicePath('es', s, sub)))}): ${sub.copy.es.answer}`)
   }
+  void services
 
   if (cats.docs.length) {
     out.push('\n## Topics')

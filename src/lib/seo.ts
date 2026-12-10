@@ -17,6 +17,9 @@ type BuildArgs = {
   modifiedTime?: string | null
   availableLocales?: Locale[]
   noindex?: boolean
+  /** Per-locale internal path when the slug differs by language. */
+  pathByLocale?: Partial<Record<Locale, string>>
+  keywords?: string[]
 }
 
 export function buildMetadata(a: BuildArgs): Metadata {
@@ -26,12 +29,14 @@ export function buildMetadata(a: BuildArgs): Metadata {
   const ogUrl = img?.sizes?.og?.url ?? img?.url
   const avail = a.availableLocales ?? [...locales]
   const languages: Record<string, string> = {}
-  for (const l of avail) languages[l === 'es' ? 'es-MX' : 'en'] = absolute(href(l, a.path))
-  if (avail.includes('es')) languages['x-default'] = absolute(href('es', a.path))
+  const pathFor = (l: Locale) => a.pathByLocale?.[l] ?? a.path
+  for (const l of avail) languages[l === 'es' ? 'es-MX' : 'en'] = absolute(href(l, pathFor(l)))
+  if (avail.includes('es')) languages['x-default'] = absolute(href('es', pathFor('es')))
 
   return {
     title,
     description,
+    ...(a.keywords?.length ? { keywords: a.keywords } : {}),
     alternates: { canonical: absolute(href(a.locale, a.path)), languages },
     robots: a.noindex ? { index: false, follow: true } : undefined,
     openGraph: {

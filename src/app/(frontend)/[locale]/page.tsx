@@ -6,6 +6,7 @@ import type { Category, Service } from '@/payload-types'
 import { getGlobal, getPayloadClient, getPosts, getSettings, mediaOf } from '@/lib/data'
 import { href, isLocale, t, type Locale } from '@/lib/i18n'
 import { buildMetadata } from '@/lib/seo'
+import { SERVICE_PAGES, servicePath } from '@/lib/service-pages'
 
 export const revalidate = 3600
 
@@ -295,7 +296,7 @@ export default async function Home({ params }: Props) {
             </header>
             <div className="svc-grid reveal">
               {services.map((s, i) => (
-                <Link key={s.id} href={`${href(locale, '/services')}#${s.slug}`} className={`topic tone-${(i % 4) + 1}`}>
+                <Link key={s.id} href={SERVICE_PAGES.find((p) => p.cmsSlug === s.slug) ? href(locale, servicePath(locale, SERVICE_PAGES.find((p) => p.cmsSlug === s.slug)!)) : `${href(locale, '/services')}#${s.slug}`} className={`topic tone-${(i % 4) + 1}`}>
                   <span className="icon-circle">
                     <Icon d={SVC_ICONS[i % 4]} />
                   </span>

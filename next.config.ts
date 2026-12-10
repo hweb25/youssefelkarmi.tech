@@ -57,6 +57,7 @@ const nextConfig: NextConfig = {
       beforeFiles: [
         { source: '/:locale(es|en)/blog/:slug.md', destination: '/md/:locale/:slug' },
         { source: '/es/blog/categoria/:slug', destination: '/es/blog/category/:slug' },
+        { source: '/es/servicios/:path+', destination: '/es/services/:path+' },
         ...Object.entries(esSegments).map(([es, en]) => ({ source: `/es/${es}`, destination: `/es/${en}` })),
       ],
       afterFiles: [],
@@ -68,6 +69,7 @@ const nextConfig: NextConfig = {
     return [
       ...Object.entries(esSegments).map(([es, en]) => ({ source: `/es/${en}`, destination: `/es/${es}`, permanent: true })),
       { source: '/es/blog/category/:slug', destination: '/es/blog/categoria/:slug', permanent: true },
+      { source: '/es/services/:path+', destination: '/es/servicios/:path+', permanent: true },
     ]
   },
   async headers() {

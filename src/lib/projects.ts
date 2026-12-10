@@ -6,15 +6,6 @@ export type Project = { name: string; url?: string; role: Record<Locale, string>
 export const PROJECTS_BY_CATEGORY: Record<string, Project[]> = {
   ecommerce: [
     {
-      name: 'Soriana · City Club',
-      url: 'https://www.soriana.com',
-      role: { es: 'Senior Product Owner (Kognivera Latam)', en: 'Senior Product Owner (Kognivera Latam)' },
-      note: {
-        es: 'Chat conversacional de soriana.com y sitio de City Club: requisitos, UAT y liberaciones.',
-        en: 'soriana.com conversational chat and the City Club website: requirements, UAT and releases.',
-      },
-    },
-    {
       name: 'Sephora México · Maxxim',
       url: 'https://www.sephora.com.mx',
       role: { es: 'Product Owner, Lealtad y CRM', en: 'Product Owner, Loyalty & CRM' },

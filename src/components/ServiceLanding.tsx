@@ -1,0 +1,229 @@
+import Link from 'next/link'
+
+import { Breadcrumbs, JsonLd } from '@/components/ui'
+import { absolute, href, type Locale, t } from '@/lib/i18n'
+import { breadcrumbSchema, graph, personId } from '@/lib/jsonld'
+import { ENGAGEMENT, SERVICE_PAGES, servicePath, type ServicePage, type SubService } from '@/lib/service-pages'
+
+const Arrow = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+)
+
+/** One landing page for a service or subservice: answer first, then proof, process and FAQ. */
+export function ServiceLanding({ locale, service, sub, bookingUrl }: { locale: Locale; service: ServicePage; sub?: SubService; bookingUrl?: string | null }) {
+  const d = t(locale)
+  const es = locale === 'es'
+  const c = (sub ?? service).copy[locale]
+  const path = servicePath(locale, service, sub)
+  const url = absolute(href(locale, path))
+  const booking = bookingUrl || href(locale, '/contact')
+  const crumbs = [
+    { name: d.home, url: href(locale, '/') },
+    { name: d.servicesTitle, url: href(locale, '/services') },
+    { name: service.copy[locale].title, url: href(locale, servicePath(locale, service)) },
+    ...(sub ? [{ name: c.title, url: href(locale, path) }] : []),
+  ]
+  const siblings = sub ? service.subs.filter((s) => s !== sub) : service.subs
+  const others = SERVICE_PAGES.filter((s) => s !== service)
+  const eng = ENGAGEMENT[locale]
+  const L = {
+    forWho: es ? '¿Para quién es?' : 'Who is it for?',
+    deliverables: es ? 'Qué incluye' : "What's included",
+    process: es ? 'Cómo trabajo' : 'How I work',
+    proof: es ? 'Experiencia comprobable' : 'Proven experience',
+    subs: sub ? (es ? 'Servicios relacionados' : 'Related services') : es ? 'Especialidades de este servicio' : 'Specialties within this service',
+    faq: es ? 'Preguntas frecuentes' : 'Frequently asked questions',
+    others: es ? 'Otros servicios' : 'Other services',
+    contact: es ? 'Escríbeme' : 'Get in touch',
+    cta: es ? `¿Hablamos de ${c.title.toLowerCase()}?` : `Shall we talk about ${c.title.charAt(0).toLowerCase()}${c.title.slice(1)}?`,
+    ctaText: es ? 'Cuéntame tu reto y te respondo con una propuesta clara.' : 'Tell me about your challenge and I will reply with a clear proposal.',
+  }
+
+  return (
+    <div className="wrap">
+      <div className="page-head">
+        <Breadcrumbs items={crumbs} />
+        <header className="section-head">
+          <h1>{c.title}</h1>
+          <p className="lead answer-lead">{c.answer}</p>
+        </header>
+        <div className="btn-row">
+          <Link className="btn btn--primary" href={booking}>
+            {d.bookCall} <Arrow />
+          </Link>
+          <Link className="btn" href={href(locale, '/contact')}>
+            {L.contact}
+          </Link>
+        </div>
+      </div>
+
+      <div className="lp">
+        <section className="lp__block" aria-labelledby="lp-who">
+          <h2 id="lp-who">{L.forWho}</h2>
+          <ul className="lp__checks">
+            {c.forWho.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="lp__block" aria-labelledby="lp-inc">
+          <h2 id="lp-inc">{L.deliverables}</h2>
+          <ul className="lp__checks">
+            {c.deliverables.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <section className="section" aria-labelledby="lp-process">
+        <h2 id="lp-process">{L.process}</h2>
+        <ol className="lp__steps">
+          {c.process.map((s, i) => (
+            <li key={s.name}>
+              <span className="lp__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="lp__proof" aria-labelledby="lp-proof">
+        <h2 id="lp-proof">{L.proof}</h2>
+        <ul>
+          {c.proof.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+        <p className="meta">
+          <Link href={href(locale, '/experience')}>{d.experienceTitle} →</Link>
+        </p>
+      </section>
+
+      <section className="section" aria-labelledby="lp-eng">
+        <h2 id="lp-eng">{eng.title}</h2>
+        <ul className="lp__modes">
+          {eng.items.map((m) => (
+            <li key={m.name}>
+              <strong>{m.name}</strong>
+              <span>{m.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {siblings.length ? (
+        <section className="lp__related" aria-labelledby="lp-subs">
+          <h2 id="lp-subs">{L.subs}</h2>
+          <ul className="topics">
+            {siblings.map((s, i) => (
+              <li key={s.slug[locale]}>
+                <Link className={`topic tone-${(i % 4) + 1}`} href={href(locale, servicePath(locale, service, s))}>
+                  <h3>{s.copy[locale].title}</h3>
+                  <p>{s.copy[locale].metaDescription}</p>
+                  <span className="more">
+                    {es ? 'Ver más' : 'Learn more'} <Arrow />
+                  </span>
+                </Link>
+              </li>
+            ))}
+            {sub ? (
+              <li>
+                <Link className="topic tone-2" href={href(locale, servicePath(locale, service))}>
+                  <h3>{service.copy[locale].title}</h3>
+                  <p>{service.copy[locale].metaDescription}</p>
+                  <span className="more">
+                    {es ? 'Ver servicio' : 'See service'} <Arrow />
+                  </span>
+                </Link>
+              </li>
+            ) : null}
+          </ul>
+        </section>
+      ) : null}
+
+      <section className="section faq" aria-labelledby="lp-faq">
+        <h2 id="lp-faq">{L.faq}</h2>
+        {c.faq.map((f) => (
+          <details key={f.q}>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </section>
+
+      <nav className="lp__others" aria-label={L.others}>
+        <h2>{L.others}</h2>
+        <ul>
+          {others.map((s) => (
+            <li key={s.slug[locale]}>
+              <Link href={href(locale, servicePath(locale, s))}>{s.copy[locale].title}</Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="contact-card" style={{ marginTop: 'var(--step)' }}>
+        <h2>{L.cta}</h2>
+        <p>{L.ctaText}</p>
+        <div className="btn-row">
+          <Link className="btn btn--primary" href={booking}>
+            {d.bookCall} <Arrow />
+          </Link>
+          <Link className="btn" href={href(locale, '/contact')}>
+            {L.contact}
+          </Link>
+        </div>
+      </div>
+
+      <JsonLd
+        data={graph(
+          breadcrumbSchema(crumbs),
+          {
+            '@type': 'Service',
+            '@id': `${url}#service`,
+            name: c.title,
+            serviceType: c.title,
+            description: c.answer,
+            url,
+            provider: { '@id': personId },
+            areaServed: [
+              { '@type': 'Country', name: 'Mexico' },
+              { '@type': 'Country', name: 'United States' },
+              { '@type': 'Place', name: es ? 'Latinoamérica' : 'Latin America' },
+            ],
+            availableLanguage: ['es', 'en', 'fr', 'ar'],
+            keywords: c.keywords.join(', '),
+            ...(sub ? { isRelatedTo: { '@id': `${absolute(href(locale, servicePath(locale, service)))}#service` } } : {}),
+            hasOfferCatalog: {
+              '@type': 'OfferCatalog',
+              name: eng.title,
+              itemListElement: eng.items.map((m) => ({ '@type': 'Offer', name: m.name, description: m.text, itemOffered: { '@id': `${url}#service` } })),
+            },
+          },
+          {
+            '@type': 'WebPage',
+            '@id': url,
+            url,
+            name: c.metaTitle,
+            description: c.metaDescription,
+            inLanguage: es ? 'es-MX' : 'en',
+            about: { '@id': `${url}#service` },
+            author: { '@id': personId },
+            speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.answer-lead'] },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+          },
+        )}
+      />
+    </div>
+  )
+}
