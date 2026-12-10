@@ -57,6 +57,12 @@
 .profile-card__links { display: flex; gap: 14px; margin: 4px 0 0; font-weight: 700; }
 .profile-card__links a { text-decoration: none; color: var(--accent); }
 
+/* Four cards: balanced 2 x 2 grid instead of 3 + 1 */
+@media (min-width: 700px) {
+  .services:has(> :nth-child(4):last-child),
+  .pillars:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 900px) {
   /* Phones and tablets: the photo comes first, smaller, chips to its right */
   .intro .portrait { order: -1; justify-self: start; width: min(64%, 260px); margin: 0 0 8px 6px; }
@@ -70,3 +76,6 @@
   .chip--exp strong { font-size: 1.5rem; }
   .chip--brands strong { font-size: 0.82rem; }
 }
+
+/* A lone button right after the page-head title block needs the same gap as .btn-row */
+.page-head .section-head + .btn { margin-top: 28px; }

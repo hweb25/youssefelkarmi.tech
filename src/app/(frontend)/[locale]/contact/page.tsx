@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import Script from 'next/script'
 
 import { ContactForm } from '@/components/Forms'
-import { Breadcrumbs, JsonLd, SectionHead } from '@/components/ui'
+import { Breadcrumbs, JsonLd, PhotoHead, SectionHead } from '@/components/ui'
 import { getSettings } from '@/lib/data'
 import { href, isLocale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph } from '@/lib/jsonld'
@@ -31,10 +31,10 @@ export default async function Contact({ params }: Props) {
   ]
   return (
     <div className="wrap">
-      <div className="page-head page-head--ochre">
+      <PhotoHead photo={s.photo} className="page-head--ochre">
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={d.contactTitle} intro={d.contactIntro} />
-      </div>
+      </PhotoHead>
       <div className="contact-grid">
         <ContactForm locale={locale} d={d} turnstileSiteKey={turnstile} />
         <aside className="contact-side">

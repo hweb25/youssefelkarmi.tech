@@ -93,3 +93,29 @@ export function SectionHead({ title, intro, as: Tag = 'h2' }: { title: string; i
     </header>
   )
 }
+
+/** Page header with the owner's arch-framed portrait on the right (falls back to a plain header). */
+export function PhotoHead({
+  photo,
+  className,
+  children,
+}: {
+  photo?: unknown
+  className?: string
+  children: React.ReactNode
+}) {
+  const hasPhoto = Boolean(mediaOf(photo))
+  return (
+    <div className={['page-head', className, hasPhoto ? 'page-head--photo' : ''].filter(Boolean).join(' ')}>
+      <div>{children}</div>
+      {hasPhoto ? (
+        <div className="portrait portrait--about">
+          <span className="portrait__blob" aria-hidden="true" />
+          <div className="portrait__img">
+            <Img media={photo} priority sizes="(max-width: 900px) 70vw, 380px" />
+          </div>
+        </div>
+      ) : null}
+    </div>
+  )
+}

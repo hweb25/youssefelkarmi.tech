@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { Breadcrumbs, Img, JsonLd, SectionHead } from '@/components/ui'
+import { Breadcrumbs, Img, JsonLd, PhotoHead, SectionHead } from '@/components/ui'
 import type { CaseStudy, ExperienceItem } from '@/payload-types'
 import { getGlobal, getPayloadClient, getSettings } from '@/lib/data'
 import { href, isLocale, t, type Locale } from '@/lib/i18n'
@@ -39,13 +39,13 @@ export default async function Experience({ params }: Props) {
 
   return (
     <div className="wrap">
-      <div className="page-head page-head--violet">
+      <PhotoHead photo={settings.photo} className="page-head--violet">
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={d.experienceTitle} intro={d.experienceIntro} />
         <Link className="btn btn--primary" href={settings.bookingUrl || href(locale, '/contact')}>
           {d.bookCall}
         </Link>
-      </div>
+      </PhotoHead>
 
       {items.docs.length ? (
         <section className="section">
