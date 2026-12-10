@@ -5,6 +5,7 @@ import { href, t, type Locale } from '@/lib/i18n'
 
 import { NewsletterForm } from './Forms'
 import { LangSwitch } from './LangSwitch'
+import { MenuCloser } from './MenuCloser'
 import { ThemeToggle } from './ThemeToggle'
 
 export async function Header({ locale }: { locale: Locale }) {
@@ -13,6 +14,7 @@ export async function Header({ locale }: { locale: Locale }) {
   const items = nav.header ?? []
   return (
     <header className="site-header">
+      <MenuCloser />
       <a className="skip" href="#main">
         {d.skip}
       </a>
