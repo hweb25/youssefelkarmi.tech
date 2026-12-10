@@ -12,7 +12,7 @@ const alt = (path: string, avail: readonly Locale[] = locales) =>
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const payload = await getPayloadClient()
   const now = new Date().toISOString()
-  const staticPaths = ['/', '/about', '/experience', '/blog', '/services', '/contact', '/shop']
+  const staticPaths = ['/', '/about', '/experience', '/blog', '/services', '/contact']
   const entries: MetadataRoute.Sitemap = []
 
   for (const p of staticPaths)

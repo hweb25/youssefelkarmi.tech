@@ -21,7 +21,9 @@ export async function generateMetadata({ params }: Props) {
   if (!isLocale(locale)) return {}
   const cat = await getCategory(locale, slug)
   if (!cat) return {}
-  return buildMetadata({ locale, path: `/blog/category/${slug}`, title: `${cat.title} | Blog`, description: cat.description })
+  return buildMetadata({ locale, path: `/blog/category/${slug}`, title: `${cat.title}: ${t(locale).categoryMetaSuffix} | Youssef El Karmi`,
+    description: [cat.description, locale === 'es' ? 'Artículos prácticos de Youssef El Karmi con casos reales.' : 'Practical articles by Youssef El Karmi with real cases.'].filter(Boolean).join(' '),
+  })
 }
 
 /** Category = pillar hub that links to every cluster post in the topic. */

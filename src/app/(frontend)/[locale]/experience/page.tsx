@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const d = t(locale)
-  return buildMetadata({ locale, path: '/experience', title: `${d.experienceTitle} | Youssef El Karmi`, description: d.experienceIntro })
+  return buildMetadata({ locale, path: '/experience', title: `${d.experienceTitle} | Youssef El Karmi`, description: d.experienceMeta })
 }
 
 const monthYear = (iso: string | null | undefined, locale: Locale) =>

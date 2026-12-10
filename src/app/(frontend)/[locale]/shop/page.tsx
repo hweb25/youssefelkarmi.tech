@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const d = t(locale)
-  return buildMetadata({ locale, path: '/shop', title: `${d.shopTitle} | Youssef El Karmi`, description: d.shopIntro })
+  return buildMetadata({ locale, path: '/shop', title: `${d.shopTitle} | Youssef El Karmi`, description: d.shopIntro, noindex: true })
 }
 
 /** Phase 2 (BRD §6) adds courses, products and checkout. Until then: free downloads and launch list. */

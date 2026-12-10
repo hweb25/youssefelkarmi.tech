@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const d = t(locale)
-  return buildMetadata({ locale, path: '/contact', title: `${d.contactTitle} | Youssef El Karmi`, description: d.contactIntro })
+  return buildMetadata({ locale, path: '/contact', title: `${d.contactTitle} | Youssef El Karmi`, description: d.contactMeta })
 }
 
 export default async function Contact({ params }: Props) {

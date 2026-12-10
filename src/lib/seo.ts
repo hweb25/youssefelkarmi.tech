@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { absolute, href, type Locale, locales } from './i18n'
 import { mediaOf } from './data'
+import { ogImagePath } from './og'
 
 type Meta = { title?: string | null; description?: string | null; image?: unknown } | null | undefined
 
@@ -23,10 +24,13 @@ type BuildArgs = {
 }
 
 export function buildMetadata(a: BuildArgs): Metadata {
-  const title = a.meta?.title || a.title
+  const full = a.meta?.title || a.title
+  // Google cuts titles at about 60 characters: drop the brand suffix rather than lose the topic.
+  const title = full.length > 62 ? full.replace(/\s*\|\s*Youssef El Karmi$/, '') : full
   const description = (a.meta?.description || a.description || '').slice(0, 160) || undefined
   const img = mediaOf(a.meta?.image) ?? mediaOf(a.image)
-  const ogUrl = img?.sizes?.og?.url ?? img?.url
+  // Pages without their own image get a generated, branded preview card.
+  const ogUrl = img?.sizes?.og?.url ?? img?.url ?? ogImagePath(title, a.locale)
   const avail = a.availableLocales ?? [...locales]
   const languages: Record<string, string> = {}
   const pathFor = (l: Locale) => a.pathByLocale?.[l] ?? a.path
@@ -46,7 +50,7 @@ export function buildMetadata(a: BuildArgs): Metadata {
       url: absolute(href(a.locale, a.path)),
       siteName: 'Youssef El Karmi',
       locale: a.locale === 'es' ? 'es_MX' : 'en_US',
-      ...(ogUrl ? { images: [{ url: absolute(ogUrl), width: 1200, height: 630, alt: img?.alt ?? title }] } : {}),
+      ...(ogUrl ? { images: [{ url: absolute(ogUrl), width: 1200, height: 630, alt: img?.alt || title }] } : {}),
       ...(a.publishedTime ? { publishedTime: a.publishedTime } : {}),
       ...(a.modifiedTime ? { modifiedTime: a.modifiedTime } : {}),
     },
