@@ -161,3 +161,21 @@
 
 /* Never scroll sideways on phones (clip keeps the sticky header working) */
 html, body { overflow-x: clip; }
+
+/* Home hero: photo painted inside a brush stroke, black brush stroke behind it */
+.intro .portrait { width: min(100%, 400px); aspect-ratio: 1; }
+.intro .portrait__blob {
+  inset: 2% -2% 4% 4%; border-radius: 0; opacity: 1; transform: rotate(-9deg);
+  background: var(--ink);
+  -webkit-mask: url('/brush-back.svg') center / 100% 100% no-repeat; mask: url('/brush-back.svg') center / 100% 100% no-repeat;
+}
+.intro .portrait__img {
+  inset: 5% 4% 3% 2%; border-radius: 0; box-shadow: none; outline: none; background: var(--bg-soft);
+  -webkit-mask: url('/brush-photo.svg') center / 100% 100% no-repeat; mask: url('/brush-photo.svg') center / 100% 100% no-repeat;
+}
+.intro .portrait__img img { object-position: 50% 26%; }
+.intro .chip--exp { top: 8%; left: -14%; }
+.intro .chip--brands { bottom: 6%; right: -10%; }
+@media (max-width: 900px) {
+  .intro .portrait { width: min(70%, 280px); }
+}

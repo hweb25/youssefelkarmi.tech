@@ -113,29 +113,6 @@ const copy: Record<Locale, Record<string, string>> = {
   },
 }
 
-/** The "brands I've worked with" strip: each brand links to its own site; brands without a logo file show as a wordmark. Heights balance visual weight. */
-type Logo = { src: string; alt: string; w: number; h: number; url?: string; solid?: boolean; multiply?: boolean }
-const logo = (src: string, alt: string, ratio: number, h: number, extra: Partial<Logo> = {}): Logo => ({ src, alt, w: Math.round(ratio * h), h, ...extra })
-const BRAND_LOGOS: Record<string, Logo[]> = {
-  'Sephora México': [logo('/logos/sephora.svg', 'Sephora', 1000 / 129.6, 17, { url: 'https://www.sephora.com.mx' })],
-  Zara: [logo('/logos/zara.svg', 'Zara', 1000 / 420.6, 22, { url: 'https://www.zara.com', solid: true })],
-  'Danone · Oikos': [
-    logo('/logos/danone.png', 'Danone', 177 / 180, 52, { url: 'https://www.danone.com', multiply: true }),
-    logo('/logos/oikos.svg', 'Oikos', 180 / 74, 30, { url: 'https://www.oikos.com', solid: true }),
-  ],
-  'Happy Family Organics': [logo('/logos/happy-family.svg', 'Happy Family Organics', 270.49 / 98.73, 36, { url: 'https://www.happyfamilyorganics.com' })],
-  "O'Reilly Auto Parts": [logo('/logos/oreilly.svg', "O'Reilly Auto Parts", 289 / 62, 30, { url: 'https://www.oreillyauto.com' })],
-  'Balfour & Co.': [logo('/logos/balfour.png', 'Balfour & Co.', 185 / 40, 26, { url: 'https://www.balfour.com', solid: true })],
-  'RIU Hotels & Resorts': [logo('/logos/riu.svg', 'RIU Hotels & Resorts', 117 / 49, 24, { url: 'https://www.riu.com' })],
-  Avira: [logo('/logos/avira.svg', 'Avira', 141 / 45.667, 28, { url: 'https://www.avira.com' })],
-}
-/** Wordmarks for brands without a logo file yet. */
-const BRAND_URLS: Record<string, string> = {
-  Mango: 'https://shop.mango.com',
-  GradImages: 'https://www.gradimages.com',
-  "Molly's Custom Silver": 'https://www.mollyscustomsilver.com',
-}
-
 export default async function Home({ params }: Props) {
   const { locale } = await params
   if (!isLocale(locale)) notFound()
@@ -243,41 +220,7 @@ export default async function Home({ params }: Props) {
       </section>
 
       <div className="wrap" style={{ paddingBottom: 'clamp(40px, 6vw, 72px)' }}>
-        <p className="kicker" style={{ textAlign: 'center' }}>
-          {h.brandsTitle}
-        </p>
-        <div className="proof">
-          {home.proof?.length
-            ? home.proof.map((p) => (mediaOf(p.logo) ? <Img key={p.id} media={p.logo} sizes="140px" /> : <span key={p.id}>{p.label}</span>))
-            : h.brands.map((b) =>
-                BRAND_LOGOS[b] ? (
-                  BRAND_LOGOS[b].map((l) => (
-                    <a key={l.src} className="brand-link" href={l.url} target="_blank" rel="noopener" aria-label={l.alt}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        className={`brand-logo${l.solid ? ' brand-logo--solid' : ''}${l.multiply ? ' brand-logo--flat' : ''}`}
-                        src={l.src}
-                        alt={l.alt}
-                        width={l.w}
-                        height={l.h}
-                        style={{ height: l.h }}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </a>
-                  ))
-                ) : BRAND_URLS[b] ? (
-                  <a key={b} className="brand-link brand-word" href={BRAND_URLS[b]} target="_blank" rel="noopener">
-                    {b}
-                  </a>
-                ) : (
-                  <span key={b} className="brand-word">
-                    {b}
-                  </span>
-                ),
-              )}
-        </div>
-        <ul className="lp__modes" style={{ marginTop: 'clamp(32px, 5vw, 56px)' }}>
+        <ul className="lp__modes">
           {h.stats.map((st) => (
             <li key={st.label}>
               <strong style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', lineHeight: 1.1, color: 'var(--accent)' }}>{st.num}</strong>
