@@ -162,38 +162,24 @@
 /* Never scroll sideways on phones (clip keeps the sticky header working) */
 html, body { overflow-x: clip; }
 
-/* Home hero: photo painted inside a brush stroke, black brush stroke behind it */
-.intro .portrait { width: min(100%, 400px); aspect-ratio: 1; }
-.intro .portrait__blob {
-  inset: 2% -2% 4% 4%; border-radius: 0; opacity: 1; transform: rotate(-9deg);
-  background: var(--ink);
-  -webkit-mask: url('/brush-back.svg') center / 100% 100% no-repeat; mask: url('/brush-back.svg') center / 100% 100% no-repeat;
+/* Home hero and inner page headers: photo as a clean rounded square */
+.intro .portrait, .portrait--about:not(.art) { aspect-ratio: 1; }
+.intro .portrait { width: min(100%, 380px); }
+.portrait--about:not(.art) { width: min(100%, 320px); }
+.intro .portrait__blob, .portrait--about:not(.art) .portrait__blob { display: none; }
+.intro .portrait__img, .portrait--about:not(.art) .portrait__img {
+  inset: 0; border-radius: 28px; -webkit-mask: none; mask: none; background: var(--bg-soft);
+  box-shadow: var(--shadow-lift); outline: 1px solid var(--line); outline-offset: -1px;
 }
-.intro .portrait__img {
-  inset: 5% 4% 3% 2%; border-radius: 0; box-shadow: none; outline: none; background: var(--bg-soft);
-  -webkit-mask: url('/brush-photo.svg') center / 100% 100% no-repeat; mask: url('/brush-photo.svg') center / 100% 100% no-repeat;
-}
-.intro .portrait__img img { object-position: 50% 26%; }
-.intro .chip--exp { top: 8%; left: -14%; }
-.intro .chip--brands { bottom: 6%; right: -10%; }
+.intro .portrait__img img, .portrait--about:not(.art) .portrait__img img { object-position: 50% 24%; }
+.intro .chip--exp { top: 10%; left: -14%; }
+.intro .chip--brands { bottom: 8%; right: -12%; }
 @media (max-width: 900px) {
-  .intro .portrait { width: min(66%, 260px); }
+  .intro .portrait, .portrait--about:not(.art) { width: min(66%, 260px); }
+  .intro .portrait__img, .portrait--about:not(.art) .portrait__img { border-radius: 22px; }
   .intro .chip--exp { left: auto; right: -34%; top: 12%; }
   .intro .chip--brands { right: -40%; bottom: 8%; }
 }
-
-/* Inner page headers (About, Experience, Services, Contact): same brush-stroke photo as the home hero */
-.portrait--about:not(.art) { aspect-ratio: 1; width: min(100%, 340px); }
-.portrait--about:not(.art) .portrait__blob {
-  inset: 2% -2% 4% 4%; border-radius: 0; opacity: 1; transform: rotate(-9deg); background: var(--ink);
-  -webkit-mask: url('/brush-back.svg') center / 100% 100% no-repeat; mask: url('/brush-back.svg') center / 100% 100% no-repeat;
-}
-.portrait--about:not(.art) .portrait__img {
-  inset: 5% 4% 3% 2%; border-radius: 0; box-shadow: none; outline: none; background: var(--bg-soft);
-  -webkit-mask: url('/brush-photo.svg') center / 100% 100% no-repeat; mask: url('/brush-photo.svg') center / 100% 100% no-repeat;
-}
-.portrait--about:not(.art) .portrait__img img { object-position: 50% 26%; }
-@media (max-width: 900px) { .portrait--about:not(.art) { width: min(66%, 260px); } }
 
 /* Experience timeline: each role is a card; results fill the right column on wide screens */
 .timeline { margin-left: 8px; }
