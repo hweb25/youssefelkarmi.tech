@@ -181,3 +181,16 @@ html, body { overflow-x: clip; }
   .intro .chip--exp { left: auto; right: -34%; top: 12%; }
   .intro .chip--brands { right: -40%; bottom: 8%; }
 }
+
+/* Inner page headers (About, Experience, Services, Contact): same brush-stroke photo as the home hero */
+.portrait--about:not(.art) { aspect-ratio: 1; width: min(100%, 340px); }
+.portrait--about:not(.art) .portrait__blob {
+  inset: 2% -2% 4% 4%; border-radius: 0; opacity: 1; transform: rotate(-9deg); background: var(--ink);
+  -webkit-mask: url('/brush-back.svg') center / 100% 100% no-repeat; mask: url('/brush-back.svg') center / 100% 100% no-repeat;
+}
+.portrait--about:not(.art) .portrait__img {
+  inset: 5% 4% 3% 2%; border-radius: 0; box-shadow: none; outline: none; background: var(--bg-soft);
+  -webkit-mask: url('/brush-photo.svg') center / 100% 100% no-repeat; mask: url('/brush-photo.svg') center / 100% 100% no-repeat;
+}
+.portrait--about:not(.art) .portrait__img img { object-position: 50% 26%; }
+@media (max-width: 900px) { .portrait--about:not(.art) { width: min(66%, 260px); } }
