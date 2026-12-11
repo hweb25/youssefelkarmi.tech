@@ -177,5 +177,7 @@ html, body { overflow-x: clip; }
 .intro .chip--exp { top: 8%; left: -14%; }
 .intro .chip--brands { bottom: 6%; right: -10%; }
 @media (max-width: 900px) {
-  .intro .portrait { width: min(70%, 280px); }
+  .intro .portrait { width: min(66%, 260px); }
+  .intro .chip--exp { left: auto; right: -34%; top: 12%; }
+  .intro .chip--brands { right: -40%; bottom: 8%; }
 }
