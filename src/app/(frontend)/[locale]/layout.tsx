@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import Script from 'next/script'
 import React from 'react'
 
+import { AskMe } from '@/components/AskMe'
 import { Footer, Header } from '@/components/Chrome'
 import { JsonLd } from '@/components/ui'
 import { getSettings } from '@/lib/data'
@@ -71,6 +72,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <Header locale={locale} />
         <main id="main">{children}</main>
         <Footer locale={locale} />
+        {/* The chat only shows once an API key is configured on the server. */}
+        {process.env.ANTHROPIC_API_KEY ? <AskMe locale={locale} /> : null}
         <JsonLd data={graph(personSchema(s), websiteSchema(s, locale))} />
         {/* Google Analytics 4: loads after the page is idle, and only on the live domain
             (the password-protected dev site runs the same build and must not be counted). */}
