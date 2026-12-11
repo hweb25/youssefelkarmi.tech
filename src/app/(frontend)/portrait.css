@@ -12,7 +12,7 @@
 .scroll-hint { display: none; }
 
 /* Hero portrait */
-.portrait { position: relative; justify-self: center; width: min(100%, 440px); aspect-ratio: 4 / 5; margin: 0; }
+.portrait { position: relative; justify-self: center; width: min(100%, 360px); aspect-ratio: 4 / 5; margin: 0; }
 .portrait__blob {
   position: absolute; inset: 7% -5% -4% 9%; z-index: 0; border-radius: 999px 999px 28px 28px;
   background: linear-gradient(160deg, var(--accent) 0%, var(--accent-deep) 100%); opacity: 0.92;
@@ -35,7 +35,7 @@
 .chip span { font-size: 0.8rem; color: var(--ink-soft); }
 .chip strong { font-weight: 800; letter-spacing: -0.01em; }
 .chip--exp { top: 12%; left: -12%; grid-template-columns: auto auto; align-items: center; gap: 10px; }
-.chip--exp strong { font-size: 2rem; line-height: 1; color: var(--accent); }
+.chip--exp strong { font-size: 1.7rem; line-height: 1; color: var(--ink); }
 .chip--exp span { max-width: 9ch; }
 .chip--brands { bottom: 9%; right: -14%; }
 .chip--brands strong { font-size: 0.95rem; }
