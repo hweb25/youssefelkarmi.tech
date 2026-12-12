@@ -44,8 +44,16 @@ export function AskMe({ locale }: { locale: Locale }) {
   const [input, setInput] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [ready, setReady] = useState(false)
   const list = useRef<HTMLDivElement>(null)
   const field = useRef<HTMLTextAreaElement>(null)
+
+  useEffect(() => {
+    fetch('/api/ask')
+      .then((r) => r.json())
+      .then((d: { ready?: boolean }) => setReady(Boolean(d.ready)))
+      .catch(() => setReady(false))
+  }, [])
 
   useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight })
@@ -82,6 +90,8 @@ export function AskMe({ locale }: { locale: Locale }) {
       setBusy(false)
     }
   }
+
+  if (!ready) return null
 
   return (
     <>

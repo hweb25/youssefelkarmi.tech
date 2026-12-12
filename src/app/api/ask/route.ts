@@ -111,3 +111,8 @@ export async function POST(req: Request) {
     return Response.json({ error: 'failed' }, { status: 502 })
   }
 }
+
+/** Lets the page show the "Ask me" button only when the server has an API key. */
+export async function GET() {
+  return Response.json({ ready: Boolean(process.env.ANTHROPIC_API_KEY) }, { headers: { 'cache-control': 'no-store' } })
+}
