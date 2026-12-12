@@ -15,6 +15,14 @@ export function personSchema(s: SiteSetting) {
     url: absolute('/'),
     jobTitle: s.jobTitle || undefined,
     description: s.shortBio || undefined,
+    // Tells search engines and AI answers which Youssef El Karmi this is (other people share the name).
+    disambiguatingDescription:
+      'Senior Product Owner and SEO, e-commerce and AI consultant based in Mexico City; author of youssefelkarmi.tech. Worked with Sephora Mexico, Danone and O\'Reilly Auto Parts.',
+    mainEntityOfPage: absolute('/es/sobre-mi'),
+    hasOccupation: [
+      { '@type': 'Occupation', name: 'Senior Product Owner', occupationLocation: { '@type': 'City', name: 'Mexico City' } },
+      { '@type': 'Occupation', name: 'SEO and GEO consultant', occupationLocation: { '@type': 'City', name: 'Mexico City' } },
+    ],
     image: photo?.url ? absolute(photo.url) : undefined,
     sameAs: (s.sameAs ?? []).map((x) => x.url).filter(Boolean),
     email: s.contactEmail ? `mailto:${s.contactEmail}` : undefined,

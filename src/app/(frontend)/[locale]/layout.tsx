@@ -50,7 +50,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       other: s.bingSiteVerification ? { 'msvalidate.01': s.bingSiteVerification } : undefined,
     },
     alternates: { types: { 'application/rss+xml': `${siteUrl}/feed/${locale}` } },
-    icons: { icon: '/icon.svg' },
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: '48x48' },
+        { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+        { url: '/icon.svg', type: 'image/svg+xml' },
+      ],
+      apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
+    },
   }
 }
 
