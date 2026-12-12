@@ -95,7 +95,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 /* ---- Page heads: left-aligned, quiet, one accent line ---- */
 .page-head, .article-head {
   position: relative; isolation: isolate;
-  padding: clamp(56px, 8vw, 112px) 0 clamp(40px, 5vw, 64px);
+  padding-block: clamp(56px, 8vw, 112px) clamp(40px, 5vw, 64px);
   margin-bottom: clamp(40px, 6vw, 72px);
 }
 .page-head::before, .article-head::before {
