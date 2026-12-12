@@ -1,6 +1,6 @@
 import type { CollectionBeforeChangeHook, CollectionConfig, Where } from 'payload'
 
-import { hasRole, isLoggedIn, publishedOrStaff } from '../access'
+import { hasRole, isLoggedIn, isStaffField, publishedOrStaff } from '../access'
 import { slugField } from '../fields/slug'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidate'
 
@@ -130,6 +130,7 @@ export const Posts: CollectionConfig = {
     },
     {
       name: 'reviewStatus',
+      access: { read: isStaffField },
       type: 'select',
       options: [
         { label: 'Pending review', value: 'pending' },
@@ -139,7 +140,7 @@ export const Posts: CollectionConfig = {
       ],
       admin: { position: 'sidebar', description: 'Community and AI posts' },
     },
-    { name: 'reviewNotes', type: 'textarea', admin: { position: 'sidebar' } },
+    { name: 'reviewNotes', type: 'textarea', access: { read: isStaffField }, admin: { position: 'sidebar' } },
     {
       name: 'aiAssisted',
       type: 'checkbox',

@@ -3,7 +3,7 @@
 import { useActionState } from 'react'
 
 import { contactAction, type FormState, leadMagnetAction, subscribeAction } from '@/app/(frontend)/actions'
-import type { Dict, Locale } from '@/lib/i18n'
+import { type Dict, href, type Locale } from '@/lib/i18n'
 
 /** Visually hidden field that bots fill in and humans never see. */
 const Honeypot = () => (
@@ -13,6 +13,20 @@ const Honeypot = () => (
       <input type="text" name="website" tabIndex={-1} autoComplete="off" />
     </label>
   </div>
+)
+
+/** Privacy line under each form (LFPDPPP: tell people how their data is used before they send it). */
+const PrivacyNote = ({ locale, newsletter = false }: { locale: Locale; newsletter?: boolean }) => (
+  <p className="form-note">
+    {locale === 'es'
+      ? newsletter
+        ? 'Sin spam; puedes darte de baja cuando quieras. '
+        : 'Uso tus datos solo para responderte. '
+      : newsletter
+        ? 'No spam; unsubscribe any time. '
+        : 'I only use your details to reply to you. '}
+    <a href={href(locale, '/aviso-de-privacidad')}>{locale === 'es' ? 'Aviso de privacidad' : 'Privacy Notice'}</a>
+  </p>
 )
 
 const ErrorMsg = ({ state, d }: { state: FormState; d: Dict }) =>
@@ -36,6 +50,7 @@ export function NewsletterForm({ locale, d, source = 'newsletter', compact = fal
         {d.subscribe}
       </button>
       <ErrorMsg state={state} d={d} />
+      {compact ? null : <PrivacyNote locale={locale} newsletter />}
     </form>
   )
 }
@@ -62,6 +77,7 @@ export function LeadMagnetForm({ locale, d, slug }: { locale: Locale; d: Dict; s
         {d.getIt}
       </button>
       <ErrorMsg state={state} d={d} />
+      <PrivacyNote locale={locale} newsletter />
     </form>
   )
 }
@@ -105,6 +121,7 @@ export function ContactForm({ locale, d, turnstileSiteKey }: { locale: Locale; d
         <textarea name="message" required minLength={10} maxLength={5000} rows={6} />
       </label>
       {turnstileSiteKey ? <div className="cf-turnstile" data-sitekey={turnstileSiteKey} /> : null}
+      <PrivacyNote locale={locale} />
       <button type="submit" className="btn btn--primary" disabled={pending}>
         {pending ? d.sending : d.send}
       </button>

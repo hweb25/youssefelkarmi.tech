@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { getLegalPages, getNavigation, getSettings } from '@/lib/data'
 import { href, t, type Locale } from '@/lib/i18n'
+import { CookieSettingsButton } from './CookieConsent'
 
 import { NewsletterForm } from './Forms'
 import { LangSwitch } from './LangSwitch'
@@ -146,7 +147,7 @@ export async function Footer({ locale }: { locale: Locale }) {
         </div>
         <p className="site-footer__legal">
           © {new Date().getFullYear()} {settings.personName}. {d.rights} ·{' '}
-          <a href={`/feed/${locale}`}>{d.rss}</a>
+          <a href={`/feed/${locale}`}>{d.rss}</a> · <CookieSettingsButton locale={locale} />
         </p>
       </div>
     </footer>

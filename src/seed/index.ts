@@ -1,6 +1,7 @@
 import type { Payload } from 'payload'
 
 import { refreshAboutStory } from './about'
+import { LEGAL, refreshLegalPages } from './legal'
 import { attachArticleCovers, ensureStarterPosts, repairSpanishSkillGroups } from './posts'
 import { richText } from './richtext'
 
@@ -15,46 +16,7 @@ const pillars: { slug: string; es: string; en: string; esD: string; enD: string 
   { slug: 'crm-lealtad', es: 'CRM y lealtad', en: 'CRM & loyalty', esD: 'Retención, CRM y programas de lealtad que generan recompra.', enD: 'Retention, CRM and loyalty programs that drive repeat purchases.' },
 ]
 
-const legal: { slug: string; es: [string, string[]]; en: [string, string[]] }[] = [
-  {
-    slug: 'aviso-de-privacidad',
-    es: ['Aviso de privacidad', [
-      'Este aviso describe cómo Youssef El Karmi, responsable del sitio youssefelkarmi.tech, trata tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y, cuando aplica, el Reglamento General de Protección de Datos (RGPD).',
-      '## Datos que recopilamos',
-      'Nombre, correo electrónico y el contenido de los mensajes que envías mediante formularios; datos de cuenta y compras cuando te registras o compras; y datos técnicos básicos de navegación.',
-      '## Finalidades',
-      'Responder tus solicitudes, enviarte el boletín si te suscribes, entregar productos y cursos adquiridos, y mejorar el sitio.',
-      '## Tus derechos ARCO',
-      'Puedes acceder, rectificar, cancelar u oponerte al tratamiento de tus datos, así como retirar tu consentimiento, escribiendo desde la página de contacto.',
-      'Este texto es una versión inicial pendiente de revisión legal.',
-    ]],
-    en: ['Privacy Notice', [
-      'This notice explains how Youssef El Karmi, who runs youssefelkarmi.tech, processes your personal data under Mexico’s Federal Law on the Protection of Personal Data (LFPDPPP) and, where applicable, the GDPR.',
-      '## Data we collect',
-      'Name, email address and the content of messages you send through forms; account and purchase data when you sign up or buy; and basic technical browsing data.',
-      '## Purposes',
-      'Answering your requests, sending the newsletter if you subscribe, delivering purchased products and courses, and improving the site.',
-      '## Your rights',
-      'You can access, correct, delete or object to the processing of your data, and withdraw consent, by writing through the contact page.',
-      'This text is an initial version pending legal review.',
-    ]],
-  },
-  {
-    slug: 'terminos-de-uso',
-    es: ['Términos de uso', ['Al usar este sitio aceptas estos términos. El contenido es informativo y está protegido por derechos de autor; no puede reproducirse sin permiso.', 'Este texto es una versión inicial pendiente de revisión legal.']],
-    en: ['Terms of Use', ['By using this site you accept these terms. Content is informational and protected by copyright; it may not be reproduced without permission.', 'This text is an initial version pending legal review.']],
-  },
-  {
-    slug: 'politica-de-cookies',
-    es: ['Política de cookies', ['Usamos solo cookies necesarias para el funcionamiento del sitio y de tu cuenta. La analítica que usamos no utiliza cookies. Si en el futuro se añaden cookies de analítica o marketing, se cargarán solo con tu consentimiento.']],
-    en: ['Cookie Policy', ['We only use cookies required for the site and your account to work. Our analytics does not use cookies. If analytics or marketing cookies are added later, they will only load with your consent.']],
-  },
-  {
-    slug: 'politica-de-reembolsos',
-    es: ['Política de reembolsos', ['Los cursos y productos digitales cuentan con una garantía cuyo plazo se indica en cada producto. Al aprobarse un reembolso, el acceso al producto se revoca automáticamente.', 'Este texto es una versión inicial pendiente de revisión legal.']],
-    en: ['Refund Policy', ['Courses and digital products come with a guarantee whose period is shown on each product. When a refund is approved, access to the product is revoked automatically.', 'This text is an initial version pending legal review.']],
-  },
-]
+const legal = LEGAL
 
 const services: { slug: string; es: [string, string]; en: [string, string] }[] = [
   { slug: 'consultoria-de-producto', es: ['Consultoría de producto', 'Estrategia de producto, discovery, PRDs y priorización de roadmap para equipos que necesitan avanzar con claridad.'], en: ['Product consulting', 'Product strategy, discovery, PRDs and roadmap prioritisation for teams that need to move with clarity.'] },
@@ -97,7 +59,7 @@ export async function seed(payload: Payload): Promise<void> {
     const settings: any = await payload.findGlobal({ slug: 'site-settings', locale: 'es', fallbackLocale: false })
     if (settings?.tagline) {
       await repairHomePillars(payload)
-      for (const step of [repairSpanishSkillGroups, ensureStarterPosts, attachArticleCovers, refreshAboutStory]) {
+      for (const step of [repairSpanishSkillGroups, ensureStarterPosts, attachArticleCovers, refreshAboutStory, refreshLegalPages]) {
         try {
           await step(payload)
         } catch (err) {

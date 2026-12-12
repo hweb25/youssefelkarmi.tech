@@ -5,10 +5,11 @@ import Script from 'next/script'
 import React from 'react'
 
 import { AskMe } from '@/components/AskMe'
+import { CookieConsent } from '@/components/CookieConsent'
 import { Footer, Header } from '@/components/Chrome'
 import { JsonLd } from '@/components/ui'
 import { getSettings } from '@/lib/data'
-import { isLocale, siteUrl } from '@/lib/i18n'
+import { href, isLocale, siteUrl } from '@/lib/i18n'
 import { graph, personSchema, websiteSchema } from '@/lib/jsonld'
 
 import '../styles.css'
@@ -83,11 +84,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         {/* The chat only shows once an API key is configured on the server. */}
         {process.env.ANTHROPIC_API_KEY ? <AskMe locale={locale} /> : null}
         <JsonLd data={graph(personSchema(s), websiteSchema(s, locale))} />
-        {/* Google Analytics 4: loads after the page is idle, and only on the live domain
-            (the password-protected dev site runs the same build and must not be counted). */}
-        <Script id="ga4" strategy="lazyOnload">
-          {`(function(){if(location.hostname!=='${GA_HOST}')return;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(g)})()`}
-        </Script>
+        {/* Google Analytics 4 loads only after the visitor accepts cookies, and only on the live domain. */}
+        <CookieConsent locale={locale} gaId={GA_ID} host={GA_HOST} policyHref={href(locale, '/politica-de-cookies')} />
         {s.plausibleDomain ? (
           <Script defer data-domain={s.plausibleDomain} src="https://plausible.io/js/script.js" strategy="lazyOnload" />
         ) : null}
