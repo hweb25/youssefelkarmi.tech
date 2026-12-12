@@ -7,7 +7,6 @@ import { getGlobal, getSettings, mediaOf } from '@/lib/data'
 import { absolute, href, isLocale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph, personId } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
-import { SERVICE_PAGES, servicePath } from '@/lib/service-pages'
 
 export const revalidate = 3600
 type Props = { params: Promise<{ locale: string }> }
@@ -37,16 +36,13 @@ export default async function About({ params }: Props) {
           <div>
             <Breadcrumbs items={crumbs} />
             <SectionHead as="h1" title={about.title} intro={about.intro} />
-            <div className="btn-row">
-              <Link className="btn btn--primary" href={settings.bookingUrl || href(locale, '/contact')}>
-                {d.bookCall}
-              </Link>
-              {cv?.url ? (
+            {cv?.url ? (
+              <div className="btn-row">
                 <a className="btn" href={cv.url} download>
                   {d.downloadCv}
                 </a>
-              ) : null}
-            </div>
+              </div>
+            ) : null}
           </div>
           {photo ? (
             <div className="portrait portrait--about">
@@ -62,36 +58,6 @@ export default async function About({ params }: Props) {
         <div className="wrap article-layout">
           <div>
             <Rich data={about.story} />
-            {about.mission ? (
-              <>
-                <h2>{d.mission}</h2>
-                <p className="lead">{about.mission}</p>
-              </>
-            ) : null}
-            {about.values?.length ? (
-              <>
-                <h2 style={{ marginTop: 48 }}>{d.values}</h2>
-                <div className="pillars">
-                  {about.values.map((v, i) => (
-                    <div className="pillar" key={v.id}>
-                      <span className="pillar__num">{String(i + 1).padStart(2, '0')}</span>
-                      <h3>{v.title}</h3>
-                      {v.text ? <p>{v.text}</p> : null}
-                    </div>
-                  ))}
-                </div>
-              </>
-            ) : null}
-            <h2 style={{ marginTop: 48 }}>{locale === 'es' ? 'Cómo puedo ayudarte' : 'How I can help'}</h2>
-            <ul>
-              {SERVICE_PAGES.map((sp) => (
-                <li key={sp.cmsSlug}>
-                  <Link href={href(locale, servicePath(locale, sp))}>{sp.copy[locale].title}</Link>
-                  {': '}
-                  {sp.copy[locale].metaDescription}
-                </li>
-              ))}
-            </ul>
             {about.mentions?.length ? (
               <>
                 <h2 style={{ marginTop: 48 }}>{d.mentions}</h2>
@@ -122,8 +88,8 @@ export default async function About({ params }: Props) {
               ) : null}
               <p className="profile-card__name">{settings.personName || 'Youssef El Karmi'}</p>
               {settings.jobTitle ? <p className="profile-card__role">{settings.jobTitle}</p> : null}
-              <Link className="btn btn--primary" href={settings.bookingUrl || href(locale, '/contact')}>
-                {d.bookCall}
+              <Link className="btn" href={href(locale, '/contact')}>
+                {locale === 'es' ? 'Contacto' : 'Contact'}
               </Link>
               {settings.sameAs?.length ? (
                 <p className="profile-card__links">
