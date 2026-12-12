@@ -1,7 +1,7 @@
 import type { Payload } from 'payload'
 
 import { refreshAboutStory } from './about'
-import { ensureStarterPosts, repairSpanishSkillGroups } from './posts'
+import { attachArticleCovers, ensureStarterPosts, repairSpanishSkillGroups } from './posts'
 import { richText } from './richtext'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -97,7 +97,7 @@ export async function seed(payload: Payload): Promise<void> {
     const settings: any = await payload.findGlobal({ slug: 'site-settings', locale: 'es', fallbackLocale: false })
     if (settings?.tagline) {
       await repairHomePillars(payload)
-      for (const step of [repairSpanishSkillGroups, ensureStarterPosts, refreshAboutStory]) {
+      for (const step of [repairSpanishSkillGroups, ensureStarterPosts, attachArticleCovers, refreshAboutStory]) {
         try {
           await step(payload)
         } catch (err) {

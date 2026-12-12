@@ -95,3 +95,15 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 
 /* Home "About me" teaser: the person, not the engagement formats */
 .about-teaser .values { display: none; }
+
+/* Blog: the newest article leads as a wide feature card (magazine style) */
+@media (min-width: 900px) {
+  .grid:has(> .card:nth-child(4)) > .card:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .grid:has(> .card:nth-child(4)) > .card:first-child .card__media { height: 100%; }
+  .grid:has(> .card:nth-child(4)) > .card:first-child .card__media img { height: 100%; aspect-ratio: auto; min-height: 380px; }
+  .grid:has(> .card:nth-child(4)) > .card:first-child .card__body { justify-content: center; padding: clamp(28px, 4vw, 56px); }
+  .grid:has(> .card:nth-child(4)) > .card:first-child .card__title { font-size: clamp(1.8rem, 2.8vw, 2.6rem); line-height: 1.1; letter-spacing: -0.03em; }
+  .grid:has(> .card:nth-child(4)) > .card:first-child .card__text { -webkit-line-clamp: 4; font-size: 1.05rem; }
+  .grid:has(> .card:nth-child(4)) > .card:first-child .card__body .meta { margin-top: 18px; }
+}
+.card__media img { transition: transform 0.6s var(--ease); }

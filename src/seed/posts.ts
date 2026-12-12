@@ -975,3 +975,45 @@ export async function repairSpanishSkillGroups(payload: Payload): Promise<void> 
   await payload.updateGlobal({ slug: 'about-page', locale: 'es', data: { skills: fixed } as any })
   payload.logger.info('Seed: filled Spanish skill group names')
 }
+
+/**
+ * Feature images for the starter articles (photos from Unsplash, free licence), shipped in
+ * public/covers/<slug>.jpg. Attached only to articles that still have no image, so an image
+ * chosen in the admin is never replaced.
+ */
+export async function attachArticleCovers(payload: Payload): Promise<void> {
+  const fs = await import('node:fs')
+  const path = await import('node:path')
+  const dir = path.resolve(process.cwd(), 'public/covers')
+  const owner = await payload.find({ collection: 'users', where: { roles: { contains: 'owner' } }, limit: 1, depth: 0 })
+  const user: any = owner.docs[0]
+  // Act as the owner: without a user, the review hook would mark the articles as community posts.
+  if (!user) return
+  if (!user.collection) user.collection = 'users'
+  let attached = 0
+  for (const a of ARTICLES) {
+    const file = path.join(dir, `${a.slug}.jpg`)
+    if (!fs.existsSync(file)) continue
+    const found = await payload.find({ collection: 'posts', where: { slug: { equals: a.slug } }, limit: 1, depth: 0, draft: true } as any)
+    const post: any = found.docs[0]
+    if (!post || post.heroImage) continue
+    const media: any = await payload.create({
+      collection: 'media',
+      locale: 'es',
+      data: { alt: a.es.title } as any,
+      filePath: file,
+      overrideAccess: true,
+    } as any)
+    await payload.update({ collection: 'media', id: media.id, locale: 'en', data: { alt: a.en.title } as any, overrideAccess: true })
+    await payload.update({
+      collection: 'posts',
+      id: post.id,
+      draft: false,
+      user,
+      overrideAccess: true,
+      data: { heroImage: media.id, ...(post._status === 'published' ? { _status: 'published' } : {}) } as any,
+    } as any)
+    attached++
+  }
+  if (attached) payload.logger.info(`Seed: attached ${attached} article cover image(s)`)
+}
