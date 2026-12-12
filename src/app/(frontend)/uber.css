@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Uber-style layer: black header bar, black / white / grey, bold type,
+   8px buttons, grey tiles without borders. Loaded after styles.css and portrait.css.
+   ========================================================================== */
+
+/* ---- Black header bar (light and dark mode) ---- */
+.site-header {
+  --bg: #000000; --ink: #ffffff; --ink-soft: #afafaf; --surface: #141414; --bg-soft: #1f1f1f;
+  --line: #2a2a2a; --line-strong: #4b4b4b; --accent: #ffffff; --accent-ink: #000000; --accent-wash: rgba(255, 255, 255, 0.1);
+  background: #000000; color: #ffffff; border-bottom-color: #000000;
+}
+.site-header .brand, .site-header .brand:hover { color: #ffffff; }
+.brand__mark { background: #ffffff; color: #000000; }
+.brand__mark::before { display: none; }
+.site-header .nav > ul > li > a:hover, .site-header .nav summary:hover, .site-header .nav details[open] summary, .site-header .nav a[aria-current='page'] {
+  color: #ffffff; background: #282828;
+}
+.site-header .nav__tools .btn { background: #ffffff; border-color: #ffffff; color: #000000; }
+.site-header .nav__tools .btn:hover { background: #e2e2e2; border-color: #e2e2e2; color: #000000; }
+.site-header .icon-link:hover { background: #282828; color: #ffffff; }
+.site-header .lang:hover { border-color: #ffffff; color: #ffffff; }
+.site-header .mega { background: #141414; border-color: #2a2a2a; }
+.site-header .mega li a:hover { background: #282828; color: #ffffff; }
+.site-header .mega__all { color: #ffffff !important; }
+
+/* ---- Buttons: Uber rectangles with 8px corners ---- */
+.btn { border-radius: 8px; font-weight: 600; }
+.btn:hover { transform: none; border-color: var(--ink); color: var(--ink); background: var(--accent-wash); }
+.btn--primary, .btn--lime { box-shadow: none; }
+.btn--primary:hover, .btn--lime:hover { background: color-mix(in srgb, var(--accent) 82%, var(--paper)); border-color: transparent; box-shadow: none; }
+.lang, .nav > ul > li > a, .nav summary, .socials a, .icon-link { border-radius: 8px; }
+.inline-form input[type='email'], .inline-form input[type='search'] { border-radius: 8px; }
+input, select, textarea { border-radius: 8px; background: var(--bg-soft); border-color: transparent; }
+input:hover, select:hover, textarea:hover { border-color: var(--line-strong); }
+input:focus, select:focus, textarea:focus { border-color: var(--ink); box-shadow: none; background: var(--paper); }
+
+/* ---- Grey tiles instead of outlined cards ---- */
+:root { --radius: 16px; --radius-sm: 12px; }
+.topic, .service, .pillar, .card, .lp__block, .project, .timeline > li, .faq details, .profile-card, .contact-form {
+  background: var(--bg-soft); border-color: transparent; box-shadow: none;
+}
+a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .timeline > li:hover {
+  transform: none; box-shadow: none; border-color: transparent; background: color-mix(in srgb, var(--ink) 8%, var(--paper));
+}
+.card__media { margin: 0; border-radius: 0; }
+.section--soft { background: var(--paper); }
+.section--soft .topic, .section--soft .service, .section--soft .pillar, .section--soft .card { background: var(--bg-soft); }
+.icon-circle, .tone-1 .icon-circle, .tone-2 .icon-circle, .tone-3 .icon-circle, .tone-4 .icon-circle { background: var(--ink); color: var(--paper); border-radius: 12px; }
+.pillar__num { background: var(--ink); color: var(--paper); border-radius: 10px; }
+.tags li { background: var(--bg-soft); color: var(--ink); border-radius: 999px; }
+.chips a { border-radius: 999px; border-color: transparent; background: var(--bg-soft); }
+.lp__modes li { background: var(--bg-soft); border-color: transparent; }
+.lp__modes strong { color: var(--ink) !important; }
+.answer { background: var(--bg-soft); }
+.lp__steps li { border-top: 0; background: var(--bg-soft); border-radius: var(--radius-sm); }
+.timeline > li::before { box-shadow: 0 0 0 6px var(--paper); }
+
+/* Portrait: no coloured glow behind it */
+.intro .portrait__img, .portrait--about:not(.art) .portrait__img { box-shadow: none; border-radius: 16px; }
+.chip { background: var(--paper); box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.25); border-radius: 12px; }
+
+/* Dark panels stay black in light mode; in dark mode they lift to graphite */
+.contact-card, .cta-band, .lp__proof { background: #000000; border-radius: var(--radius); }
+:root[data-theme='dark'] .contact-card, :root[data-theme='dark'] .cta-band, :root[data-theme='dark'] .lp__proof { background: #1f1f1f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .contact-card, :root:not([data-theme='light']) .cta-band, :root:not([data-theme='light']) .lp__proof { background: #1f1f1f; }
+}
+.contact-card .btn--primary, .cta-band .btn--primary { border-radius: 8px; }
+
+/* Footer: black like the header */
+.site-footer {
+  --bg-soft: #141414; --surface: #1f1f1f; --ink: #ffffff; --ink-soft: #afafaf; --line: #2a2a2a; --line-strong: #4b4b4b; --accent: #ffffff; --accent-ink: #000000;
+  background: #000000; color: #ffffff; border-top: 0;
+}
+.site-footer .brand, .site-footer .brand:hover, .site-footer h2, .site-footer h3 { color: #ffffff; }
+.site-footer__news { background: #141414; box-shadow: none; border-color: #2a2a2a; }
+.site-footer__news input { background: #000000; color: #ffffff; border-color: #4b4b4b; }
+.site-footer__grid a:hover { color: #ffffff; }
+
+/* Section illustrations in greys */
+.art .art-bg { fill: var(--bg-soft); }
+.art .art-soft { opacity: 0.1; }
+
+/* Article and page heads: plain, no dotted grid */
+.page-head::before, .article-head::before { display: none; }
+.page-head::after, .article-head::after { background: var(--paper); }
+.page-head h1::after { background: var(--ink); }
+
+/* Mobile menu: black like the header */
+@media (max-width: 1020px) {
+  .site-header .nav-check:checked ~ .nav { background: #000000; }
+  .site-header .nav > ul > li { border-bottom-color: #2a2a2a; }
+  .site-header .nav-burger { border-color: #4b4b4b; }
+}

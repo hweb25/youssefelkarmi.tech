@@ -425,11 +425,11 @@ export default async function Home({ params }: Props) {
       <section className="section">
         <div className="wrap">
           <div className="lp__proof reveal">
-            <p className="kicker">
+            <p className="kicker" style={{ color: '#ffffff' }}>
               {h.site.kicker}
             </p>
             <h2>{h.site.title}</h2>
-            <p style={{ color: 'color-mix(in srgb, #fafaf9 80%, transparent)', maxWidth: 680 }}>{h.site.text}</p>
+            <p style={{ color: 'color-mix(in srgb, #ffffff 80%, transparent)', maxWidth: 680 }}>{h.site.text}</p>
             <ul>
               {h.site.items.map((it) => (
                 <li key={it}>{it}</li>
