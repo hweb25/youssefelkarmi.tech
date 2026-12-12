@@ -114,3 +114,10 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 @media (max-width: 900px) {
   .page-head--art .art--photo .portrait__img { aspect-ratio: 16 / 9; border-radius: 14px; }
 }
+
+/* Tighter rhythm under page heads: no stacked gaps (head margin + section padding + heading margin) */
+.page-head { padding-block: clamp(40px, 6vw, 80px) clamp(32px, 4vw, 48px); margin-bottom: clamp(32px, 4vw, 48px); }
+.wrap:has(> .page-head) + .section, .page-head + .section { padding-top: 0; }
+.article-layout > div > :first-child, .article-layout > div > div:first-child > :first-child, .prose > :first-child { margin-top: 0; }
+.article-aside { top: 104px; }
+:root { --step: clamp(56px, 7vw, 96px); }
