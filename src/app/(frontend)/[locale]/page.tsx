@@ -425,7 +425,7 @@ export default async function Home({ params }: Props) {
       <section className="section">
         <div className="wrap">
           <div className="lp__proof reveal">
-            <p className="kicker" style={{ color: '#8b85ff' }}>
+            <p className="kicker">
               {h.site.kicker}
             </p>
             <h2>{h.site.title}</h2>

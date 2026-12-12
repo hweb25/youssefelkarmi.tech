@@ -9,9 +9,9 @@ import { OG_TITLE_MAX, ogSignatureValid } from '@/lib/og'
 
 export const runtime = 'nodejs'
 
-const INK = '#0e0e14'
-const PAPER = '#fafaf9'
-const ACCENT = '#4f46e5'
+const INK = '#141414'
+const PAPER = '#f4f4f3'
+const ACCENT = '#141414'
 
 const ROLE = {
   es: 'Product Owner · SEO y GEO · E-commerce · IA',
@@ -77,7 +77,7 @@ export async function GET(req: Request) {
             <div style={{ width: 72, height: 6, borderRadius: 6, background: ACCENT }} />
             <div style={{ fontSize: size, fontWeight: 800, lineHeight: 1.08, letterSpacing: -1.5 }}>{t}</div>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 24, fontWeight: 500, color: '#55555c' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 24, fontWeight: 500, color: '#5e5e5e' }}>
             <span>{ROLE[l]}</span>
             <span style={{ color: ACCENT, fontWeight: 800 }}>youssefelkarmi.tech</span>
           </div>

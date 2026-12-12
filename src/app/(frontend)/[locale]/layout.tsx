@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Manrope } from 'next/font/google'
+import { Hanken_Grotesk } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import Script from 'next/script'
 import React from 'react'
@@ -13,9 +13,10 @@ import { graph, personSchema, websiteSchema } from '@/lib/jsonld'
 
 import '../styles.css'
 import '../portrait.css'
+import '../monochrome.css'
 
 // One variable family for everything: fewer bytes, one preload.
-const body = Manrope({ subsets: ['latin'], variable: '--font-body', display: 'optional' })
+const body = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-body', display: 'optional' })
 
 const GA_ID = 'G-ZQ3518C1W1'
 const GA_HOST = 'youssefelkarmi.tech'
@@ -28,8 +29,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FAFAF9' },
-    { media: '(prefers-color-scheme: dark)', color: '#0E0E14' },
+    { media: '(prefers-color-scheme: light)', color: '#F4F4F3' },
+    { media: '(prefers-color-scheme: dark)', color: '#0D0D0D' },
   ],
 }
 
