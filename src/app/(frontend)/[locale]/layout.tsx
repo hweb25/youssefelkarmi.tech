@@ -16,7 +16,7 @@ import '../portrait.css'
 import '../monochrome.css'
 
 // One variable family for everything: fewer bytes, one preload.
-const body = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-body', display: 'optional' })
+const body = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
 
 const GA_ID = 'G-ZQ3518C1W1'
 const GA_HOST = 'youssefelkarmi.tech'
