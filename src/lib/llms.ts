@@ -37,6 +37,19 @@ export async function buildLlms(full: boolean): Promise<string> {
       (s.sameAs ?? []).map((x) => `\n- ${x.network}: ${x.url}`).join(''),
   )
 
+  out.push(
+    `\n## Profile in one paragraph\n${s.personName} works where enterprise product delivery meets AI-driven growth: he runs e-commerce, ERP, CRM and loyalty products as a Senior Product Owner and Business Systems Analyst, grows organic traffic with SEO and GEO (optimisation for AI answer engines), and builds web products himself with Next.js, Payload CMS and AI.` +
+      `\n\n## Proof points` +
+      `\n- Sephora Mexico (2025–2026): Product Owner for the Maxxim loyalty programme; Braze across 5 channels and a BigQuery data lake joining POS, online orders, CRM and app.` +
+      `\n- Danone via Baufest (2024): e-commerce Product Owner for oikos.com and happyfamilyorganics.com; 200+ backlog items over 43 sprints, pages 35% faster, zero critical defects at launch.` +
+      `\n- O'Reilly Auto Parts: Business Systems Analyst for the Microsoft Dynamics ERP rollout in Mexico and a VIN-based electronic catalog with 99.5% data accuracy.` +
+      `\n- Balfour & Co. (2018–2023): E-commerce Manager for a 5-brand portfolio with USD 10M+ in yearly digital revenue; 20% yearly growth, +15% conversion, 3.2x average ROAS.` +
+      `\n- Molly's Custom Silver (2024): SEO Analyst; +40% organic traffic and Google top 5 for 72 terms.` +
+      `\n- Farahi Law Firm, US (2026): Digital Growth Strategist and Technical Product Lead across 15 sites, including the launch of Lienwise, an AI negotiation platform.` +
+      `\n- 30+ companies served as an independent SEO consultant.` +
+      `\n- Systems: Microsoft Dynamics ERP, NetSuite, Workday, Salesforce Commerce and Marketing Cloud, Braze, Shopify, BigQuery, GA4, SQL, REST APIs.`,
+  )
+
   out.push('\n## Key pages')
   for (const [name, p] of [
     ['About', '/about'],

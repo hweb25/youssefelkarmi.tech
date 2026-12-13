@@ -17,7 +17,7 @@ export function personSchema(s: SiteSetting) {
     description: s.shortBio || undefined,
     // Tells search engines and AI answers which Youssef El Karmi this is (other people share the name).
     disambiguatingDescription:
-      'Senior Product Owner and SEO, e-commerce and AI consultant based in Mexico City; author of youssefelkarmi.tech. Worked with Sephora Mexico, Danone and O\'Reilly Auto Parts.',
+      'Mexico City-based Senior Product Owner who combines enterprise product delivery (e-commerce, ERP, CRM and loyalty) with AI-driven growth through SEO and GEO, and also builds web products with Next.js, Payload CMS and AI; author of youssefelkarmi.tech. Worked with Sephora Mexico, Danone and O\'Reilly Auto Parts. Works in Spanish, English and French.',
     mainEntityOfPage: absolute('/es/sobre-mi'),
     hasOccupation: [
       { '@type': 'Occupation', name: 'Senior Product Owner', occupationLocation: { '@type': 'City', name: 'Mexico City' } },
@@ -42,11 +42,17 @@ export function personSchema(s: SiteSetting) {
       'Artificial Intelligence for business',
       'CRM and loyalty programs',
       'ERP integrations',
+      'Microsoft Dynamics ERP',
+      'NetSuite',
+      'Workday',
+      'Salesforce Marketing Cloud',
       'Salesforce Commerce Cloud',
       'Shopify',
       'Braze',
       'Google BigQuery',
       'Agile and Scrum',
+      'Next.js',
+      'Payload CMS',
     ],
     hasCredential: [
       { '@type': 'EducationalOccupationalCredential', name: 'Claude 101', recognizedBy: { '@type': 'Organization', name: 'Anthropic' } },
