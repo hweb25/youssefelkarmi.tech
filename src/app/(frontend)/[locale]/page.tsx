@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { AIWorkflow } from '@/components/AIWorkflow'
 import { Img, JsonLd, PostCard } from '@/components/ui'
 import type { Category, Service } from '@/payload-types'
 import { getGlobal, getPayloadClient, getPosts, getSettings, mediaOf } from '@/lib/data'
@@ -269,6 +270,8 @@ export default async function Home({ params }: Props) {
           </div>
         </section>
       ) : null}
+
+      <AIWorkflow locale={locale} />
 
       <section className="section">
         <div className="wrap about-teaser">

@@ -1,0 +1,118 @@
+/* Home: e-commerce + AI workflow diagram. Black / white / grey only. */
+.wf {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #000; color: #fff;
+  padding: clamp(72px, 9vw, 128px) 0;
+}
+.wf__bg {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(255,255,255,0.10), transparent 70%),
+    radial-gradient(40% 40% at 90% 100%, rgba(255,255,255,0.06), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.12) 1px, transparent 1.2px) 0 0 / 26px 26px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+}
+.wf__head { max-width: 720px; margin: 0 auto clamp(40px, 5vw, 64px); text-align: center; }
+.wf__kicker {
+  display: inline-block; margin: 0 0 16px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid #333; color: #bdbdbd; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.wf h2 { color: #fff; margin: 0 0 16px; font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.05; letter-spacing: -0.03em; }
+.wf__lead { color: #a3a3a3; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.6; margin: 0; }
+
+.wf__diagram { position: relative; }
+.wf__flow {
+  position: relative; list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px;
+}
+/* The main line running through every stage, with a light pulse travelling along it. */
+.wf__flow::before {
+  content: ''; position: absolute; left: 2%; right: 2%; top: 47px; height: 1px; z-index: 0;
+  background:
+    linear-gradient(90deg, transparent, rgba(255,255,255,0.95), transparent) -30% 0 / 30% 100% no-repeat,
+    linear-gradient(90deg, #2a2a2a, #5a5a5a, #2a2a2a);
+  animation: wf-pulse 4.5s linear infinite;
+}
+@keyframes wf-pulse { to { background-position: 130% 0, 0 0; } }
+
+.wf__stage { position: relative; z-index: 1; display: flex; flex-direction: column; }
+.wf__card {
+  position: relative; flex: 1; padding: 22px 20px 20px; border-radius: 18px;
+  background: linear-gradient(180deg, #141414, #0a0a0a);
+  border: 1px solid #262626;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 30px 60px -30px rgba(0,0,0,0.9);
+  transition: border-color .3s ease, transform .3s ease;
+}
+.wf__card:hover { border-color: #555; transform: translateY(-3px); }
+.wf__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.wf__icon {
+  display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px;
+  background: #fff; color: #000; box-shadow: 0 0 0 6px rgba(255,255,255,0.06), 0 10px 30px -8px rgba(255,255,255,0.35);
+}
+.wf__num { font-size: 0.8rem; font-weight: 700; color: #6b6b6b; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.wf__card h3 { color: #fff; margin: 0 0 6px; font-size: 1.15rem; letter-spacing: -0.01em; }
+.wf__card p { color: #a3a3a3; margin: 0 0 16px; font-size: 0.92rem; line-height: 1.5; }
+.wf__tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.wf__tools li { padding: 4px 10px; border-radius: 999px; border: 1px solid #2e2e2e; background: #111; color: #d4d4d4; font-size: 0.75rem; font-weight: 600; }
+
+.wf__drop {
+  display: block; width: 1px; height: 34px; margin: 0 auto;
+  background: repeating-linear-gradient(to bottom, #777 0 4px, transparent 4px 8px);
+  background-size: 1px 16px; animation: wf-drop 1.2s linear infinite;
+}
+@keyframes wf-drop { to { background-position: 0 16px; } }
+.wf__ai {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; min-height: 66px;
+  margin: 0 6px 58px; padding: 10px 14px; border-radius: 12px;
+  background: #fff; color: #000; font-size: 0.84rem; font-weight: 700; line-height: 1.3;
+  box-shadow: 0 12px 30px -12px rgba(255,255,255,0.35);
+}
+.wf__spark { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 999px; background: #000; color: #fff; }
+
+/* The AI band under every stage. */
+.wf__layer {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 156px; border-radius: 22px;
+  border: 1px solid #2a2a2a;
+  background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+}
+.wf__layer span {
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+  color: #8a8a8a; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap;
+}
+
+.wf__loop { position: relative; margin-top: 4px; }
+.wf__loop svg { display: block; width: 100%; height: 60px; overflow: visible; }
+.wf__loop-path { fill: none; stroke: #4a4a4a; stroke-width: 1.2; stroke-dasharray: 5 7; vector-effect: non-scaling-stroke; animation: wf-loop 2.4s linear infinite reverse; }
+@keyframes wf-loop { to { stroke-dashoffset: 48; } }
+.wf__loop p { margin: -14px auto 0; width: fit-content; padding: 4px 16px; background: #000; color: #bdbdbd; font-size: 0.88rem; position: relative; }
+
+.wf__foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px;
+  margin-top: clamp(36px, 4vw, 52px); padding-top: 28px; border-top: 1px solid #1f1f1f;
+}
+.wf__foot p { margin: 0; max-width: 680px; color: #8a8a8a; font-size: 0.92rem; line-height: 1.6; }
+.wf__cta {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 8px;
+  background: #fff; color: #000; font-weight: 700; text-decoration: none; transition: transform .2s ease;
+}
+.wf__cta:hover { transform: translateY(-2px); color: #000; }
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .wf__card { padding: 18px 14px; }
+  .wf__ai { font-size: 0.78rem; margin-inline: 0; }
+}
+@media (max-width: 900px) {
+  .wf__flow { grid-template-columns: 1fr; gap: 0; }
+  .wf__flow::before { left: 25px; right: auto; top: 0; bottom: 0; width: 1px; height: auto;
+    background: linear-gradient(180deg, #2a2a2a, #5a5a5a, #2a2a2a); animation: none; }
+  .wf__stage { padding-bottom: 26px; }
+  .wf__drop { margin: 0 0 0 40px; height: 18px; }
+  .wf__ai { margin: 0 0 0 24px; min-height: 0; }
+  .wf__layer, .wf__loop svg { display: none; }
+  .wf__loop p { margin: 0; padding: 0; background: none; }
+  .wf__head { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf__flow::before, .wf__drop, .wf__loop-path { animation: none; }
+}
