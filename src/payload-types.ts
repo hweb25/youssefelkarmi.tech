@@ -112,7 +112,7 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('es' | 'en') | ('es' | 'en')[];
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('es' | 'en' | 'fr') | ('es' | 'en' | 'fr')[];
   globals: {
     'site-settings': SiteSetting;
     navigation: Navigation;
@@ -125,7 +125,7 @@ export interface Config {
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
     'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
   };
-  locale: 'es' | 'en';
+  locale: 'es' | 'en' | 'fr';
   widgets: {
     collections: CollectionsWidget;
   };

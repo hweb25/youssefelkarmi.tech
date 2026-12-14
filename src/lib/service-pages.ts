@@ -1,4 +1,5 @@
 import type { Locale } from './i18n'
+import { FR_SERVICE_PAGES } from './service-pages.fr'
 
 /**
  * Service and subservice landing pages. Every proof point comes from Youssef's CV;
@@ -29,66 +30,82 @@ const proof = {
   sephora: {
     es: 'Sephora México: Product Owner del programa de lealtad Maxxim, con Braze en 5 canales y un data lake en BigQuery.',
     en: 'Sephora Mexico: Product Owner for the Maxxim loyalty programme, with 5-channel Braze and a BigQuery data lake.',
+    fr: "Sephora Mexique : Product Owner du programme de fidélité Maxxim, avec Braze sur 5 canaux et un data lake BigQuery.",
   },
   danone: {
     es: 'Danone (vía Baufest): oikos.com y happyfamilyorganics.com con páginas 35% más rápidas y cero defectos críticos al lanzar.',
     en: 'Danone (via Baufest): oikos.com and happyfamilyorganics.com with 35% faster pages and zero critical defects at launch.',
+    fr: "Danone (via Baufest) : oikos.com et happyfamilyorganics.com avec des pages 35 % plus rapides et zéro défaut critique au lancement.",
   },
   sprints: {
     es: 'Más de 200 elementos de backlog priorizados con MoSCoW y RICE en 43 sprints.',
     en: '200+ backlog items prioritized with MoSCoW and RICE across 43 sprints.',
+    fr: "Plus de 200 éléments de backlog priorisés avec MoSCoW et RICE sur 43 sprints.",
   },
   oreilly: {
     es: "O'Reilly Auto Parts: implementación de Microsoft Dynamics ERP y catálogo electrónico con búsqueda por VIN y 99.5% de precisión de datos.",
     en: "O'Reilly Auto Parts: Microsoft Dynamics ERP rollout and a VIN-based electronic catalog with 99.5% data accuracy.",
+    fr: "O'Reilly Auto Parts : déploiement de Microsoft Dynamics ERP et catalogue électronique avec recherche par VIN et 99,5 % de précision des données.",
   },
   oreillyErrors: {
     es: "O'Reilly Auto Parts: integraciones POS–ERP–catálogo con APIs REST y SQL que redujeron 20% los errores manuales.",
     en: "O'Reilly Auto Parts: POS–ERP–catalog integrations with REST APIs and SQL that cut manual errors by 20%.",
+    fr: "O'Reilly Auto Parts : intégrations caisse–ERP–catalogue avec API REST et SQL qui ont réduit de 20 % les erreurs manuelles.",
   },
   balfour: {
     es: 'Balfour & Co.: portafolio de 5 marcas con más de 10 M USD anuales, +20% de ingresos al año y +15% de conversión.',
     en: 'Balfour & Co.: 5-brand portfolio with $10M+ a year, +20% YoY revenue and a 15% conversion lift.',
+    fr: "Balfour & Co. : portefeuille de 5 marques de plus de 10 M USD par an, +20 % de chiffre d’affaires annuel et +15 % de conversion.",
   },
   balfourSeo: {
     es: 'Balfour & Co.: +25% de tráfico orgánico y una replataforma sin pérdida duradera de posiciones.',
     en: 'Balfour & Co.: +25% organic traffic and a re-platforming with no lasting ranking loss.',
+    fr: "Balfour & Co. : +25 % de trafic organique et un changement de plateforme sans perte durable de positions.",
   },
   roas: {
     es: 'Balfour & Co.: Quality Score +23%, conversiones +15% y ROAS promedio de 3.2x.',
     en: 'Balfour & Co.: Quality Score +23%, conversions +15% and a 3.2x average ROAS.',
+    fr: "Balfour & Co. : Quality Score +23 %, conversions +15 % et ROAS moyen de 3,2x.",
   },
   molly: {
     es: "Molly's Custom Silver: +40% de tráfico orgánico y top 5 en Google para 72 términos.",
     en: "Molly's Custom Silver: +40% organic traffic and top-5 Google rankings for 72 terms.",
+    fr: "Molly's Custom Silver : +40 % de trafic organique et top 5 sur Google pour 72 termes.",
   },
   mollyTech: {
     es: "Molly's Custom Silver: más de 150 errores de rastreo e indexación resueltos y 25% menos rastreo desperdiciado.",
     en: "Molly's Custom Silver: 150+ crawl and indexation issues fixed and 25% less crawl waste.",
+    fr: "Molly's Custom Silver : plus de 150 erreurs d’exploration et d’indexation corrigées et 25 % d’exploration inutile en moins.",
   },
   mollySchema: {
     es: "Molly's Custom Silver: schema de producto, negocio local y FAQ con ~15% más CTR.",
     en: "Molly's Custom Silver: Product, LocalBusiness and FAQ schema with a ~15% CTR lift.",
+    fr: "Molly's Custom Silver : schema Product, LocalBusiness et FAQ avec environ 15 % de CTR en plus.",
   },
   riu: {
     es: 'RIU Hotels: contenido en español, francés y árabe con hreflang para más de 100 hoteles (+15% orgánico en temporada alta).',
     en: 'RIU Hotels: Spanish, French and Arabic content with hreflang for 100+ hotels (+15% organic in peak season).',
+    fr: "RIU Hotels : contenu en espagnol, en français et en arabe avec hreflang pour plus de 100 hôtels (+15 % de trafic organique en haute saison).",
   },
   farahi: {
     es: 'Farahi Law Firm (EE. UU.): lanzamiento de Lienwise, plataforma de negociación impulsada por IA, y un CRM para BDR.',
     en: 'Farahi Law Firm (US): shipped Lienwise, an AI-powered negotiation platform, and a BDR CRM.',
+    fr: "Farahi Law Firm (États-Unis) : lancement de Lienwise, une plateforme de négociation propulsée par l’IA, et d’un CRM BDR.",
   },
   farahiKpi: {
     es: 'Farahi Law Firm: tablero de KPIs que unifica marketing, leads y casos con SQL y APIs REST, reportando a la dirección.',
     en: 'Farahi Law Firm: KPI dashboard unifying marketing, lead and case data via SQL and REST APIs, reporting to leadership.',
+    fr: "Farahi Law Firm : tableau de bord qui réunit les données marketing, prospects et dossiers via SQL et API REST, présenté à la direction.",
   },
   farahiPortfolio: {
     es: 'Farahi Law Firm: SEO, CRO y contenido en un portafolio de 15 sitios.',
     en: 'Farahi Law Firm: SEO, CRO and content across a 15-site portfolio.',
+    fr: "Farahi Law Firm : SEO, CRO et contenu sur un portefeuille de 15 sites.",
   },
   freelance: {
     es: 'Más de 30 clientes como consultor SEO independiente: +20% de tráfico orgánico y +35% de formularios en promedio.',
     en: '30+ clients as an independent SEO consultant: +20% organic traffic and +35% lead forms on average.',
+    fr: "Plus de 30 clients comme consultant SEO indépendant : +20 % de trafic organique et +35 % de formulaires en moyenne.",
   },
 }
 const pick = (locale: Locale, ...keys: (keyof typeof proof)[]) => keys.map((k) => proof[k][locale])
@@ -113,14 +130,24 @@ export const ENGAGEMENT: L<{ title: string; items: { name: string; text: string 
       { name: 'One-off consulting', text: 'Sessions to solve one specific question.' },
     ],
   },
+  fr: {
+    title: 'Façons de travailler avec moi',
+    items: [
+      { name: 'Mission longue', text: 'Je rejoins votre équipe pendant plusieurs mois.' },
+      { name: 'Mission courte', text: 'Pour un lancement, une migration ou un audit avec une échéance.' },
+      { name: 'Au projet', text: 'Périmètre fermé et prix convenu dès le départ.' },
+      { name: 'Conseil ponctuel', text: 'Des sessions pour répondre à une question précise.' },
+    ],
+  },
 }
 
-const P = (es: PageCopy, en: PageCopy): L<PageCopy> => ({ es, en })
+// French copy is filled in at the end of this file from service-pages.fr.ts (English stands in until then).
+const P = (es: PageCopy, en: PageCopy): L<PageCopy> => ({ es, en, fr: en })
 
 export const SERVICE_PAGES: ServicePage[] = [
   /* ------------------------------------------------------------------ PRODUCT */
   {
-    slug: { es: 'consultoria-de-producto', en: 'product-consulting' },
+    slug: { es: 'consultoria-de-producto', en: 'product-consulting', fr: 'conseil-produit' },
     cmsSlug: 'consultoria-de-producto',
     copy: P(
       {
@@ -182,7 +209,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ),
     subs: [
       {
-        slug: { es: 'product-owner-por-contrato', en: 'contract-product-owner' },
+        slug: { es: 'product-owner-por-contrato', en: 'contract-product-owner', fr: 'product-owner-freelance' },
         copy: P(
           {
             title: 'Product Owner por contrato',
@@ -229,7 +256,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         ),
       },
       {
-        slug: { es: 'discovery-y-requisitos', en: 'discovery-and-requirements' },
+        slug: { es: 'discovery-y-requisitos', en: 'discovery-and-requirements', fr: 'discovery-et-exigences' },
         copy: P(
           {
             title: 'Discovery y requisitos (BRD, SDD, historias de usuario)',
@@ -276,7 +303,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         ),
       },
       {
-        slug: { es: 'analisis-de-sistemas-erp', en: 'erp-systems-analysis' },
+        slug: { es: 'analisis-de-sistemas-erp', en: 'erp-systems-analysis', fr: 'analyse-systemes-erp' },
         copy: P(
           {
             title: 'Análisis de sistemas e integraciones ERP, CRM y POS',
@@ -327,7 +354,7 @@ export const SERVICE_PAGES: ServicePage[] = [
 
   /* ---------------------------------------------------------------------- SEO */
   {
-    slug: { es: 'seo-y-geo', en: 'seo-and-geo' },
+    slug: { es: 'seo-y-geo', en: 'seo-and-geo', fr: 'seo-et-geo' },
     cmsSlug: 'seo-y-geo',
     copy: P(
       {
@@ -436,7 +463,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ),
     subs: [
       {
-        slug: { es: 'auditoria-seo-tecnica', en: 'technical-seo-audit' },
+        slug: { es: 'auditoria-seo-tecnica', en: 'technical-seo-audit', fr: 'audit-seo-technique' },
         copy: P(
           {
             title: 'Auditoría SEO técnica',
@@ -483,7 +510,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         ),
       },
       {
-        slug: { es: 'geo-optimizacion-para-ia', en: 'geo-ai-search-optimization' },
+        slug: { es: 'geo-optimizacion-para-ia', en: 'geo-ai-search-optimization', fr: 'geo-optimisation-ia' },
         copy: P(
           {
             title: 'GEO: optimización para ChatGPT, Perplexity y Google AI Overviews',
@@ -530,7 +557,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         ),
       },
       {
-        slug: { es: 'seo-para-ecommerce', en: 'ecommerce-seo' },
+        slug: { es: 'seo-para-ecommerce', en: 'ecommerce-seo', fr: 'seo-e-commerce' },
         copy: P(
           {
             title: 'SEO para e-commerce',
@@ -581,7 +608,7 @@ export const SERVICE_PAGES: ServicePage[] = [
 
   /* ---------------------------------------------------------------- ECOMMERCE */
   {
-    slug: { es: 'ecommerce-y-crm', en: 'ecommerce-and-crm' },
+    slug: { es: 'ecommerce-y-crm', en: 'ecommerce-and-crm', fr: 'e-commerce-et-crm' },
     cmsSlug: 'ecommerce-y-crm',
     copy: P(
       {
@@ -629,7 +656,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ),
     subs: [
       {
-        slug: { es: 'gestion-de-ecommerce', en: 'ecommerce-management' },
+        slug: { es: 'gestion-de-ecommerce', en: 'ecommerce-management', fr: 'gestion-e-commerce' },
         copy: P(
           {
             title: 'Gestión de e-commerce (Shopify, Salesforce Commerce Cloud, Magento)',
@@ -676,7 +703,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         ),
       },
       {
-        slug: { es: 'programas-de-lealtad-crm', en: 'loyalty-programs-crm' },
+        slug: { es: 'programas-de-lealtad-crm', en: 'loyalty-programs-crm', fr: 'programmes-fidelite-crm' },
         copy: P(
           {
             title: 'Programas de lealtad y CRM (Braze, Salesforce)',
@@ -723,7 +750,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         ),
       },
       {
-        slug: { es: 'optimizacion-de-conversion', en: 'conversion-rate-optimization' },
+        slug: { es: 'optimizacion-de-conversion', en: 'conversion-rate-optimization', fr: 'optimisation-conversion' },
         copy: P(
           {
             title: 'Optimización de conversión (CRO)',
@@ -774,7 +801,7 @@ export const SERVICE_PAGES: ServicePage[] = [
 
   /* ------------------------------------------------------------- WEB & SOFTWARE */
   {
-    slug: { es: 'web-y-software', en: 'web-and-software' },
+    slug: { es: 'web-y-software', en: 'web-and-software', fr: 'web-et-logiciel' },
     cmsSlug: 'web-y-software',
     copy: P(
       {
@@ -822,7 +849,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     ),
     subs: [
       {
-        slug: { es: 'desarrollo-web-nextjs', en: 'nextjs-web-development' },
+        slug: { es: 'desarrollo-web-nextjs', en: 'nextjs-web-development', fr: 'developpement-web-nextjs' },
         copy: P(
           {
             title: 'Desarrollo web con Next.js y Payload CMS',
@@ -869,7 +896,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         ),
       },
       {
-        slug: { es: 'automatizacion-con-ia', en: 'ai-automation' },
+        slug: { es: 'automatizacion-con-ia', en: 'ai-automation', fr: 'automatisation-ia' },
         copy: P(
           {
             title: 'Automatización e IA para negocios (Claude, agentes de voz)',
@@ -916,7 +943,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         ),
       },
       {
-        slug: { es: 'dashboards-y-datos', en: 'dashboards-and-data' },
+        slug: { es: 'dashboards-y-datos', en: 'dashboards-and-data', fr: 'tableaux-de-bord-donnees' },
         copy: P(
           {
             title: 'Tableros de KPIs y datos (SQL, BigQuery, Looker Studio)',
@@ -965,6 +992,15 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
   },
 ]
+
+/* French copy: same structure, with the proof points taken from the shared list above. */
+const proofKeyByEn = new Map(Object.entries(proof).map(([k, v]) => [v.en, k as keyof typeof proof]))
+for (const page of SERVICE_PAGES.flatMap((s) => [s, ...s.subs])) {
+  const fr = FR_SERVICE_PAGES[page.slug.es]
+  if (!fr) continue
+  const keys = page.copy.en.proof.map((t) => proofKeyByEn.get(t)).filter((k): k is keyof typeof proof => Boolean(k))
+  page.copy.fr = { ...fr.copy, proof: pick('fr', ...keys) }
+}
 
 export const findService = (locale: Locale, slug: string) => SERVICE_PAGES.find((s) => s.slug[locale] === slug)
 export const findSub = (locale: Locale, service: ServicePage, slug: string) => service.subs.find((s) => s.slug[locale] === slug)

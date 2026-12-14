@@ -1,21 +1,49 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
 
-import { esSegments, type Locale } from '@/lib/i18n'
+import { langTag, type Locale, locales, segmentsFor } from '@/lib/i18n'
 
-const toInternal = Object.fromEntries(Object.entries(esSegments).map(([en, es]) => [es, en]))
+const NAMES: Record<Locale, { short: string; name: string }> = {
+  es: { short: 'ES', name: 'Español' },
+  en: { short: 'EN', name: 'English' },
+  fr: { short: 'FR', name: 'Français' },
+}
 
-/** Links to the same page in the other language. */
-export function LangSwitch({ locale, label, short }: { locale: Locale; label: string; short: string }) {
+/** Public URL segment → internal (English) folder name, per language. */
+const toInternal = Object.fromEntries(
+  locales.map((l) => [l, Object.fromEntries(Object.entries(segmentsFor[l]).map(([en, loc]) => [loc, en]))]),
+) as Record<Locale, Record<string, string>>
+
+/** Links to the same page in the other languages. */
+export function LangSwitch({ locale }: { locale: Locale; label?: string; short?: string }) {
   const pathname = usePathname() || `/${locale}`
-  const other: Locale = locale === 'es' ? 'en' : 'es'
   const parts = pathname.split('/').filter(Boolean).slice(1)
-  const internal = locale === 'es' ? parts.map((p) => toInternal[p] ?? p) : parts
-  const target = other === 'es' ? internal.map((p) => esSegments[p] ?? p) : internal
+  const internal = parts.map((p) => toInternal[locale][p] ?? p)
+  // Pages with translated slugs (services, articles) declare their other-language URLs as
+  // <link rel="alternate" hreflang>; prefer those over the segment mapping.
+  const [alt, setAlt] = useState<Partial<Record<Locale, string>>>({})
+  useEffect(() => {
+    const found: Partial<Record<Locale, string>> = {}
+    for (const l of locales) {
+      const el = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${langTag[l]}"]`)
+      if (el?.href) found[l] = new URL(el.href).pathname
+    }
+    setAlt(found)
+  }, [pathname])
   return (
-    <a href={`/${other}${target.length ? '/' + target.join('/') : ''}`} hrefLang={other} lang={other} className="lang" aria-label={label}>
-      {short}
-    </a>
+    <span className="langs">
+      {locales
+        .filter((l) => l !== locale)
+        .map((l) => {
+          const target = internal.map((p) => segmentsFor[l][p] ?? p)
+          return (
+            <a key={l} href={alt[l] ?? `/${l}${target.length ? '/' + target.join('/') : ''}`} hrefLang={l} lang={l} className="lang" aria-label={NAMES[l].name}>
+              {NAMES[l].short}
+            </a>
+          )
+        })}
+    </span>
   )
 }

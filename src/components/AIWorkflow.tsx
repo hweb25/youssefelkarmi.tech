@@ -47,6 +47,22 @@ const COPY: Record<Locale, { kicker: string; title: string; lead: string; ai: st
       { name: 'Retain', text: 'Loyalty and messages on every channel.', tools: ['Braze', 'Loyalty', 'App'], ai: 'Personalised messages', icon: ICONS.retain },
     ],
   },
+  fr: {
+    kicker: 'Ma méthode',
+    title: 'Un e-commerce propulsé par l’IA, de bout en bout',
+    lead: 'Chaque étape de l’activité digitale reliée à la suivante, avec une couche d’IA qui apprend des données et améliore tout le cycle.',
+    ai: 'Couche IA',
+    loop: 'Les données de chaque achat alimentent le cycle suivant',
+    proof: 'Appliqué chez Sephora Mexique (fidélité Maxxim avec Braze et BigQuery), Danone (Oikos et Happy Family) et O’Reilly Auto Parts (ERP et catalogue par VIN).',
+    cta: 'Voir le service e-commerce et CRM',
+    stages: [
+      { name: 'Attirer', text: 'Un trafic organique qui arrive avec une intention.', tools: ['SEO', 'GEO', 'Contenu'], ai: 'Du contenu cité par Google et ChatGPT', icon: ICONS.attract },
+      { name: 'Convertir', text: 'Catalogue, recherche et paiement sans friction.', tools: ['Shopify', 'SFCC', 'CRO'], ai: 'Recherche et recommandations', icon: ICONS.convert },
+      { name: 'Opérer', text: 'Commandes, stocks et magasins synchronisés.', tools: ['ERP', 'POS', 'API'], ai: 'Prévision de la demande', icon: ICONS.operate },
+      { name: 'Unifier', text: 'Une seule vue de chaque client.', tools: ['BigQuery', 'CRM', 'GA4'], ai: 'Segments prédictifs', icon: ICONS.unify },
+      { name: 'Fidéliser', text: 'Fidélité et messages sur chaque canal.', tools: ['Braze', 'Fidélité', 'App'], ai: 'Messages personnalisés', icon: ICONS.retain },
+    ],
+  },
 }
 
 const Svg = ({ d, size = 22 }: { d: string; size?: number }) => (
@@ -113,7 +129,7 @@ export function AIWorkflow({ locale }: { locale: Locale }) {
 
         <footer className="wf__foot">
           <p>{c.proof}</p>
-          <Link className="wf__cta" href={href(locale, locale === 'es' ? '/services/ecommerce-y-crm' : '/services/ecommerce-and-crm')}>
+          <Link className="wf__cta" href={href(locale, `/services/${({ es: 'ecommerce-y-crm', en: 'ecommerce-and-crm', fr: 'e-commerce-et-crm' } as const)[locale]}`)}>
             {c.cta} <span aria-hidden="true">→</span>
           </Link>
         </footer>

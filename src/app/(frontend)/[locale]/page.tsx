@@ -112,6 +112,32 @@ const copy: Record<Locale, Record<string, string>> = {
     contact: 'Get in touch',
     readMore: 'Explore',
   },
+  fr: {
+    hello: 'Bonjour, je suis',
+    roleA: 'Consultant en',
+    and: 'et',
+    bubbles: 'Produit|E-commerce|SEO / GEO|IA',
+    expNum: '12+',
+    expLabel: 'ans d’expérience',
+    brandsLabel: 'J’ai travaillé avec',
+    topicsKicker: 'Spécialités',
+    topicsTitle: 'Les domaines où je peux vous aider',
+    topicsText: 'Stratégie et exécution reliées : produit, boutique en ligne, visibilité dans la recherche et intelligence artificielle.',
+    aboutKicker: 'À propos',
+    aboutCta: 'Me connaître',
+    svcKicker: 'Services',
+    svcTitle: 'Ce que je fais pour mes clients',
+    svcMore: 'Voir le service',
+    svcAll: 'Voir tous les services',
+    blogKicker: 'Blog',
+    blogTitle: 'Derniers articles',
+    blogAll: 'Voir tous les articles',
+    ctaKicker: 'Parlons-en',
+    ctaTitle: 'Vous avez un projet en tête ?',
+    ctaText: 'Parlez-moi de votre défi et je vous proposerai un plan clair pour votre produit, votre boutique ou votre visibilité.',
+    contact: 'Écrivez-moi',
+    readMore: 'Explorer',
+  },
 }
 
 export default async function Home({ params }: Props) {
@@ -152,7 +178,7 @@ export default async function Home({ params }: Props) {
               <span className="c1">{bubbles[3]}</span>
             </p>
             {home.heroText ? <p className="lead">{home.heroText}</p> : null}
-            <ul className="tags" aria-label={locale === 'es' ? 'Sectores' : 'Industries'}>
+            <ul className="tags" aria-label={{ es: 'Sectores', en: 'Industries', fr: 'Secteurs' }[locale]}>
               {h.focus.map((f) => (
                 <li key={f}>{f}</li>
               ))}

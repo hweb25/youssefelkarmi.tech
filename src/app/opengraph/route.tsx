@@ -16,6 +16,7 @@ const ACCENT = '#000000'
 const ROLE = {
   es: 'Product Owner · SEO y GEO · E-commerce · IA',
   en: 'Product Owner · SEO & GEO · E-commerce · AI',
+  fr: 'Product Owner · SEO et GEO · E-commerce · IA',
 }
 
 const font = (w: number) => readFile(path.join(process.cwd(), 'public/fonts', `manrope-${w}.ttf`))
@@ -43,7 +44,8 @@ async function photo(): Promise<string | null> {
 export async function GET(req: Request) {
   const u = new URL(req.url)
   const t = (u.searchParams.get('t') ?? '').slice(0, OG_TITLE_MAX)
-  const l = u.searchParams.get('l') === 'en' ? 'en' : 'es'
+  const lp = u.searchParams.get('l')
+  const l = lp === 'en' || lp === 'fr' ? lp : 'es'
   if (!t || !ogSignatureValid(t, l, u.searchParams.get('s'))) return new Response('Not found', { status: 404 })
 
   const [regular, bold, img] = await Promise.all([font(500), font(800), photo()])

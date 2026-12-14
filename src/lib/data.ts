@@ -9,8 +9,8 @@ import type { Locale } from './i18n'
 export const getPayloadClient = cache(async () => getPayload({ config }))
 
 /** English content is only shown where an English translation exists (no ES fallback on EN URLs). */
-const fallbackFor = (locale: Locale) => (locale === 'en' ? false : undefined)
-const translatedWhere = (locale: Locale): Where => (locale === 'en' ? { title: { exists: true } } : {})
+const fallbackFor = (locale: Locale) => (locale === 'es' ? undefined : false)
+const translatedWhere = (locale: Locale): Where => (locale === 'es' ? {} : { title: { exists: true } })
 
 export const getSettings = cache(async (locale: Locale) => {
   const payload = await getPayloadClient()
@@ -64,16 +64,18 @@ export const getPost = cache(async (locale: Locale, slug: string) => {
 export const getPostLocales = cache(async (slug: string): Promise<Locale[]> => {
   const payload = await getPayloadClient()
   const out: Locale[] = ['es']
-  const en = await payload.find({
-    collection: 'posts',
-    locale: 'en',
-    fallbackLocale: false,
-    where: { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }, { title: { exists: true } }] },
-    limit: 1,
-    depth: 0,
-    select: { slug: true },
-  })
-  if (en.totalDocs > 0) out.push('en')
+  for (const l of ['en', 'fr'] as const) {
+    const res = await payload.find({
+      collection: 'posts',
+      locale: l,
+      fallbackLocale: false,
+      where: { and: [{ slug: { equals: slug } }, { _status: { equals: 'published' } }, { title: { exists: true } }] },
+      limit: 1,
+      depth: 0,
+      select: { slug: true },
+    })
+    if (res.totalDocs > 0) out.push(l)
+  }
   return out
 })
 

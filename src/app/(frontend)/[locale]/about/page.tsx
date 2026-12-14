@@ -16,9 +16,11 @@ export async function generateMetadata({ params }: Props) {
   if (!isLocale(locale)) return {}
   const about = await getGlobal('about-page', locale)
   return buildMetadata({ locale, path: '/about', title:
-      locale === 'es'
-        ? 'Sobre Youssef El Karmi: Senior Product Owner y consultor SEO en CDMX'
-        : 'About Youssef El Karmi: Senior Product Owner & SEO consultant, Mexico City', description: about.intro, meta: about.meta, type: 'profile' })
+      {
+        es: 'Sobre Youssef El Karmi: Senior Product Owner y consultor SEO en CDMX',
+        en: 'About Youssef El Karmi: Senior Product Owner & SEO consultant, Mexico City',
+        fr: 'À propos de Youssef El Karmi : Senior Product Owner et consultant SEO à Mexico',
+      }[locale], description: about.intro, meta: about.meta, type: 'profile' })
 }
 
 export default async function About({ params }: Props) {
@@ -92,7 +94,7 @@ export default async function About({ params }: Props) {
               <p className="profile-card__name">{settings.personName || 'Youssef El Karmi'}</p>
               {settings.jobTitle ? <p className="profile-card__role">{settings.jobTitle}</p> : null}
               <Link className="btn" href={href(locale, '/contact')}>
-                {locale === 'es' ? 'Contacto' : 'Contact'}
+                {{ es: 'Contacto', en: 'Contact', fr: 'Contact' }[locale]}
               </Link>
               {settings.sameAs?.length ? (
                 <p className="profile-card__links">

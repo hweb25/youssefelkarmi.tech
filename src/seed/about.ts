@@ -54,7 +54,35 @@ const ABOUT = {
       'Software Engineer in IT and Networking (SUPTMI). Certifications from Anthropic (Claude 101), Google Analytics Advanced, Sitecore, Semrush and Atlassian ITSM. I speak Spanish, English and French; Arabic is my native language.',
     ],
   },
+  fr: {
+    intro:
+      'Je suis Youssef El Karmi. Je vis à Mexico et je travaille depuis plus de 12 ans entre le produit digital, l’e-commerce et la recherche, avec des marques du retail, de la grande consommation et des services.',
+    mission: 'Faire en sorte que ce qui est construit arrive en production, fonctionne et se mesure.',
+    story: [
+      '## Mon parcours',
+      'J’ai commencé dans les opérations web et le SEO, à l’époque où bien positionner un site était surtout un travail technique. Je suis ensuite passé à l’e-commerce et, depuis, je n’ai jamais cessé de combiner les deux : ce que l’on construit et la façon dont on le trouve.',
+      'De 2018 à 2023, j’ai été E-commerce Manager chez Balfour & Co., responsable d’un portefeuille de cinq marques réalisant plus de 10 M USD de chiffre d’affaires digital par an. Ces années m’ont appris à croître avec méthode : 20 % de croissance annuelle, +15 % de conversion et un ROAS moyen de 3,2x.',
+      "J’ai ensuite rejoint O'Reilly Auto Parts comme Business Systems Analyst, sur le déploiement de Microsoft Dynamics ERP pour le Mexique et d’un catalogue électronique avec recherche par VIN. J’y ai compris à quel point l’expérience client dépend des données : le catalogue a atteint 99,5 % de précision.",
+      "En 2024, j’ai été SEO Analyst pour Molly's Custom Silver, avec +40 % de trafic organique et le top 5 sur Google pour 72 termes, et, via Baufest, Product Owner e-commerce pour Oikos et Happy Family Organics, deux marques de Danone : plus de 200 éléments de backlog sur 43 sprints, des pages 35 % plus rapides et zéro défaut critique au lancement.",
+      'Chez Sephora Mexique, j’ai été Product Owner du programme de fidélité Maxxim : Braze sur cinq canaux et un data lake BigQuery qui réunit magasins, commandes en ligne, CRM et application. Aujourd’hui, à distance avec Farahi Law Firm aux États-Unis, je pilote la croissance digitale et le produit d’un portefeuille de 15 sites, dont le lancement de Lienwise, une plateforme de négociation propulsée par l’IA.',
+      'En parallèle, j’ai accompagné plus de 30 entreprises comme consultant SEO indépendant.',
+      '## Ce qui compte pour moi',
+      'J’aime être là où se croisent le métier, la technologie et la recherche. Un backlog bien priorisé, une intégration qui ne casse pas et une page que Google et les assistants IA comprennent font, pour moi, partie de la même conversation.',
+      'Je travaille au plus près des équipes : j’écris les user stories, je teste avant le lancement et je mesure ensuite. Ce qui n’arrive pas en production ne compte pas.',
+      '## Formation et langues',
+      'Ingénieur logiciel en informatique et réseaux (SUPTMI). Certifications Anthropic (Claude 101), Google Analytics Advanced, Sitecore, Semrush et Atlassian ITSM. Je parle espagnol, anglais et français ; l’arabe est ma langue maternelle.',
+    ],
+  },
 } as const
+
+/** French About page: written once, while the French story is still empty. */
+export async function frenchAboutStory(payload: Payload): Promise<void> {
+  const cur: any = await payload.findGlobal({ slug: 'about-page', locale: 'fr', fallbackLocale: false, depth: 0 })
+  if (cur?.story?.root?.children?.length) return
+  const a = ABOUT.fr
+  await payload.updateGlobal({ slug: 'about-page', locale: 'fr', data: { title: 'À propos', intro: a.intro, mission: a.mission, story: richText([...a.story]) } as any })
+  payload.logger.info('Seed: About page story written (fr)')
+}
 
 export async function refreshAboutStory(payload: Payload): Promise<void> {
   for (const locale of ['es', 'en'] as const) {

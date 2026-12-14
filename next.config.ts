@@ -16,6 +16,14 @@ const esSegments: Record<string, string> = {
   buscar: 'search',
 }
 
+/** Internal (English) route folders → French URL segments. Keep in sync with src/lib/i18n.ts. */
+const frSegments: Record<string, string> = {
+  about: 'a-propos',
+  experience: 'parcours',
+  shop: 'boutique',
+  search: 'recherche',
+}
+
 const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -55,10 +63,12 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        { source: '/:locale(es|en)/blog/:slug.md', destination: '/md/:locale/:slug' },
+        { source: '/:locale(es|en|fr)/blog/:slug.md', destination: '/md/:locale/:slug' },
         { source: '/es/blog/categoria/:slug', destination: '/es/blog/category/:slug' },
         { source: '/es/servicios/:path+', destination: '/es/services/:path+' },
         ...Object.entries(esSegments).map(([es, en]) => ({ source: `/es/${es}`, destination: `/es/${en}` })),
+        { source: '/fr/blog/categorie/:slug', destination: '/fr/blog/category/:slug' },
+        ...Object.entries(frSegments).map(([en, fr]) => ({ source: `/fr/${fr}`, destination: `/fr/${en}` })),
       ],
       afterFiles: [],
       fallback: [],
@@ -70,13 +80,15 @@ const nextConfig: NextConfig = {
       ...Object.entries(esSegments).map(([es, en]) => ({ source: `/es/${en}`, destination: `/es/${es}`, permanent: true })),
       { source: '/es/blog/category/:slug', destination: '/es/blog/categoria/:slug', permanent: true },
       { source: '/es/services/:path+', destination: '/es/servicios/:path+', permanent: true },
+      ...Object.entries(frSegments).map(([en, fr]) => ({ source: `/fr/${en}`, destination: `/fr/${fr}`, permanent: true })),
+      { source: '/fr/blog/category/:slug', destination: '/fr/blog/categorie/:slug', permanent: true },
     ]
   },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
-      { source: '/:locale(es|en)/:path*', headers: [{ key: 'Content-Security-Policy', value: csp }] },
-      { source: '/:locale(es|en)', headers: [{ key: 'Content-Security-Policy', value: csp }] },
+      { source: '/:locale(es|en|fr)/:path*', headers: [{ key: 'Content-Security-Policy', value: csp }] },
+      { source: '/:locale(es|en|fr)', headers: [{ key: 'Content-Security-Policy', value: csp }] },
       ...(process.env.NOINDEX === 'true' ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] : []),
     ]
   },

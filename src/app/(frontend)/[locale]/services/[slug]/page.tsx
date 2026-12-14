@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props) {
   return buildMetadata({
     locale,
     path: servicePath(locale, s),
-    pathByLocale: { es: servicePath('es', s), en: servicePath('en', s) },
+    pathByLocale: { es: servicePath('es', s), en: servicePath('en', s), fr: servicePath('fr', s) },
     title: c.metaTitle,
     description: c.metaDescription,
     keywords: c.keywords,

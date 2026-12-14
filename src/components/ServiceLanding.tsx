@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import type { ArtKind } from '@/components/SectionArt'
 import { ArtHead, Breadcrumbs, JsonLd } from '@/components/ui'
-import { absolute, href, type Locale, t } from '@/lib/i18n'
+import { absolute, href, langTag, type Locale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph, personId } from '@/lib/jsonld'
 import { getCategories, getPosts } from '@/lib/data'
 import { categoriesForService, ENGAGEMENT, SERVICE_PAGES, servicePath, type ServicePage, type SubService } from '@/lib/service-pages'
@@ -23,7 +23,7 @@ const Arrow = () => (
 /** One landing page for a service or subservice: answer first, then proof, process and FAQ. */
 export async function ServiceLanding({ locale, service, sub, bookingUrl }: { locale: Locale; service: ServicePage; sub?: SubService; bookingUrl?: string | null }) {
   const d = t(locale)
-  const es = locale === 'es'
+  const tr = (es: string, en: string, fr: string) => ({ es, en, fr })[locale]
   const c = (sub ?? service).copy[locale]
   const path = servicePath(locale, service, sub)
   const url = absolute(href(locale, path))
@@ -47,16 +47,22 @@ export async function ServiceLanding({ locale, service, sub, bookingUrl }: { loc
     .sort((a, b) => String(b.publishedAt ?? '').localeCompare(String(a.publishedAt ?? '')))
     .slice(0, 3)
   const L = {
-    forWho: es ? '¿Para quién es?' : 'Who is it for?',
-    deliverables: es ? 'Qué incluye' : "What's included",
-    process: es ? 'Cómo trabajo' : 'How I work',
-    proof: es ? 'Experiencia comprobable' : 'Proven experience',
-    subs: sub ? (es ? 'Servicios relacionados' : 'Related services') : es ? 'Especialidades de este servicio' : 'Specialties within this service',
-    faq: es ? 'Preguntas frecuentes' : 'Frequently asked questions',
-    others: es ? 'Otros servicios' : 'Other services',
-    contact: es ? 'Escríbeme' : 'Get in touch',
-    cta: c.cta ?? (es ? `¿Hablamos de ${c.title.toLowerCase()}?` : `Shall we talk about ${c.title.charAt(0).toLowerCase()}${c.title.slice(1)}?`),
-    ctaText: es ? 'Cuéntame tu reto y te respondo con una propuesta clara.' : 'Tell me about your challenge and I will reply with a clear proposal.',
+    forWho: tr('¿Para quién es?', 'Who is it for?', 'Pour qui ?'),
+    deliverables: tr('Qué incluye', "What's included", 'Ce qui est inclus'),
+    process: tr('Cómo trabajo', 'How I work', 'Ma méthode'),
+    proof: tr('Experiencia comprobable', 'Proven experience', 'Expérience prouvée'),
+    subs: sub ? tr('Servicios relacionados', 'Related services', 'Services liés') : tr('Especialidades de este servicio', 'Specialties within this service', 'Spécialités de ce service'),
+    faq: tr('Preguntas frecuentes', 'Frequently asked questions', 'Questions fréquentes'),
+    others: tr('Otros servicios', 'Other services', 'Autres services'),
+    contact: tr('Escríbeme', 'Get in touch', 'Écrivez-moi'),
+    cta:
+      c.cta ??
+      tr(
+        `¿Hablamos de ${c.title.toLowerCase()}?`,
+        `Shall we talk about ${c.title.charAt(0).toLowerCase()}${c.title.slice(1)}?`,
+        `Parlons de votre projet : ${c.title.charAt(0).toLowerCase()}${c.title.slice(1)}`,
+      ),
+    ctaText: tr('Cuéntame tu reto y te respondo con una propuesta clara.', 'Tell me about your challenge and I will reply with a clear proposal.', 'Parlez-moi de votre défi et je vous répondrai avec une proposition claire.'),
   }
 
   return (
@@ -159,7 +165,7 @@ export async function ServiceLanding({ locale, service, sub, bookingUrl }: { loc
                   <h3>{s.copy[locale].title}</h3>
                   <p>{s.copy[locale].metaDescription}</p>
                   <span className="more">
-                    {es ? 'Ver más' : 'Learn more'} <Arrow />
+                    {tr('Ver más', 'Learn more', 'En savoir plus')} <Arrow />
                   </span>
                 </Link>
               </li>
@@ -170,7 +176,7 @@ export async function ServiceLanding({ locale, service, sub, bookingUrl }: { loc
                   <h3>{service.copy[locale].title}</h3>
                   <p>{service.copy[locale].metaDescription}</p>
                   <span className="more">
-                    {es ? 'Ver servicio' : 'See service'} <Arrow />
+                    {tr('Ver servicio', 'See service', 'Voir le service')} <Arrow />
                   </span>
                 </Link>
               </li>
@@ -181,7 +187,7 @@ export async function ServiceLanding({ locale, service, sub, bookingUrl }: { loc
 
       {articles.length ? (
         <section className="lp__related" aria-labelledby="lp-articles">
-          <h2 id="lp-articles">{es ? 'Artículos relacionados' : 'Related articles'}</h2>
+          <h2 id="lp-articles">{tr('Artículos relacionados', 'Related articles', 'Articles liés')}</h2>
           <ul className="topics">
             {articles.map((a, i) => (
               <li key={a.slug}>
@@ -189,7 +195,7 @@ export async function ServiceLanding({ locale, service, sub, bookingUrl }: { loc
                   <h3>{a.title}</h3>
                   {a.excerpt ? <p>{a.excerpt}</p> : null}
                   <span className="more">
-                    {es ? 'Leer artículo' : 'Read article'} <Arrow />
+                    {tr('Leer artículo', 'Read article', 'Lire l’article')} <Arrow />
                   </span>
                 </Link>
               </li>
@@ -246,7 +252,7 @@ export async function ServiceLanding({ locale, service, sub, bookingUrl }: { loc
             areaServed: [
               { '@type': 'Country', name: 'Mexico' },
               { '@type': 'Country', name: 'United States' },
-              { '@type': 'Place', name: es ? 'Latinoamérica' : 'Latin America' },
+              { '@type': 'Place', name: tr('Latinoamérica', 'Latin America', 'Amérique latine') },
             ],
             availableLanguage: ['es', 'en', 'fr', 'ar'],
             keywords: c.keywords.join(', '),
@@ -263,7 +269,7 @@ export async function ServiceLanding({ locale, service, sub, bookingUrl }: { loc
             url,
             name: c.metaTitle,
             description: c.metaDescription,
-            inLanguage: es ? 'es-MX' : 'en',
+            inLanguage: langTag[locale],
             about: { '@id': `${url}#service` },
             author: { '@id': personId },
             speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.answer-lead'] },

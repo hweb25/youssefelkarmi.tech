@@ -128,11 +128,12 @@ export async function contactAction(_prev: FormState, form: FormData): Promise<F
     }
     await send({
       to: email,
-      subject: locale === 'es' ? 'Recibí tu mensaje — Youssef El Karmi' : 'I got your message — Youssef El Karmi',
-      text:
-        locale === 'es'
-          ? `Hola ${name},\n\nGracias por escribir. Recibí tu mensaje y te responderé en 1–2 días hábiles.\n\nYoussef El Karmi`
-          : `Hi ${name},\n\nThanks for reaching out. I got your message and will reply within 1–2 business days.\n\nYoussef El Karmi`,
+      subject: { es: 'Recibí tu mensaje — Youssef El Karmi', en: 'I got your message — Youssef El Karmi', fr: 'J’ai bien reçu votre message — Youssef El Karmi' }[locale],
+      text: {
+        es: `Hola ${name},\n\nGracias por escribir. Recibí tu mensaje y te responderé en 1–2 días hábiles.\n\nYoussef El Karmi`,
+        en: `Hi ${name},\n\nThanks for reaching out. I got your message and will reply within 1–2 business days.\n\nYoussef El Karmi`,
+        fr: `Bonjour ${name},\n\nMerci pour votre message. Je l’ai bien reçu et je vous répondrai sous 1 à 2 jours ouvrés.\n\nYoussef El Karmi`,
+      }[locale],
     })
     return { ok: true }
   } catch {

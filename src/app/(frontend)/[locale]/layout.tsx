@@ -9,7 +9,7 @@ import { CookieConsent } from '@/components/CookieConsent'
 import { Footer, Header } from '@/components/Chrome'
 import { JsonLd } from '@/components/ui'
 import { getSettings } from '@/lib/data'
-import { href, isLocale, siteUrl } from '@/lib/i18n'
+import { href, isLocale, langTag, siteUrl } from '@/lib/i18n'
 import { graph, personSchema, websiteSchema } from '@/lib/jsonld'
 
 import '../styles.css'
@@ -68,7 +68,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const s = await getSettings(locale)
 
   return (
-    <html lang={locale === 'es' ? 'es-MX' : 'en'} className={body.variable} suppressHydrationWarning>
+    <html lang={langTag[locale]} className={body.variable} suppressHydrationWarning>
       <head>
         {/* Apply the visitor's saved light/dark choice before first paint (no flash). */}
         <script

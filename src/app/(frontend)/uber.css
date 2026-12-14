@@ -139,3 +139,4 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 .linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .form-note { flex-basis: 100%; margin: 4px 0 0; font-size: 0.82rem; color: var(--ink-soft); }
 .form-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.langs { display: inline-flex; gap: 6px; align-items: center; }

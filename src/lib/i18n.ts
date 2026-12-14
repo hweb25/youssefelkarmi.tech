@@ -1,4 +1,4 @@
-export const locales = ['es', 'en'] as const
+export const locales = ['es', 'en', 'fr'] as const
 export type Locale = (typeof locales)[number]
 export const defaultLocale: Locale = 'es'
 
@@ -15,12 +15,31 @@ export const esSegments: Record<string, string> = {
   category: 'categoria',
 }
 
+/** French URL segments (same idea as esSegments; segments that are identical in French are left out). */
+export const frSegments: Record<string, string> = {
+  about: 'a-propos',
+  experience: 'parcours',
+  shop: 'boutique',
+  search: 'recherche',
+  category: 'categorie',
+}
+
+/** Localised URL segments per language (English uses the internal folder names). */
+export const segmentsFor: Record<Locale, Record<string, string>> = { es: esSegments, en: {}, fr: frSegments }
+
+/** BCP 47 tag for hreflang, <html lang> and date formatting. */
+export const langTag: Record<Locale, string> = { es: 'es-MX', en: 'en', fr: 'fr' }
+
+/** Picks the text for a locale from a {es, en, fr} object. */
+export const pick = <T,>(locale: Locale, v: Record<Locale, T>): T => v[locale]
+
 /** Turns an internal path ("/about", "/blog/category/seo") into the public URL for a locale. */
 export function href(locale: Locale, path = '/'): string {
   if (/^(https?:|mailto:|tel:|#)/.test(path)) return path
   const clean = path.startsWith('/') ? path : `/${path}`
   const parts = clean.split('/').filter(Boolean)
-  const mapped = locale === 'es' ? parts.map((p) => esSegments[p] ?? p) : parts
+  const seg = segmentsFor[locale]
+  const mapped = parts.map((p) => seg[p] ?? p)
   return `/${locale}${mapped.length ? '/' + mapped.join('/') : ''}`
 }
 
@@ -197,10 +216,94 @@ const dict = {
     rights: 'All rights reserved.',
     rss: 'RSS',
   },
+  fr: {
+    skip: 'Aller au contenu',
+    menu: 'Menu',
+    search: 'Rechercher',
+    searchPlaceholder: 'Rechercher des articles, des services…',
+    language: 'Langue',
+    languageShort: 'FR',
+    readMore: 'Lire la suite',
+    latestArticles: 'Derniers articles',
+    allArticles: 'Voir tous les articles',
+    minRead: 'min de lecture',
+    updated: 'Mis à jour',
+    published: 'Publié',
+    toc: 'Dans cet article',
+    keyTakeaways: 'Points clés',
+    faq: 'Questions fréquentes',
+    sources: 'Sources',
+    related: 'Articles liés',
+    aboutAuthor: 'À propos de l’auteur',
+    aiDisclosure: 'Recherché et rédigé avec l’IA, relu par Youssef.',
+    share: 'Partager',
+    categories: 'Thèmes',
+    blogTitle: 'Blog',
+    blogIntro: 'Des articles pratiques sur le produit, l’e-commerce, le SEO, le GEO et l’IA pour les entreprises.',
+    noPosts: 'Les premiers articles sur ce thème arrivent bientôt.',
+    newsletterTitle: 'Le meilleur, chaque semaine',
+    newsletterText: 'Un e-mail par semaine avec les articles et ressources les plus utiles. Pas de spam ; désinscription à tout moment.',
+    emailLabel: 'Votre adresse e-mail',
+    subscribe: 'Je m’abonne',
+    subscribed: 'C’est fait ! Consultez votre boîte de réception.',
+    privacyConsent: 'En vous abonnant, vous acceptez la politique de confidentialité.',
+    experienceTitle: 'Parcours',
+    experienceIntro: 'Parcours, études de cas et outils.',
+    experienceMeta: 'Le parcours de Youssef El Karmi : plus de 12 ans comme Product Owner et stratège SEO avec Sephora, Danone et O’Reilly. Études de cas aux résultats mesurables.',
+    contactMeta: 'Contactez Youssef El Karmi, Product Owner et consultant SEO, e-commerce et IA à Mexico. Prenez rendez-vous ; je réponds sous 1 à 2 jours ouvrés.',
+    blogMetaTitle: 'Blog : produit, e-commerce, SEO et IA | Youssef El Karmi',
+    categoryMetaSuffix: 'guides et articles',
+    present: 'Aujourd’hui',
+    caseStudies: 'Études de cas',
+    problem: 'Problème',
+    approach: 'Approche',
+    results: 'Résultats',
+    skills: 'Compétences et outils',
+    certifications: 'Certifications',
+    servicesTitle: 'Services',
+    servicesIntro: 'Conseil et projets en produit, SEO, e-commerce, marketing, web et logiciel.',
+    bookCall: 'Prendre rendez-vous',
+    from: 'À partir de',
+    contactTitle: 'Contact',
+    contactIntro: 'Dites-moi comment je peux vous aider. Je réponds sous 1 à 2 jours ouvrés.',
+    name: 'Nom',
+    email: 'E-mail',
+    company: 'Entreprise (facultatif)',
+    reason: 'Motif',
+    message: 'Message',
+    send: 'Envoyer le message',
+    sending: 'Envoi…',
+    sent: 'Merci. Votre message est bien arrivé et je vous répondrai rapidement.',
+    error: 'Une erreur s’est produite. Réessayez dans un instant.',
+    reasons: { consulting: 'Conseil', support: 'Support de cours', partnership: 'Partenariat', press: 'Presse', other: 'Autre' },
+    orWrite: 'Ou écrivez-moi directement',
+    shopTitle: 'Boutique',
+    shopIntro: 'Cours et produits numériques : modèles de PRD et de BRD, kits de user stories, outils SEO et plus encore.',
+    shopSoon: 'La boutique ouvre bientôt. Abonnez-vous pour être informé en premier et recevoir une remise de lancement.',
+    downloadFree: 'Téléchargement gratuit',
+    getIt: 'Je veux le télécharger',
+    downloadReady: 'Votre téléchargement est prêt :',
+    download: 'Télécharger',
+    searchTitle: 'Rechercher',
+    resultsFor: 'Résultats pour',
+    noResults: 'Aucun résultat. Essayez avec d’autres mots.',
+    notFoundTitle: 'Page introuvable',
+    notFoundText: 'La page que vous cherchez n’existe pas ou a changé d’adresse.',
+    backHome: 'Retour à l’accueil',
+    popular: 'À lire aussi',
+    home: 'Accueil',
+    downloadCv: 'Télécharger le CV',
+    mission: 'Mission',
+    values: 'Façons de travailler avec moi',
+    mentions: 'Dans les médias',
+    whatsapp: 'Écrivez-moi sur WhatsApp',
+    rights: 'Tous droits réservés.',
+    rss: 'RSS',
+  },
 } as const
 
 export type Dict = (typeof dict)['es']
-export const t = (locale: Locale): Dict => dict[locale] as Dict
+export const t = (locale: Locale): Dict => dict[locale] as unknown as Dict
 
 export const formatDate = (iso: string | null | undefined, locale: Locale) =>
-  iso ? new Intl.DateTimeFormat(locale === 'es' ? 'es-MX' : 'en-US', { dateStyle: 'long' }).format(new Date(iso)) : ''
+  iso ? new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : langTag[locale], { dateStyle: 'long' }).format(new Date(iso)) : ''

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { absolute, href, type Locale, locales } from './i18n'
+import { absolute, href, langTag, type Locale, locales } from './i18n'
 import { mediaOf } from './data'
 import { ogImagePath } from './og'
 
@@ -34,7 +34,7 @@ export function buildMetadata(a: BuildArgs): Metadata {
   const avail = a.availableLocales ?? [...locales]
   const languages: Record<string, string> = {}
   const pathFor = (l: Locale) => a.pathByLocale?.[l] ?? a.path
-  for (const l of avail) languages[l === 'es' ? 'es-MX' : 'en'] = absolute(href(l, pathFor(l)))
+  for (const l of avail) languages[langTag[l]] = absolute(href(l, pathFor(l)))
   if (avail.includes('es')) languages['x-default'] = absolute(href('es', pathFor('es')))
 
   return {
@@ -49,7 +49,7 @@ export function buildMetadata(a: BuildArgs): Metadata {
       description,
       url: absolute(href(a.locale, a.path)),
       siteName: 'Youssef El Karmi',
-      locale: a.locale === 'es' ? 'es_MX' : 'en_US',
+      locale: ({ es: 'es_MX', en: 'en_US', fr: 'fr_FR' } as const)[a.locale],
       ...(ogUrl ? { images: [{ url: absolute(ogUrl), width: 1200, height: 630, alt: img?.alt || title }] } : {}),
       ...(a.publishedTime ? { publishedTime: a.publishedTime } : {}),
       ...(a.modifiedTime ? { modifiedTime: a.modifiedTime } : {}),

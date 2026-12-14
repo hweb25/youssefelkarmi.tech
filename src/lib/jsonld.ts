@@ -1,6 +1,6 @@
 import type { Post, SiteSetting } from '@/payload-types'
 
-import { absolute, href, type Locale } from './i18n'
+import { absolute, href, langTag, type Locale } from './i18n'
 import { mediaOf } from './data'
 
 export const personId = absolute('/#person')
@@ -70,7 +70,7 @@ export function websiteSchema(s: SiteSetting, locale: Locale) {
     '@id': websiteId,
     url: absolute('/'),
     name: s.siteName,
-    inLanguage: locale === 'es' ? 'es-MX' : 'en',
+    inLanguage: langTag[locale],
     publisher: { '@id': personId },
     potentialAction: {
       '@type': 'SearchAction',
@@ -97,7 +97,7 @@ export function articleSchema(post: Post, locale: Locale) {
     description: post.excerpt || undefined,
     url,
     mainEntityOfPage: url,
-    inLanguage: locale === 'es' ? 'es-MX' : 'en',
+    inLanguage: langTag[locale],
     datePublished: post.publishedAt || post.createdAt,
     dateModified: post.updatedAt,
     author: { '@id': personId },

@@ -18,14 +18,14 @@ const Honeypot = () => (
 /** Privacy line under each form (LFPDPPP: tell people how their data is used before they send it). */
 const PrivacyNote = ({ locale, newsletter = false }: { locale: Locale; newsletter?: boolean }) => (
   <p className="form-note">
-    {locale === 'es'
-      ? newsletter
-        ? 'Sin spam; puedes darte de baja cuando quieras. '
-        : 'Uso tus datos solo para responderte. '
-      : newsletter
-        ? 'No spam; unsubscribe any time. '
-        : 'I only use your details to reply to you. '}
-    <a href={href(locale, '/aviso-de-privacidad')}>{locale === 'es' ? 'Aviso de privacidad' : 'Privacy Notice'}</a>
+    {
+      {
+        es: newsletter ? 'Sin spam; puedes darte de baja cuando quieras. ' : 'Uso tus datos solo para responderte. ',
+        en: newsletter ? 'No spam; unsubscribe any time. ' : 'I only use your details to reply to you. ',
+        fr: newsletter ? 'Pas de spam ; désinscription à tout moment. ' : 'J’utilise vos données uniquement pour vous répondre. ',
+      }[locale]
+    }
+    <a href={href(locale, '/aviso-de-privacidad')}>{{ es: 'Aviso de privacidad', en: 'Privacy Notice', fr: 'Politique de confidentialité' }[locale]}</a>
   </p>
 )
 

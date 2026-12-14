@@ -4,7 +4,7 @@ import { richText } from './richtext'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-export type LegalPage = { slug: string; es: [string, string[]]; en: [string, string[]] }
+export type LegalPage = { slug: string; es: [string, string[]]; en: [string, string[]]; fr: [string, string[]] }
 
 /**
  * Legal texts that describe what the site really does: contact and newsletter forms stored in
@@ -48,6 +48,23 @@ export const LEGAL: LegalPage[] = [
       '## Changes',
       'Any change to this notice will be published on this page.',
     ]],
+    fr: ['Politique de confidentialité', [
+      'Youssef El Karmi, basé à Mexico (Mexique), est responsable du traitement des données personnelles collectées sur youssefelkarmi.tech, conformément à la loi fédérale mexicaine sur la protection des données personnelles détenues par des particuliers (LFPDPPP) et, le cas échéant, au Règlement général sur la protection des données (RGPD).',
+      '## Les données que je collecte',
+      'Formulaire de contact : nom, adresse e-mail, entreprise (facultatif), motif et message. Newsletter et téléchargements : adresse e-mail et langue. Compte et achats, si vous vous inscrivez ou achetez dans la boutique : nom, e-mail et détails de la commande. Données techniques : adresse IP (pour prévenir le spam et les abus) et, uniquement si vous acceptez les cookies d’analyse, des données de navigation agrégées de Google Analytics. Je ne collecte pas de données sensibles.',
+      '## Pourquoi je les utilise',
+      'Finalités nécessaires : répondre à vos messages, livrer ce que vous achetez ou téléchargez, gérer votre compte et protéger le site contre le spam. Finalités soumises à votre consentement : vous envoyer la newsletter et mesurer l’utilisation du site avec Google Analytics. Vous pouvez vous désabonner de la newsletter à tout moment grâce au lien présent dans chaque e-mail ou en m’écrivant.',
+      '## Avec qui elles sont partagées',
+      'Uniquement avec les prestataires qui fournissent le service pour mon compte : Hostinger (hébergement du site et de la base de données), Resend (envoi des e-mails), Cloudflare Turnstile (vérification anti-spam du formulaire de contact), Google Analytics (mesure, uniquement avec votre consentement) et Anthropic (si vous utilisez l’assistant de discussion, votre question est envoyée pour générer la réponse et n’est pas conservée sur ce site). Certains de ces prestataires traitent des données hors du Mexique. Je ne vends ni ne cède vos données à des tiers.',
+      '## Combien de temps je les conserve',
+      'Les messages de contact, jusqu’à 24 mois après le dernier échange ; les données de la newsletter, jusqu’à votre désabonnement ; les données d’achat, aussi longtemps que l’exige la loi fiscale.',
+      '## Vos droits',
+      'Vous pouvez accéder à vos données, les rectifier, les supprimer ou vous opposer à leur traitement, en limiter l’usage ou retirer votre consentement. Écrivez-moi via la page de contact en indiquant votre nom, le droit que vous souhaitez exercer et une adresse e-mail pour la réponse ; je répondrai dans un délai maximal de 20 jours ouvrés.',
+      '## Cookies',
+      'L’utilisation des cookies et technologies similaires est expliquée dans la Politique de cookies.',
+      '## Modifications',
+      'Toute modification de cette politique sera publiée sur cette page.',
+    ]],
   },
   {
     slug: 'terminos-de-uso',
@@ -77,6 +94,19 @@ export const LEGAL: LegalPage[] = [
       '## Governing law',
       'These terms are governed by the laws of Mexico. Any dispute will be settled before the courts of Mexico City.',
     ]],
+    fr: ['Conditions d’utilisation', [
+      'En utilisant youssefelkarmi.tech, vous acceptez ces conditions.',
+      '## Contenu',
+      'Les articles, guides et ressources sont informatifs et reflètent mon expérience ; ils ne remplacent pas un conseil professionnel adapté à votre situation. Certains articles sont rédigés avec l’aide d’outils d’IA et je les relis toujours avant publication ; dans ce cas, l’article l’indique.',
+      '## Propriété intellectuelle',
+      'Les textes et contenus du site sont protégés par le droit d’auteur. Vous pouvez les citer avec un lien vers la source ; leur reproduction intégrale nécessite mon autorisation. Les photos d’illustration sont utilisées sous la licence Unsplash.',
+      '## Liens et services tiers',
+      'Le site contient des liens vers des sites et services externes (par exemple, l’agenda de prise de rendez-vous). Je ne contrôle ni leur contenu ni leurs politiques.',
+      '## Assistant de discussion',
+      'Lorsqu’il est disponible, l’assistant répond avec l’IA à partir des informations publiques de ce site. Il peut se tromper : confirmez avec moi toute information importante.',
+      '## Droit applicable',
+      'Ces conditions sont régies par le droit mexicain. Tout litige sera porté devant les tribunaux de la ville de Mexico.',
+    ]],
   },
   {
     slug: 'politica-de-cookies',
@@ -96,6 +126,14 @@ export const LEGAL: LegalPage[] = [
       '## How to change your choice',
       'Use the “Cookie settings” link at the bottom of every page. If you withdraw consent, the Google Analytics cookies are deleted. You can also delete cookies in your browser settings.',
     ]],
+    fr: ['Politique de cookies', [
+      '## Cookies nécessaires',
+      'Toujours actifs, car le site ne fonctionne pas sans eux : la session de votre compte, votre préférence de thème clair ou sombre et votre choix concernant les cookies (enregistrés dans votre navigateur), ainsi que la vérification anti-spam de Cloudflare Turnstile sur le formulaire de contact.',
+      '## Cookies d’analyse',
+      'Google Analytics 4 (cookies _ga et _ga_*, jusqu’à 2 ans) m’aide à savoir quelles pages sont lues. Il n’est chargé que si vous cliquez sur « Accepter » dans le bandeau cookies ; si vous refusez, il n’est pas chargé.',
+      '## Modifier votre choix',
+      'Utilisez le lien « Préférences de cookies » en bas de chaque page. Si vous retirez votre consentement, les cookies de Google Analytics sont supprimés. Vous pouvez aussi supprimer les cookies dans les réglages de votre navigateur.',
+    ]],
   },
   {
     slug: 'politica-de-reembolsos',
@@ -106,6 +144,10 @@ export const LEGAL: LegalPage[] = [
     en: ['Refund Policy', [
       'Courses and digital products come with a guarantee whose period is shown on each product. To ask for a refund within that period, write to me through the contact page with the email used for the purchase.',
       'When a refund is approved, access to the product is revoked automatically. This policy does not limit your rights under Mexico’s Federal Consumer Protection Law.',
+    ]],
+    fr: ['Politique de remboursement', [
+      'Les cours et produits numériques bénéficient d’une garantie dont la durée est indiquée sur chaque produit. Pour demander un remboursement pendant cette période, écrivez-moi via la page de contact avec l’adresse e-mail utilisée pour l’achat.',
+      'Lorsqu’un remboursement est accepté, l’accès au produit est automatiquement révoqué. Cette politique ne limite pas les droits que vous accorde la loi fédérale mexicaine de protection des consommateurs.',
     ]],
   },
 ]

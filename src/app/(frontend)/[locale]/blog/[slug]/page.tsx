@@ -132,7 +132,7 @@ export default async function PostPage({ params }: Props) {
 
           {svc ? (
             <aside className="box service-box">
-              <p className="kicker">{locale === 'es' ? '¿Necesitas ayuda con esto?' : 'Need help with this?'}</p>
+              <p className="kicker">{{ es: '¿Necesitas ayuda con esto?', en: 'Need help with this?', fr: 'Besoin d’aide sur ce sujet ?' }[locale]}</p>
               <p>
                 <Link href={href(locale, servicePath(locale, svc))}>
                   <strong>{svc.copy[locale].title}</strong>

@@ -37,7 +37,7 @@ export default async function Blog({ params }: Props) {
         <ul className="chips">
           <li>
             <Link href={href(locale, '/blog')} aria-current="page">
-              {locale === 'es' ? 'Todos' : 'All'}
+              {{ es: 'Todos', en: 'All', fr: 'Tous' }[locale]}
             </Link>
           </li>
           {cats.map((c) => (

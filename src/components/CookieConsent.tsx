@@ -22,6 +22,13 @@ const T = {
     reject: 'Reject',
     settings: 'Cookie settings',
   },
+  fr: {
+    text: 'J’utilise Google Analytics pour savoir quelles pages sont lues et améliorer le site. Ces cookies ne sont activés que si vous les acceptez.',
+    more: 'Politique de cookies',
+    accept: 'Accepter',
+    reject: 'Refuser',
+    settings: 'Préférences de cookies',
+  },
 }
 
 /** Loads Google Analytics 4, only on the live domain (the dev site runs the same build). */

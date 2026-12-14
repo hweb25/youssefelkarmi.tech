@@ -70,7 +70,7 @@ export async function Header({ locale }: { locale: Locale }) {
                   <path d="m20 20-3.5-3.5" />
                 </svg>
               </Link>
-              <ThemeToggle label={locale === 'es' ? 'Cambiar entre modo claro y oscuro' : 'Switch between light and dark mode'} />
+              <ThemeToggle label={{ es: 'Cambiar entre modo claro y oscuro', en: 'Switch between light and dark mode', fr: 'Basculer entre le mode clair et le mode sombre' }[locale]} />
               <LangSwitch locale={locale} label={d.language} short={d.languageShort} />
               {nav.headerCta?.label && nav.headerCta.href ? (
                 <Link href={href(locale, nav.headerCta.href)} className="btn btn--small">

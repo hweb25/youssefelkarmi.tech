@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { Breadcrumbs, Img, JsonLd, ArtHead, SectionHead } from '@/components/ui'
 import type { CaseStudy, ExperienceItem } from '@/payload-types'
 import { getGlobal, getPayloadClient, getSettings } from '@/lib/data'
-import { href, isLocale, t, type Locale } from '@/lib/i18n'
+import { href, isLocale, langTag, t, type Locale } from '@/lib/i18n'
 import { breadcrumbSchema, graph } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 const monthYear = (iso: string | null | undefined, locale: Locale) =>
-  iso ? new Intl.DateTimeFormat(locale === 'es' ? 'es-MX' : 'en-US', { year: 'numeric', timeZone: 'UTC' }).format(new Date(iso)) : ''
+  iso ? new Intl.DateTimeFormat(locale === 'en' ? 'en-US' : langTag[locale], { year: 'numeric', timeZone: 'UTC' }).format(new Date(iso)) : ''
 
 export default async function Experience({ params }: Props) {
   const { locale } = await params

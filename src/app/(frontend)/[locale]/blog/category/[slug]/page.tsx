@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props) {
   const cat = await getCategory(locale, slug)
   if (!cat) return {}
   return buildMetadata({ locale, path: `/blog/category/${slug}`, title: `${cat.title}: ${t(locale).categoryMetaSuffix} | Youssef El Karmi`,
-    description: [cat.description, locale === 'es' ? 'Artículos prácticos de Youssef El Karmi con casos reales.' : 'Practical articles by Youssef El Karmi with real cases.'].filter(Boolean).join(' '),
+    description: [cat.description, { es: 'Artículos prácticos de Youssef El Karmi con casos reales.', en: 'Practical articles by Youssef El Karmi with real cases.', fr: 'Articles pratiques de Youssef El Karmi avec des cas réels.' }[locale]].filter(Boolean).join(' '),
   })
 }
 
@@ -58,7 +58,7 @@ export default async function CategoryPage({ params }: Props) {
       <nav aria-label={d.categories}>
         <ul className="chips">
           <li>
-            <Link href={href(locale, '/blog')}>{locale === 'es' ? 'Todos' : 'All'}</Link>
+            <Link href={href(locale, '/blog')}>{{ es: 'Todos', en: 'All', fr: 'Tous' }[locale]}</Link>
           </li>
           {cats.map((c) => (
             <li key={c.id}>
@@ -71,7 +71,7 @@ export default async function CategoryPage({ params }: Props) {
       </nav>
       {projects.length ? (
         <section className="projects" aria-labelledby="projects-title">
-          <h2 id="projects-title">{locale === 'es' ? 'Proyectos en los que he trabajado' : "Projects I've worked on"}</h2>
+          <h2 id="projects-title">{{ es: 'Proyectos en los que he trabajado', en: "Projects I've worked on", fr: 'Projets sur lesquels j’ai travaillé' }[locale]}</h2>
           <ul className="projects__list">
             {projects.map((pr) => (
               <li key={pr.name} className="project">

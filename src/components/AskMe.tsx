@@ -35,6 +35,20 @@ const T = {
     rate: "You've reached the question limit for now. Please try later.",
     chips: ['What services does he offer?', 'Which brands has he worked with?', 'What is GEO?'],
   },
+  fr: {
+    open: 'Posez une question',
+    title: 'Posez une question',
+    sub: 'Assistant IA sur le travail de Youssef',
+    hello: 'Bonjour. Posez-moi vos questions sur les services, l’expérience ou la façon de travailler de Youssef.',
+    placeholder: 'Écrivez votre question…',
+    send: 'Envoyer',
+    close: 'Fermer',
+    thinking: 'Réflexion…',
+    note: 'Réponses générées par IA. Pour un devis, utilisez la page de contact.',
+    error: 'Je n’ai pas pu répondre. Réessayez ou écrivez à contact@youssefelkarmi.tech.',
+    rate: 'Vous avez atteint la limite de questions pour le moment. Réessayez plus tard.',
+    chips: ['Quels services propose-t-il ?', 'Avec quelles marques a-t-il travaillé ?', 'Qu’est-ce que le GEO ?'],
+  },
 } as const
 
 export function AskMe({ locale }: { locale: Locale }) {
