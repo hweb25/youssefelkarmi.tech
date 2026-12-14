@@ -76,11 +76,12 @@ const ABOUT = {
 } as const
 
 /** French About page: written once, while the French story is still empty. */
-export async function frenchAboutStory(payload: Payload): Promise<void> {
+/** `extra` carries fields the French write must include to pass validation (e.g. required localised skill groups). */
+export async function frenchAboutStory(payload: Payload, extra: Record<string, unknown> = {}): Promise<void> {
   const cur: any = await payload.findGlobal({ slug: 'about-page', locale: 'fr', fallbackLocale: false, depth: 0 })
   if (cur?.story?.root?.children?.length) return
   const a = ABOUT.fr
-  await payload.updateGlobal({ slug: 'about-page', locale: 'fr', data: { title: 'À propos', intro: a.intro, mission: a.mission, story: richText([...a.story]) } as any })
+  await payload.updateGlobal({ slug: 'about-page', locale: 'fr', data: { ...extra, title: 'À propos', intro: a.intro, mission: a.mission, story: richText([...a.story]) } as any })
   payload.logger.info('Seed: About page story written (fr)')
 }
 

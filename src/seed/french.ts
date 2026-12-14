@@ -166,7 +166,11 @@ async function frenchCollection(payload: Payload, collection: any, marker: strin
     if (!doc[marker]) continue
     const fr: any = await payload.findByID({ collection, id: doc.id, locale: 'fr', fallbackLocale: false, depth: 0 })
     if (fr?.[marker]) continue
-    await payload.update({ collection, id: doc.id, locale: 'fr', data: { ...data(doc), ...('_status' in doc ? { _status: doc._status } : {}) }, depth: 0 })
+    try {
+      await payload.update({ collection, id: doc.id, locale: 'fr', data: { ...data(doc), ...('_status' in doc ? { _status: doc._status } : {}) }, depth: 0 })
+    } catch (err) {
+      payload.logger.error({ err }, `Seed: French ${collection} ${doc.id} failed`)
+    }
   }
   payload.logger.info(`Seed: French ${collection} checked`)
 }
@@ -185,14 +189,29 @@ async function frenchLegal(payload: Payload) {
   }
 }
 
+/** Each step runs on its own, so one validation error does not leave the rest of the site untranslated. */
 export async function ensureFrench(payload: Payload): Promise<void> {
-  await frenchGlobal(payload, 'site-settings', (d) => d?.tagline)
-  await frenchGlobal(payload, 'navigation', (d) => d?.header?.[0]?.label)
-  await frenchGlobal(payload, 'home-page', (d) => d?.heroTitle)
-  await frenchAboutStory(payload) // intro, mission and story first, so the step below only adds the rest
-  await frenchGlobal(payload, 'about-page', (d) => d?.values?.[0]?.title)
-  await frenchCollection(payload, 'categories', 'title')
-  await frenchCollection(payload, 'services', 'title')
-  await frenchCollection(payload, 'experience-items', 'role')
-  await frenchLegal(payload)
+  const steps: [string, () => Promise<void>][] = [
+    ['site-settings', () => frenchGlobal(payload, 'site-settings', (d) => d?.tagline)],
+    ['navigation', () => frenchGlobal(payload, 'navigation', (d) => d?.header?.[0]?.label)],
+    ['home-page', () => frenchGlobal(payload, 'home-page', (d) => d?.heroTitle)],
+    // Intro, mission and story first, so the step below only adds the rest. Skill groups are required
+    // and localised, so the first French write must already carry them.
+    ['about story', async () => {
+      const en: any = await payload.findGlobal({ slug: 'about-page', locale: 'en', fallbackLocale: false, depth: 0 })
+      await frenchAboutStory(payload, en?.skills?.length ? { skills: translate(en.skills, 'skills') } : {})
+    }],
+    ['about-page', () => frenchGlobal(payload, 'about-page', (d) => d?.values?.[0]?.title)],
+    ['categories', () => frenchCollection(payload, 'categories', 'title')],
+    ['services', () => frenchCollection(payload, 'services', 'title')],
+    ['experience-items', () => frenchCollection(payload, 'experience-items', 'role')],
+    ['legal', () => frenchLegal(payload)],
+  ]
+  for (const [name, run] of steps) {
+    try {
+      await run()
+    } catch (err) {
+      payload.logger.error({ err }, `Seed: French ${name} failed`)
+    }
+  }
 }
