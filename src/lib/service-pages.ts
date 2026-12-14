@@ -332,9 +332,9 @@ export const SERVICE_PAGES: ServicePage[] = [
     copy: P(
       {
         title: 'Consultor SEO en México',
-        metaTitle: 'SEO en México: consultor SEO y GEO | Youssef El Karmi',
-        metaDescription: 'Consultor SEO en México con 12+ años: SEO técnico, contenido y GEO para posicionar tu empresa en Google, AI Overviews y ChatGPT. +40% de tráfico orgánico.',
-        keywords: ['SEO México', 'SEO en México', 'consultor SEO México', 'consultor SEO', 'posicionamiento web México', 'posicionamiento SEO México', 'agencia SEO México', 'SEO Ciudad de México', 'GEO', 'auditoría SEO'],
+        metaTitle: 'Consultor SEO en México y CDMX: SEO y GEO | Youssef El Karmi',
+        metaDescription: 'Consultor SEO en Ciudad de México (CDMX) con 12+ años: SEO técnico, contenido y GEO para posicionar tu empresa en Google, AI Overviews y ChatGPT.',
+        keywords: ['consultor SEO CDMX', 'consultor SEO en la CDMX', 'consultoría SEO', 'SEO México', 'SEO en México', 'consultor SEO México', 'consultor SEO', 'posicionamiento web México', 'posicionamiento SEO México', 'agencia SEO México', 'SEO Ciudad de México', 'GEO', 'auditoría SEO'],
         answer: 'Youssef El Karmi es consultor SEO en México, con base en Ciudad de México y más de 12 años de experiencia. Posiciona sitios de empresas mexicanas e internacionales en Google y en motores de respuesta con IA como Google AI Overviews, ChatGPT y Perplexity, con resultados como +40% de tráfico orgánico y top 5 para 72 palabras clave.',
         cta: '¿Hablamos del SEO de tu empresa?',
         forWho: ['Tiendas en línea que dependen del tráfico orgánico.', 'Marcas que no aparecen cuando la gente pregunta a ChatGPT o a Google.', 'Equipos con problemas de rastreo, indexación o velocidad.'],
@@ -980,3 +980,9 @@ const SERVICE_BY_CATEGORY: Record<string, string> = {
 }
 export const serviceForCategory = (slug?: string | null) =>
   slug ? SERVICE_PAGES.find((p) => p.cmsSlug === SERVICE_BY_CATEGORY[slug]) : undefined
+
+/** Blog categories whose articles belong on a service page (internal links from services to articles). */
+export const categoriesForService = (s: ServicePage) =>
+  Object.entries(SERVICE_BY_CATEGORY)
+    .filter(([, svc]) => svc === s.cmsSlug)
+    .map(([cat]) => cat)

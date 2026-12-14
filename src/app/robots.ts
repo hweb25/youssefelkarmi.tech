@@ -18,6 +18,9 @@ const AI_BOTS: Record<string, string> = {
 }
 
 const PRIVATE = ['/admin', '/api/', '/es/buscar', '/en/search', '/es/search']
+// Images live under /api/media/file/: search engines and AI crawlers must be able to fetch them
+// (Google Images, og:image previews, article images in structured data).
+const PUBLIC = ['/', '/api/media/file/']
 
 export default async function robots(): Promise<MetadataRoute.Robots> {
   // A non-production deployment (e.g. dev.*) must never be indexed.
@@ -34,9 +37,9 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
 
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: PRIVATE },
+      { userAgent: '*', allow: PUBLIC, disallow: PRIVATE },
       ...Object.entries(AI_BOTS).map(([key, ua]) =>
-        toggles[key] === false ? { userAgent: ua, disallow: '/' } : { userAgent: ua, allow: '/', disallow: PRIVATE },
+        toggles[key] === false ? { userAgent: ua, disallow: '/' } : { userAgent: ua, allow: PUBLIC, disallow: PRIVATE },
       ),
     ],
     sitemap: `${siteUrl}/sitemap.xml`,

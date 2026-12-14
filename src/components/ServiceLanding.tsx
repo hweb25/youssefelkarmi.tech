@@ -4,7 +4,8 @@ import type { ArtKind } from '@/components/SectionArt'
 import { ArtHead, Breadcrumbs, JsonLd } from '@/components/ui'
 import { absolute, href, type Locale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph, personId } from '@/lib/jsonld'
-import { ENGAGEMENT, SERVICE_PAGES, servicePath, type ServicePage, type SubService } from '@/lib/service-pages'
+import { getCategories, getPosts } from '@/lib/data'
+import { categoriesForService, ENGAGEMENT, SERVICE_PAGES, servicePath, type ServicePage, type SubService } from '@/lib/service-pages'
 
 const SERVICE_ART: Record<string, ArtKind> = {
   'consultoria-de-producto': 'product',
@@ -20,7 +21,7 @@ const Arrow = () => (
 )
 
 /** One landing page for a service or subservice: answer first, then proof, process and FAQ. */
-export function ServiceLanding({ locale, service, sub, bookingUrl }: { locale: Locale; service: ServicePage; sub?: SubService; bookingUrl?: string | null }) {
+export async function ServiceLanding({ locale, service, sub, bookingUrl }: { locale: Locale; service: ServicePage; sub?: SubService; bookingUrl?: string | null }) {
   const d = t(locale)
   const es = locale === 'es'
   const c = (sub ?? service).copy[locale]
@@ -36,6 +37,15 @@ export function ServiceLanding({ locale, service, sub, bookingUrl }: { locale: L
   const siblings = sub ? service.subs.filter((s) => s !== sub) : service.subs
   const others = SERVICE_PAGES.filter((s) => s !== service)
   const eng = ENGAGEMENT[locale]
+  // Latest articles from the blog categories that match this service.
+  const wanted = categoriesForService(service)
+  const cats = wanted.length ? (await getCategories(locale)).filter((cat) => wanted.includes(String(cat.slug))) : []
+  const articles = (
+    await Promise.all(cats.map((cat) => getPosts(locale, { category: cat.id, limit: 3 }).then((r) => r.docs)))
+  )
+    .flat()
+    .sort((a, b) => String(b.publishedAt ?? '').localeCompare(String(a.publishedAt ?? '')))
+    .slice(0, 3)
   const L = {
     forWho: es ? '¿Para quién es?' : 'Who is it for?',
     deliverables: es ? 'Qué incluye' : "What's included",
@@ -165,6 +175,25 @@ export function ServiceLanding({ locale, service, sub, bookingUrl }: { locale: L
                 </Link>
               </li>
             ) : null}
+          </ul>
+        </section>
+      ) : null}
+
+      {articles.length ? (
+        <section className="lp__related" aria-labelledby="lp-articles">
+          <h2 id="lp-articles">{es ? 'Artículos relacionados' : 'Related articles'}</h2>
+          <ul className="topics">
+            {articles.map((a, i) => (
+              <li key={a.slug}>
+                <Link className={`topic tone-${(i % 4) + 1}`} href={href(locale, `/blog/${a.slug}`)}>
+                  <h3>{a.title}</h3>
+                  {a.excerpt ? <p>{a.excerpt}</p> : null}
+                  <span className="more">
+                    {es ? 'Leer artículo' : 'Read article'} <Arrow />
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </section>
       ) : null}

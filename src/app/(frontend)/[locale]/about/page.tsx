@@ -15,7 +15,10 @@ export async function generateMetadata({ params }: Props) {
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const about = await getGlobal('about-page', locale)
-  return buildMetadata({ locale, path: '/about', title: `${about.title} | Youssef El Karmi`, description: about.intro, meta: about.meta, type: 'profile' })
+  return buildMetadata({ locale, path: '/about', title:
+      locale === 'es'
+        ? 'Sobre Youssef El Karmi: Senior Product Owner y consultor SEO en CDMX'
+        : 'About Youssef El Karmi: Senior Product Owner & SEO consultant, Mexico City', description: about.intro, meta: about.meta, type: 'profile' })
 }
 
 export default async function About({ params }: Props) {
