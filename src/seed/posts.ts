@@ -1,5 +1,7 @@
 import type { Payload } from 'payload'
 
+import { NEW_ARTICLES } from './posts-new'
+import { FR_POSTS } from './posts.fr'
 import { richText } from './richtext'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -9,7 +11,7 @@ import { richText } from './richtext'
  * Created once each, by slug: an article that already exists (published, draft or
  * edited in the admin) is never touched again, so editing or deleting one is safe.
  */
-type Lang = {
+export type Lang = {
   title: string
   excerpt: string
   keyword: string
@@ -17,9 +19,9 @@ type Lang = {
   takeaways: string[]
   faq: [string, string][]
 }
-type Article = { slug: string; category: string; date: string; es: Lang; en: Lang }
+export type Article = { slug: string; category: string; date: string; es: Lang; en: Lang; fr?: Lang }
 
-const ARTICLES: Article[] = [
+const BASE_ARTICLES: Article[] = [
   // ---------------------------------------------------------------- Product Management
   {
     slug: 'como-escribir-un-brd-que-tu-equipo-si-use',
@@ -901,6 +903,8 @@ const ARTICLES: Article[] = [
   },
 ]
 
+const ARTICLES: Article[] = [...BASE_ARTICLES, ...NEW_ARTICLES].map((a) => ({ ...a, fr: a.fr ?? FR_POSTS[a.slug] }))
+
 const toLocale = (l: Lang) => ({
   title: l.title,
   excerpt: l.excerpt,
@@ -951,6 +955,16 @@ export async function ensureStarterPosts(payload: Payload): Promise<void> {
       overrideAccess: true,
       data: { ...toLocale(a.en), _status: 'published' } as any,
     })
+    if (a.fr)
+      await payload.update({
+        collection: 'posts',
+        id: doc.id,
+        locale: 'fr',
+        draft: false,
+        user,
+        overrideAccess: true,
+        data: { ...toLocale(a.fr), _status: 'published' } as any,
+      })
     created++
   }
   if (created) payload.logger.info(`Seed: published ${created} starter article(s)`)
@@ -1005,6 +1019,7 @@ export async function attachArticleCovers(payload: Payload): Promise<void> {
       overrideAccess: true,
     } as any)
     await payload.update({ collection: 'media', id: media.id, locale: 'en', data: { alt: a.en.title } as any, overrideAccess: true })
+    if (a.fr) await payload.update({ collection: 'media', id: media.id, locale: 'fr', data: { alt: a.fr.title } as any, overrideAccess: true })
     await payload.update({
       collection: 'posts',
       id: post.id,
@@ -1016,4 +1031,37 @@ export async function attachArticleCovers(payload: Payload): Promise<void> {
     attached++
   }
   if (attached) payload.logger.info(`Seed: attached ${attached} article cover image(s)`)
+}
+
+/**
+ * French translations of the articles: added once to posts that have no French version yet
+ * (posts created before French existed). An article edited in French in the admin is left alone.
+ */
+export async function ensureFrenchPosts(payload: Payload): Promise<void> {
+  const owner = await payload.find({ collection: 'users', where: { roles: { contains: 'owner' } }, limit: 1, depth: 0 })
+  const user: any = owner.docs[0]
+  if (!user) return
+  if (!user.collection) user.collection = 'users'
+  let added = 0
+  for (const a of ARTICLES) {
+    if (!a.fr) continue
+    const found = await payload.find({ collection: 'posts', where: { slug: { equals: a.slug } }, limit: 1, depth: 0, draft: true } as any)
+    const post: any = found.docs[0]
+    if (!post) continue
+    const fr: any = await payload.findByID({ collection: 'posts', id: post.id, locale: 'fr', fallbackLocale: false, depth: 0, draft: true } as any)
+    if (fr?.title) continue
+    await payload.update({
+      collection: 'posts',
+      id: post.id,
+      locale: 'fr',
+      draft: false,
+      user,
+      overrideAccess: true,
+      data: { ...toLocale(a.fr), ...(post._status === 'published' ? { _status: 'published' } : {}) } as any,
+    } as any)
+    const media = typeof post.heroImage === 'object' ? post.heroImage?.id : post.heroImage
+    if (media) await payload.update({ collection: 'media', id: media, locale: 'fr', data: { alt: a.fr.title } as any, overrideAccess: true })
+    added++
+  }
+  if (added) payload.logger.info(`Seed: added French to ${added} article(s)`)
 }
