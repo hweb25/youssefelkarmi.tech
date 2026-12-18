@@ -54,8 +54,9 @@ export default async function Experience({ params }: Props) {
               <li key={it.id}>
                 <h3>{it.role}</h3>
                 <p className="meta">
-                  <strong>{it.company}</strong>
-                  {it.location ? ` · ${it.location}` : ''} · {monthYear(it.startDate, locale)} – {it.endDate ? monthYear(it.endDate, locale) : d.present}
+                  {it.employer ? <strong>{it.employer}</strong> : null}
+                  {it.employer ? ' · ' : ''}
+                  {it.location ? `${it.location} · ` : ''}{monthYear(it.startDate, locale)} – {it.endDate ? monthYear(it.endDate, locale) : d.present}
                 </p>
                 {it.summary ? <p>{it.summary}</p> : null}
                 {it.highlights?.length ? (

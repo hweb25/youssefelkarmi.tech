@@ -421,7 +421,14 @@ export interface Page {
 export interface ExperienceItem {
   id: number;
   role: string;
+  /**
+   * Internal only: never shown on the site or in the public API.
+   */
   company: string;
+  /**
+   * Shown on the site instead of the company name: industry, region and size (e.g. "Global beauty retailer (Mexico)").
+   */
+  employer?: string | null;
   location?: string | null;
   startDate: string;
   /**
@@ -988,6 +995,7 @@ export interface MediaSelect<T extends boolean = true> {
 export interface ExperienceItemsSelect<T extends boolean = true> {
   role?: T;
   company?: T;
+  employer?: T;
   location?: T;
   startDate?: T;
   endDate?: T;

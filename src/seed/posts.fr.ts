@@ -234,7 +234,7 @@ export const FR_POSTS: Record<string, Lang> = {
     excerpt: 'Deux méthodes de priorisation, quand utiliser chacune et comment les combiner pour que les décisions sur le backlog puissent s’expliquer.',
     keyword: 'priorisation backlog MoSCoW RICE',
     body: [
-      'Prioriser, c’est décider de ce qui ne se fait pas encore. La méthode compte moins que la capacité à expliquer la décision à la personne qui a demandé la fonctionnalité. Sur des projets comme oikos.com et happyfamilyorganics.com, où nous avons priorisé plus de 200 éléments de backlog sur 43 sprints, c’est cette transparence qui a préservé la confiance du client.',
+      'Prioriser, c’est décider de ce qui ne se fait pas encore. La méthode compte moins que la capacité à expliquer la décision à la personne qui a demandé la fonctionnalité. Sur des projets comme les boutiques en ligne de deux marques d’un groupe alimentaire mondial, où nous avons priorisé plus de 200 éléments de backlog sur 43 sprints, c’est cette transparence qui a préservé la confiance du client.',
       '## MoSCoW : pour les dates fixes',
       'MoSCoW classe chaque élément en Must, Should, Could et Won’t (pour l’instant). Il fonctionne le mieux quand une date de lancement ne bougera pas : il oblige à séparer ce qu’il faut livrer de ce qui serait agréable. Ma règle : les « Must » ne dépassent pas 60 % de la capacité de l’équipe.',
       '## RICE : pour comparer des idées différentes',
@@ -296,7 +296,7 @@ export const FR_POSTS: Record<string, Lang> = {
     excerpt: 'Les améliorations de performance qui ont le plus d’impact sur la conversion et le SEO, classées par effort, pour les équipes e-commerce.',
     keyword: 'vitesse boutique en ligne Core Web Vitals',
     body: [
-      'Une boutique lente perd des ventes avant même que le client voie le produit. Au lancement d’oikos.com et de happyfamilyorganics.com, traiter la performance comme une exigence de chaque sprint plutôt que comme une tâche finale nous a donné des pages 35 % plus rapides et zéro défaut critique au lancement. Voici ce que je priorise.',
+      'Une boutique lente perd des ventes avant même que le client voie le produit. Au lancement des boutiques en ligne de deux marques d’un groupe alimentaire mondial, traiter la performance comme une exigence de chaque sprint plutôt que comme une tâche finale nous a donné des pages 35 % plus rapides et zéro défaut critique au lancement. Voici ce que je priorise.',
       '## Mesurez les utilisateurs réels',
       'Les tests en laboratoire aident, mais Google évalue les données des utilisateurs réels (CrUX). Vérifiez dans Search Console quels gabarits échouent : c’est presque toujours la fiche produit et la liste de catégorie.',
       '## LCP : l’image principale',
@@ -358,7 +358,7 @@ export const FR_POSTS: Record<string, Lang> = {
     excerpt: 'Des leçons produit pour les programmes de fidélité du commerce de détail : avantages, données, intégrations et comment mesurer s’il fonctionne vraiment.',
     keyword: 'conception programme de fidélité retail',
     body: [
-      'Un programme de fidélité n’est pas un système de points : c’est une raison de revenir. Comme Product Owner du programme Maxxim de Sephora Mexique, j’ai travaillé sur le backlog, la feuille de route et les intégrations avec une équipe de cinq personnes. Voici les leçons que j’applique à tout programme.',
+      'Un programme de fidélité n’est pas un système de points : c’est une raison de revenir. Comme Product Owner du programme de fidélité d’un distributeur mondial de beauté au Mexique, j’ai travaillé sur le backlog, la feuille de route et les intégrations avec une équipe de cinq personnes. Voici les leçons que j’applique à tout programme.',
       '## 1. Partez du comportement que vous voulez changer',
       'Vous voulez plus de fréquence, un panier plus élevé ou l’essai d’une autre catégorie ? Chaque objectif demande des avantages différents. Un programme qui tente tout à la fois ne change rien.',
       '## 2. Des avantages que l’on ressent',

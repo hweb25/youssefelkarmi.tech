@@ -27,80 +27,80 @@ export type SubService = { slug: L; copy: L<PageCopy> }
 export type ServicePage = { slug: L; cmsSlug: string; copy: L<PageCopy>; subs: SubService[] }
 
 const proof = {
-  sephora: {
-    es: 'Sephora México: Product Owner del programa de lealtad Maxxim, con Braze en 5 canales y un data lake en BigQuery.',
-    en: 'Sephora Mexico: Product Owner for the Maxxim loyalty programme, with 5-channel Braze and a BigQuery data lake.',
-    fr: "Sephora Mexique : Product Owner du programme de fidélité Maxxim, avec Braze sur 5 canaux et un data lake BigQuery.",
+  beauty: {
+    es: 'Retailer global de belleza (México): Product Owner del programa de lealtad, con Braze en 5 canales y un data lake en BigQuery.',
+    en: 'Global beauty retailer (Mexico): Product Owner for the loyalty programme, with 5-channel Braze and a BigQuery data lake.',
+    fr: "Distributeur mondial de beauté (Mexique) : Product Owner du programme de fidélité, avec Braze sur 5 canaux et un data lake BigQuery.",
   },
-  danone: {
-    es: 'Danone (vía Baufest): oikos.com y happyfamilyorganics.com con páginas 35% más rápidas y cero defectos críticos al lanzar.',
-    en: 'Danone (via Baufest): oikos.com and happyfamilyorganics.com with 35% faster pages and zero critical defects at launch.',
-    fr: "Danone (via Baufest) : oikos.com et happyfamilyorganics.com avec des pages 35 % plus rapides et zéro défaut critique au lancement.",
+  food: {
+    es: 'Grupo global de alimentos: dos tiendas en línea en EE. UU. con páginas 35% más rápidas y cero defectos críticos al lanzar.',
+    en: 'Global food group: two US online stores with 35% faster pages and zero critical defects at launch.',
+    fr: "Groupe alimentaire mondial : deux boutiques en ligne aux États-Unis avec des pages 35 % plus rapides et zéro défaut critique au lancement.",
   },
   sprints: {
     es: 'Más de 200 elementos de backlog priorizados con MoSCoW y RICE en 43 sprints.',
     en: '200+ backlog items prioritized with MoSCoW and RICE across 43 sprints.',
     fr: "Plus de 200 éléments de backlog priorisés avec MoSCoW et RICE sur 43 sprints.",
   },
-  oreilly: {
-    es: "O'Reilly Auto Parts: implementación de Microsoft Dynamics ERP y catálogo electrónico con búsqueda por VIN y 99.5% de precisión de datos.",
-    en: "O'Reilly Auto Parts: Microsoft Dynamics ERP rollout and a VIN-based electronic catalog with 99.5% data accuracy.",
-    fr: "O'Reilly Auto Parts : déploiement de Microsoft Dynamics ERP et catalogue électronique avec recherche par VIN et 99,5 % de précision des données.",
+  autoParts: {
+    es: "Retailer de autopartes de EE. UU.: implementación de Microsoft Dynamics ERP y catálogo electrónico con búsqueda por VIN y 99.5% de precisión de datos.",
+    en: "US auto parts retailer: Microsoft Dynamics ERP rollout and a VIN-based electronic catalog with 99.5% data accuracy.",
+    fr: "Distributeur américain de pièces auto : déploiement de Microsoft Dynamics ERP et catalogue électronique avec recherche par VIN et 99,5 % de précision des données.",
   },
-  oreillyErrors: {
-    es: "O'Reilly Auto Parts: integraciones POS–ERP–catálogo con APIs REST y SQL que redujeron 20% los errores manuales.",
-    en: "O'Reilly Auto Parts: POS–ERP–catalog integrations with REST APIs and SQL that cut manual errors by 20%.",
-    fr: "O'Reilly Auto Parts : intégrations caisse–ERP–catalogue avec API REST et SQL qui ont réduit de 20 % les erreurs manuelles.",
+  autoPartsErrors: {
+    es: "Retailer de autopartes de EE. UU.: integraciones POS–ERP–catálogo con APIs REST y SQL que redujeron 20% los errores manuales.",
+    en: "US auto parts retailer: POS–ERP–catalog integrations with REST APIs and SQL that cut manual errors by 20%.",
+    fr: "Distributeur américain de pièces auto : intégrations caisse–ERP–catalogue avec API REST et SQL qui ont réduit de 20 % les erreurs manuelles.",
   },
-  balfour: {
-    es: 'Balfour & Co.: portafolio de 5 marcas con más de 10 M USD anuales, +20% de ingresos al año y +15% de conversión.',
-    en: 'Balfour & Co.: 5-brand portfolio with $10M+ a year, +20% YoY revenue and a 15% conversion lift.',
-    fr: "Balfour & Co. : portefeuille de 5 marques de plus de 10 M USD par an, +20 % de chiffre d’affaires annuel et +15 % de conversion.",
+  portfolio: {
+    es: 'Portafolio e-commerce de 5 marcas: de 5 marcas con más de 10 M USD anuales, +20% de ingresos al año y +15% de conversión.',
+    en: '5-brand e-commerce portfolio: with $10M+ a year, +20% YoY revenue and a 15% conversion lift.',
+    fr: "Portefeuille e-commerce de 5 marques : plus de 10 M USD par an, +20 % de chiffre d’affaires annuel et +15 % de conversion.",
   },
-  balfourSeo: {
-    es: 'Balfour & Co.: +25% de tráfico orgánico y una replataforma sin pérdida duradera de posiciones.',
-    en: 'Balfour & Co.: +25% organic traffic and a re-platforming with no lasting ranking loss.',
-    fr: "Balfour & Co. : +25 % de trafic organique et un changement de plateforme sans perte durable de positions.",
+  portfolioSeo: {
+    es: 'Portafolio e-commerce de 5 marcas: +25% de tráfico orgánico y una replataforma sin pérdida duradera de posiciones.',
+    en: '5-brand e-commerce portfolio: +25% organic traffic and a re-platforming with no lasting ranking loss.',
+    fr: "Portefeuille e-commerce de 5 marques : +25 % de trafic organique et un changement de plateforme sans perte durable de positions.",
   },
   roas: {
-    es: 'Balfour & Co.: Quality Score +23%, conversiones +15% y ROAS promedio de 3.2x.',
-    en: 'Balfour & Co.: Quality Score +23%, conversions +15% and a 3.2x average ROAS.',
-    fr: "Balfour & Co. : Quality Score +23 %, conversions +15 % et ROAS moyen de 3,2x.",
+    es: 'Portafolio e-commerce de 5 marcas: Quality Score +23%, conversiones +15% y ROAS promedio de 3.2x.',
+    en: '5-brand e-commerce portfolio: Quality Score +23%, conversions +15% and a 3.2x average ROAS.',
+    fr: "Portefeuille e-commerce de 5 marques : Quality Score +23 %, conversions +15 % et ROAS moyen de 3,2x.",
   },
-  molly: {
-    es: "Molly's Custom Silver: +40% de tráfico orgánico y top 5 en Google para 72 términos.",
-    en: "Molly's Custom Silver: +40% organic traffic and top-5 Google rankings for 72 terms.",
-    fr: "Molly's Custom Silver : +40 % de trafic organique et top 5 sur Google pour 72 termes.",
+  jewellery: {
+    es: "E-commerce de joyería de plata: +40% de tráfico orgánico y top 5 en Google para 72 términos.",
+    en: "Silver jewellery e-commerce: +40% organic traffic and top-5 Google rankings for 72 terms.",
+    fr: "E-commerce de bijoux en argent : +40 % de trafic organique et top 5 sur Google pour 72 termes.",
   },
-  mollyTech: {
-    es: "Molly's Custom Silver: más de 150 errores de rastreo e indexación resueltos y 25% menos rastreo desperdiciado.",
-    en: "Molly's Custom Silver: 150+ crawl and indexation issues fixed and 25% less crawl waste.",
-    fr: "Molly's Custom Silver : plus de 150 erreurs d’exploration et d’indexation corrigées et 25 % d’exploration inutile en moins.",
+  jewelleryTech: {
+    es: "E-commerce de joyería de plata: más de 150 errores de rastreo e indexación resueltos y 25% menos rastreo desperdiciado.",
+    en: "Silver jewellery e-commerce: 150+ crawl and indexation issues fixed and 25% less crawl waste.",
+    fr: "E-commerce de bijoux en argent : plus de 150 erreurs d’exploration et d’indexation corrigées et 25 % d’exploration inutile en moins.",
   },
-  mollySchema: {
-    es: "Molly's Custom Silver: schema de producto, negocio local y FAQ con ~15% más CTR.",
-    en: "Molly's Custom Silver: Product, LocalBusiness and FAQ schema with a ~15% CTR lift.",
-    fr: "Molly's Custom Silver : schema Product, LocalBusiness et FAQ avec environ 15 % de CTR en plus.",
+  jewellerySchema: {
+    es: "E-commerce de joyería de plata: schema de producto, negocio local y FAQ con ~15% más CTR.",
+    en: "Silver jewellery e-commerce: Product, LocalBusiness and FAQ schema with a ~15% CTR lift.",
+    fr: "E-commerce de bijoux en argent : schema Product, LocalBusiness et FAQ avec environ 15 % de CTR en plus.",
   },
-  riu: {
-    es: 'RIU Hotels: contenido en español, francés y árabe con hreflang para más de 100 hoteles (+15% orgánico en temporada alta).',
-    en: 'RIU Hotels: Spanish, French and Arabic content with hreflang for 100+ hotels (+15% organic in peak season).',
-    fr: "RIU Hotels : contenu en espagnol, en français et en arabe avec hreflang pour plus de 100 hôtels (+15 % de trafic organique en haute saison).",
+  hotels: {
+    es: 'Cadena hotelera internacional: contenido en español, francés y árabe con hreflang para más de 100 hoteles (+15% orgánico en temporada alta).',
+    en: 'International hotel chain: Spanish, French and Arabic content with hreflang for 100+ hotels (+15% organic in peak season).',
+    fr: "Chaîne hôtelière internationale : contenu en espagnol, en français et en arabe avec hreflang pour plus de 100 hôtels (+15 % de trafic organique en haute saison).",
   },
-  farahi: {
-    es: 'Farahi Law Firm (EE. UU.): lanzamiento de Lienwise, plataforma de negociación impulsada por IA, y un CRM para BDR.',
-    en: 'Farahi Law Firm (US): shipped Lienwise, an AI-powered negotiation platform, and a BDR CRM.',
-    fr: "Farahi Law Firm (États-Unis) : lancement de Lienwise, une plateforme de négociation propulsée par l’IA, et d’un CRM BDR.",
+  lawFirm: {
+    es: 'Despacho de abogados en EE. UU.: lanzamiento de una plataforma de negociación impulsada por IA, y un CRM para BDR.',
+    en: 'US law firm: shipped an AI-powered negotiation platform, and a BDR CRM.',
+    fr: "Cabinet d’avocats aux États-Unis : lancement d’une plateforme de négociation propulsée par l’IA, et d’un CRM BDR.",
   },
-  farahiKpi: {
-    es: 'Farahi Law Firm: tablero de KPIs que unifica marketing, leads y casos con SQL y APIs REST, reportando a la dirección.',
-    en: 'Farahi Law Firm: KPI dashboard unifying marketing, lead and case data via SQL and REST APIs, reporting to leadership.',
-    fr: "Farahi Law Firm : tableau de bord qui réunit les données marketing, prospects et dossiers via SQL et API REST, présenté à la direction.",
+  lawFirmKpi: {
+    es: 'Despacho de abogados en EE. UU.: tablero de KPIs que unifica marketing, leads y casos con SQL y APIs REST, reportando a la dirección.',
+    en: 'US law firm: KPI dashboard unifying marketing, lead and case data via SQL and REST APIs, reporting to leadership.',
+    fr: "Cabinet d’avocats aux États-Unis : tableau de bord qui réunit les données marketing, prospects et dossiers via SQL et API REST, présenté à la direction.",
   },
-  farahiPortfolio: {
-    es: 'Farahi Law Firm: SEO, CRO y contenido en un portafolio de 15 sitios.',
-    en: 'Farahi Law Firm: SEO, CRO and content across a 15-site portfolio.',
-    fr: "Farahi Law Firm : SEO, CRO et contenu sur un portefeuille de 15 sites.",
+  lawFirmPortfolio: {
+    es: 'Despacho de abogados en EE. UU.: SEO, CRO y contenido en un portafolio de 15 sitios.',
+    en: 'US law firm: SEO, CRO and content across a 15-site portfolio.',
+    fr: "Cabinet d’avocats aux États-Unis : SEO, CRO et contenu sur un portefeuille de 15 sites.",
   },
   freelance: {
     es: 'Más de 30 clientes como consultor SEO independiente: +20% de tráfico orgánico y +35% de formularios en promedio.',
@@ -170,7 +170,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           { name: 'Entrega', text: 'Acompaño los sprints, resuelvo bloqueos y valido cada entrega.' },
           { name: 'Lanzamiento', text: 'Coordino UAT, liberación y medición de resultados.' },
         ],
-        proof: pick('es', 'sprints', 'danone', 'sephora', 'oreilly'),
+        proof: pick('es', 'sprints', 'food', 'beauty', 'autoParts'),
         faq: [
           { q: '¿Qué hace un Product Owner por contrato?', a: 'Asume la responsabilidad del backlog y de las decisiones de producto durante el periodo acordado: prioriza, escribe historias de usuario, acompaña al equipo en cada sprint y valida lo que se entrega.' },
           { q: '¿Trabajas en remoto?', a: 'Sí. Trabajo desde Ciudad de México en remoto o en esquema híbrido, en español, inglés o francés.' },
@@ -198,7 +198,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           { name: 'Deliver', text: 'I work through the sprints, remove blockers and validate every increment.' },
           { name: 'Launch', text: 'I run UAT, release and results measurement.' },
         ],
-        proof: pick('en', 'sprints', 'danone', 'sephora', 'oreilly'),
+        proof: pick('en', 'sprints', 'food', 'beauty', 'autoParts'),
         faq: [
           { q: 'What does a contract Product Owner do?', a: 'They own the backlog and product decisions for the agreed period: prioritize, write user stories, work with the team every sprint and validate what ships.' },
           { q: 'Do you work remotely?', a: 'Yes. I work from Mexico City, remote or hybrid, in English, Spanish or French.' },
@@ -225,7 +225,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Ritmo', text: 'Dirijo planning, refinamiento, revisión y retro.' },
               { name: 'Traspaso', text: 'Dejo documentación para que el equipo siga sin mí.' },
             ],
-            proof: pick('es', 'sprints', 'danone', 'sephora'),
+            proof: pick('es', 'sprints', 'food', 'beauty'),
             faq: [
               { q: '¿Cuánto tiempo mínimo dura un contrato?', a: 'Puede ser de unas semanas (contrato corto) a varios meses (largo plazo). Lo definimos según tu objetivo.' },
               { q: '¿Puedes trabajar con un equipo externo o una agencia?', a: 'Sí, he coordinado proveedores externos y squads de distintas empresas en el mismo proyecto.' },
@@ -246,7 +246,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Rhythm', text: 'I run planning, refinement, review and retro.' },
               { name: 'Handover', text: 'I leave documentation so the team can continue without me.' },
             ],
-            proof: pick('en', 'sprints', 'danone', 'sephora'),
+            proof: pick('en', 'sprints', 'food', 'beauty'),
             faq: [
               { q: 'What is the minimum contract length?', a: 'From a few weeks (short-term) to several months (long-term). We set it around your goal.' },
               { q: 'Can you work with an external team or agency?', a: 'Yes, I have coordinated external vendors and squads from different companies on the same project.' },
@@ -272,7 +272,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Documentos', text: 'Redacto BRD, SDD y especificaciones.' },
               { name: 'Validación', text: 'Reviso cada requisito con las áreas antes de entregarlo.' },
             ],
-            proof: pick('es', 'oreilly', 'danone'),
+            proof: pick('es', 'autoParts', 'food'),
             faq: [
               { q: '¿Qué diferencia hay entre BRD y SDD?', a: 'El BRD describe qué necesita el negocio y por qué; el SDD describe cómo lo resolverá el sistema, con integraciones, datos y reglas.' },
               { q: '¿Cuánto dura un discovery?', a: 'Normalmente de dos a seis semanas, según el número de áreas y sistemas.' },
@@ -293,7 +293,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Documents', text: 'I write the BRD, SDD and specs.' },
               { name: 'Validation', text: 'I review every requirement with stakeholders before handing it over.' },
             ],
-            proof: pick('en', 'oreilly', 'danone'),
+            proof: pick('en', 'autoParts', 'food'),
             faq: [
               { q: 'What is the difference between a BRD and an SDD?', a: 'The BRD describes what the business needs and why; the SDD describes how the system will solve it, with integrations, data and rules.' },
               { q: 'How long does discovery take?', a: 'Usually two to six weeks, depending on the number of departments and systems.' },
@@ -319,7 +319,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Validación', text: 'Verifico datos con SQL y pruebas de punta a punta.' },
               { name: 'Estabilización', text: 'Analizo causas raíz y cierro defectos.' },
             ],
-            proof: pick('es', 'oreilly', 'oreillyErrors', 'sephora'),
+            proof: pick('es', 'autoParts', 'autoPartsErrors', 'beauty'),
             faq: [
               { q: '¿Con qué ERPs has trabajado?', a: 'Microsoft Dynamics ERP, NetSuite y Workday.' },
               { q: '¿Escribes SQL?', a: 'Sí, uso SQL para validar datos, conciliar registros y encontrar la causa raíz de fallas de integración.' },
@@ -340,7 +340,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Validation', text: 'I verify data with SQL and end-to-end tests.' },
               { name: 'Stabilize', text: 'I run root-cause analysis and close defects.' },
             ],
-            proof: pick('en', 'oreilly', 'oreillyErrors', 'sephora'),
+            proof: pick('en', 'autoParts', 'autoPartsErrors', 'beauty'),
             faq: [
               { q: 'Which ERPs have you worked with?', a: 'Microsoft Dynamics ERP, NetSuite and Workday.' },
               { q: 'Do you write SQL?', a: 'Yes, I use SQL to validate data, reconcile records and find the root cause of integration failures.' },
@@ -372,7 +372,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           { name: 'Ejecución', text: 'Llevo los cambios al backlog del equipo para que se publiquen.' },
           { name: 'Medición', text: 'Sigo posiciones, tráfico, citas en IA y conversiones.' },
         ],
-        proof: pick('es', 'molly', 'balfourSeo', 'freelance', 'riu'),
+        proof: pick('es', 'jewellery', 'portfolioSeo', 'freelance', 'hotels'),
         faq: [
           { q: '¿Qué es GEO?', a: 'GEO (Generative Engine Optimization) es optimizar tu contenido y tu marca para que los motores con IA, como ChatGPT, Perplexity o Google AI Overviews, te citen en sus respuestas.' },
           { q: '¿En cuánto tiempo se ven resultados de SEO?', a: 'Los arreglos técnicos pueden notarse en semanas; el crecimiento orgánico sólido suele tomar de tres a seis meses.' },
@@ -409,7 +409,7 @@ export const SERVICE_PAGES: ServicePage[] = [
             h: 'SEO para e-commerce y marcas con varios mercados',
             p: [
               'En tiendas en línea, el SEO se gana en las categorías y las fichas de producto: filtros que no generen miles de URLs duplicadas, textos de categoría útiles, schema de producto con precio y disponibilidad reales, y migraciones de plataforma sin perder tráfico. En un portafolio de cinco marcas logré +25% de tráfico orgánico y una replataforma sin pérdida duradera de posiciones.',
-              'Si vendes en varios países o idiomas, el hreflang y la estructura de URLs deciden qué versión ve cada mercado. En RIU Hotels trabajé contenido en español, francés y árabe para más de 100 hoteles.',
+              'Si vendes en varios países o idiomas, el hreflang y la estructura de URLs deciden qué versión ve cada mercado. En una cadena hotelera internacional trabajé contenido en español, francés y árabe para más de 100 hoteles.',
             ],
           },
           {
@@ -435,7 +435,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           { name: 'Execution', text: 'I put changes into the team backlog so they actually ship.' },
           { name: 'Measurement', text: 'I track rankings, traffic, AI citations and conversions.' },
         ],
-        proof: pick('en', 'molly', 'balfourSeo', 'freelance', 'riu'),
+        proof: pick('en', 'jewellery', 'portfolioSeo', 'freelance', 'hotels'),
         faq: [
           { q: 'What is GEO?', a: 'GEO (Generative Engine Optimization) means optimizing your content and brand so AI engines such as ChatGPT, Perplexity or Google AI Overviews cite you in their answers.' },
           { q: 'How long does SEO take to work?', a: 'Technical fixes can show in weeks; solid organic growth usually takes three to six months.' },
@@ -455,7 +455,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           {
             h: 'For US brands selling in Mexico or to Spanish speakers',
             p: [
-              'If you sell in both markets, hreflang and URL structure decide which version each audience sees. I have run Spanish, French and Arabic content with hreflang for 100+ RIU hotels, and SEO for a five-brand e-commerce portfolio with +25% organic traffic.',
+              'If you sell in both markets, hreflang and URL structure decide which version each audience sees. I have run Spanish, French and Arabic content with hreflang for 100+ hotels of an international chain, and SEO for a five-brand e-commerce portfolio with +25% organic traffic.',
             ],
           },
         ],
@@ -479,7 +479,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Plan', text: 'Priorizo cada hallazgo por impacto y esfuerzo.' },
               { name: 'Seguimiento', text: 'Valido que cada arreglo quede publicado.' },
             ],
-            proof: pick('es', 'mollyTech', 'balfourSeo', 'danone'),
+            proof: pick('es', 'jewelleryTech', 'portfolioSeo', 'food'),
             faq: [
               { q: '¿Cuánto tarda una auditoría técnica?', a: 'Entre una y tres semanas según el tamaño del sitio.' },
               { q: '¿Incluye la implementación?', a: 'La auditoría entrega el plan; puedo acompañar la implementación por proyecto o por contrato.' },
@@ -500,7 +500,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Plan', text: 'I rank every finding by impact and effort.' },
               { name: 'Follow up', text: 'I check that every fix goes live.' },
             ],
-            proof: pick('en', 'mollyTech', 'balfourSeo', 'danone'),
+            proof: pick('en', 'jewelleryTech', 'portfolioSeo', 'food'),
             faq: [
               { q: 'How long does a technical audit take?', a: 'One to three weeks depending on site size.' },
               { q: 'Does it include implementation?', a: 'The audit delivers the plan; I can support implementation per project or on contract.' },
@@ -526,7 +526,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Contenido', text: 'Reescribo páginas clave con respuestas claras y citables.' },
               { name: 'Medición', text: 'Sigo menciones y citas en motores de IA.' },
             ],
-            proof: pick('es', 'molly', 'mollySchema'),
+            proof: pick('es', 'jewellery', 'jewellerySchema'),
             faq: [
               { q: '¿GEO reemplaza al SEO?', a: 'No. GEO se apoya en un SEO sólido; añade trabajo de entidad, estructura y contenido citable.' },
               { q: '¿Qué es llms.txt?', a: 'Un archivo que resume tu sitio para modelos de lenguaje, con enlaces a tus páginas clave.' },
@@ -547,7 +547,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Content', text: 'I rewrite key pages with clear, citable answers.' },
               { name: 'Measure', text: 'I track mentions and citations in AI engines.' },
             ],
-            proof: pick('en', 'molly', 'mollySchema'),
+            proof: pick('en', 'jewellery', 'jewellerySchema'),
             faq: [
               { q: 'Does GEO replace SEO?', a: 'No. GEO builds on solid SEO and adds entity, structure and citable-content work.' },
               { q: 'What is llms.txt?', a: 'A file that summarizes your site for language models, with links to your key pages.' },
@@ -573,11 +573,11 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Plantillas', text: 'Optimizo títulos, contenido y schema a escala.' },
               { name: 'Ingresos', text: 'Mido tráfico orgánico, conversión e ingresos.' },
             ],
-            proof: pick('es', 'balfour', 'balfourSeo', 'molly', 'roas'),
+            proof: pick('es', 'portfolio', 'portfolioSeo', 'jewellery', 'roas'),
             faq: [
               { q: '¿Qué plataformas conoces?', a: 'Shopify, WooCommerce, Adobe Commerce (Magento), BigCommerce y Salesforce Commerce Cloud.' },
               { q: '¿Cómo se manejan los filtros?', a: 'Decidiendo qué combinaciones merecen indexarse y bloqueando o canonizando el resto.' },
-              { q: '¿SEO y publicidad pagada compiten?', a: 'Bien alineados se ayudan: en Balfour & Co. alinear palabras clave subió 23% el Quality Score.' },
+              { q: '¿SEO y publicidad pagada compiten?', a: 'Bien alineados se ayudan: en un portafolio de 5 marcas, alinear palabras clave subió 23% el Quality Score.' },
             ],
           },
           {
@@ -594,11 +594,11 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Templates', text: 'I optimize titles, content and schema at scale.' },
               { name: 'Revenue', text: 'I measure organic traffic, conversion and revenue.' },
             ],
-            proof: pick('en', 'balfour', 'balfourSeo', 'molly', 'roas'),
+            proof: pick('en', 'portfolio', 'portfolioSeo', 'jewellery', 'roas'),
             faq: [
               { q: 'Which platforms do you know?', a: 'Shopify, WooCommerce, Adobe Commerce (Magento), BigCommerce and Salesforce Commerce Cloud.' },
               { q: 'How do you handle filters?', a: 'By deciding which combinations deserve indexing and blocking or canonicalizing the rest.' },
-              { q: 'Do SEO and paid ads compete?', a: 'Aligned well, they help each other: at Balfour & Co. keyword alignment lifted Quality Score by 23%.' },
+              { q: 'Do SEO and paid ads compete?', a: 'Aligned well, they help each other: on a 5-brand portfolio, keyword alignment lifted Quality Score by 23%.' },
             ],
           },
         ),
@@ -616,7 +616,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         metaTitle: 'Consultor de e-commerce, CRM y lealtad en México | Youssef El Karmi',
         metaDescription: 'Consultor de e-commerce con 12+ años: operación de tiendas, CRM, programas de lealtad y conversión. +20% de ingresos al año en un portafolio de 5 marcas.',
         keywords: ['consultor e-commerce', 'consultor e-commerce México', 'consultoría CRM', 'programa de lealtad', 'gerente de e-commerce freelance', 'Salesforce Commerce Cloud'],
-        answer: 'Youssef El Karmi es consultor de e-commerce, CRM y lealtad en Ciudad de México. Ha dirigido un portafolio de 5 marcas con más de 10 M USD anuales (+20% al año) y el programa de lealtad Maxxim de Sephora México.',
+        answer: 'Youssef El Karmi es consultor de e-commerce, CRM y lealtad en Ciudad de México. Ha dirigido un portafolio de 5 marcas con más de 10 M USD anuales (+20% al año) y el programa de lealtad de un retailer global de belleza en México.',
         forWho: ['Marcas que venden en línea y quieren crecer con rentabilidad.', 'Retailers que quieren conocer y retener mejor a sus clientes.', 'Equipos que operan varias tiendas o marcas a la vez.'],
         deliverables: ['Diagnóstico del embudo y la operación', 'Roadmap de e-commerce y CRM', 'Diseño o mejora del programa de lealtad', 'Integraciones con Braze, Salesforce y BigQuery', 'Tableros de ventas, retención y conversión'],
         process: [
@@ -625,7 +625,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           { name: 'Ejecución', text: 'Coordino equipos internos y proveedores.' },
           { name: 'Optimización', text: 'Mido, pruebo y ajusto cada mes.' },
         ],
-        proof: pick('es', 'balfour', 'sephora', 'danone'),
+        proof: pick('es', 'portfolio', 'beauty', 'food'),
         faq: [
           { q: '¿Con qué plataformas trabajas?', a: 'Salesforce Commerce Cloud, Shopify, Adobe Commerce (Magento), WooCommerce y BigCommerce; en CRM, Braze y Salesforce Marketing Cloud.' },
           { q: '¿Puedes llevar la operación del e-commerce?', a: 'Sí, por contrato de largo plazo como gerente o Product Owner de e-commerce.' },
@@ -637,7 +637,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         metaTitle: 'E-commerce, CRM & Loyalty Consultant | Youssef El Karmi',
         metaDescription: 'E-commerce consultant with 12+ years: store operations, CRM, loyalty programmes and conversion. +20% YoY revenue across a 5-brand portfolio.',
         keywords: ['ecommerce consultant', 'ecommerce consulting', 'CRM consultant', 'loyalty program consultant', 'freelance ecommerce manager', 'Salesforce Commerce Cloud'],
-        answer: 'Youssef El Karmi is an e-commerce, CRM and loyalty consultant based in Mexico City. He has run a 5-brand portfolio with $10M+ a year (+20% YoY) and Sephora Mexico\'s Maxxim loyalty programme.',
+        answer: 'Youssef El Karmi is an e-commerce, CRM and loyalty consultant based in Mexico City. He has run a 5-brand portfolio with $10M+ a year (+20% YoY) and the loyalty programme of a global beauty retailer in Mexico.',
         forWho: ['Brands that sell online and want profitable growth.', 'Retailers that want to know and retain customers better.', 'Teams running several stores or brands at once.'],
         deliverables: ['Funnel and operations diagnosis', 'E-commerce and CRM roadmap', 'Loyalty programme design or improvement', 'Braze, Salesforce and BigQuery integrations', 'Sales, retention and conversion dashboards'],
         process: [
@@ -646,7 +646,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           { name: 'Execute', text: 'I coordinate internal teams and vendors.' },
           { name: 'Optimize', text: 'I measure, test and adjust every month.' },
         ],
-        proof: pick('en', 'balfour', 'sephora', 'danone'),
+        proof: pick('en', 'portfolio', 'beauty', 'food'),
         faq: [
           { q: 'Which platforms do you work with?', a: 'Salesforce Commerce Cloud, Shopify, Adobe Commerce (Magento), WooCommerce and BigCommerce; for CRM, Braze and Salesforce Marketing Cloud.' },
           { q: 'Can you run e-commerce operations?', a: 'Yes, on a long-term contract as e-commerce manager or Product Owner.' },
@@ -672,10 +672,10 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Operación', text: 'Coordino equipos de fulfillment, merchandising y TI.' },
               { name: 'Crecimiento', text: 'Lanzo mejoras y campañas con medición.' },
             ],
-            proof: pick('es', 'balfour', 'roas'),
+            proof: pick('es', 'portfolio', 'roas'),
             faq: [
               { q: '¿Puedes ayudar en una replataforma?', a: 'Sí, protegiendo el SEO con mapas de redirección y auditorías de migración.' },
-              { q: '¿Gestionas también la publicidad?', a: 'Coordino SEO y SEM juntos; en Balfour & Co. el ROAS promedio fue 3.2x.' },
+              { q: '¿Gestionas también la publicidad?', a: 'Coordino SEO y SEM juntos; en un portafolio de 5 marcas el ROAS promedio fue 3.2x.' },
               { q: '¿Formato de trabajo?', a: 'Contrato de largo plazo, contrato corto o por proyecto.' },
             ],
           },
@@ -693,10 +693,10 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Operations', text: 'I coordinate fulfillment, merchandising and IT.' },
               { name: 'Growth', text: 'I ship improvements and campaigns with measurement.' },
             ],
-            proof: pick('en', 'balfour', 'roas'),
+            proof: pick('en', 'portfolio', 'roas'),
             faq: [
               { q: 'Can you help with a re-platforming?', a: 'Yes, protecting SEO with redirect maps and migration audits.' },
-              { q: 'Do you manage paid ads too?', a: 'I run SEO and SEM together; at Balfour & Co. average ROAS was 3.2x.' },
+              { q: 'Do you manage paid ads too?', a: 'I run SEO and SEM together; on a 5-brand portfolio average ROAS was 3.2x.' },
               { q: 'Engagement format?', a: 'Long-term contract, short-term contract or per project.' },
             ],
           },
@@ -708,9 +708,9 @@ export const SERVICE_PAGES: ServicePage[] = [
           {
             title: 'Programas de lealtad y CRM (Braze, Salesforce)',
             metaTitle: 'Programas de lealtad y CRM con Braze y Salesforce | Youssef El Karmi',
-            metaDescription: 'Diseño y entrega de programas de lealtad y CRM: Braze, Salesforce Marketing Cloud, segmentación y data lake en BigQuery. Experiencia en Sephora México.',
+            metaDescription: 'Diseño y entrega de programas de lealtad y CRM: Braze, Salesforce Marketing Cloud, segmentación y data lake en BigQuery. Experiencia en retail global de belleza.',
             keywords: ['programa de lealtad', 'consultor CRM', 'Braze', 'Salesforce Marketing Cloud', 'retención de clientes', 'BigQuery'],
-            answer: 'Un programa de lealtad bien conectado al CRM aumenta la recompra. Youssef El Karmi fue Product Owner del programa Maxxim de Sephora México, con Braze en 5 canales y un data lake en BigQuery para segmentar y personalizar.',
+            answer: 'Un programa de lealtad bien conectado al CRM aumenta la recompra. Youssef El Karmi fue Product Owner del programa de lealtad de un retailer global de belleza en México, con Braze en 5 canales y un data lake en BigQuery para segmentar y personalizar.',
             forWho: ['Retailers con programa de lealtad que no mueve la recompra.', 'Marcas que van a implementar Braze o Salesforce Marketing Cloud.', 'Equipos con datos de clientes dispersos.'],
             deliverables: ['Roadmap del programa de lealtad', 'Requisitos e integración de Braze o Salesforce', 'Unificación de datos de POS, e-commerce y app', 'Segmentos y journeys', 'UAT y liberaciones por fases'],
             process: [
@@ -719,9 +719,9 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Integración', text: 'Especifico payloads y coordino a los proveedores.' },
               { name: 'Lanzamiento', text: 'Libero por fases con UAT y medición.' },
             ],
-            proof: pick('es', 'sephora'),
+            proof: pick('es', 'beauty'),
             faq: [
-              { q: '¿Qué canales cubre Braze?', a: 'Correo, push, in-app, SMS y más; en Sephora integramos 5 canales.' },
+              { q: '¿Qué canales cubre Braze?', a: 'Correo, push, in-app, SMS y más; en un retailer global de belleza integramos 5 canales.' },
               { q: '¿Por qué un data lake?', a: 'Para unir POS, pedidos online, CRM y app en un solo lugar y segmentar con datos completos.' },
               { q: '¿Haces la parte técnica?', a: 'Defino requisitos y especificaciones JSON, y valido datos con SQL; el desarrollo lo hace el equipo o proveedor.' },
             ],
@@ -729,9 +729,9 @@ export const SERVICE_PAGES: ServicePage[] = [
           {
             title: 'Loyalty programmes and CRM (Braze, Salesforce)',
             metaTitle: 'Loyalty Programs & CRM with Braze and Salesforce | Youssef El Karmi',
-            metaDescription: 'Design and delivery of loyalty programmes and CRM: Braze, Salesforce Marketing Cloud, segmentation and a BigQuery data lake. Sephora Mexico experience.',
+            metaDescription: 'Design and delivery of loyalty programmes and CRM: Braze, Salesforce Marketing Cloud, segmentation and a BigQuery data lake. Global beauty retail experience.',
             keywords: ['loyalty program', 'CRM consultant', 'Braze', 'Salesforce Marketing Cloud', 'customer retention', 'BigQuery'],
-            answer: 'A loyalty programme wired properly into the CRM drives repeat purchase. Youssef El Karmi was Product Owner of Sephora Mexico\'s Maxxim programme, with 5-channel Braze and a BigQuery data lake for segmentation and personalization.',
+            answer: 'A loyalty programme wired properly into the CRM drives repeat purchase. Youssef El Karmi was Product Owner of a global beauty retailer\'s loyalty programme in Mexico, with 5-channel Braze and a BigQuery data lake for segmentation and personalization.',
             forWho: ['Retailers whose loyalty programme does not move repeat purchase.', 'Brands about to implement Braze or Salesforce Marketing Cloud.', 'Teams with scattered customer data.'],
             deliverables: ['Loyalty programme roadmap', 'Braze or Salesforce requirements and integration', 'Unified POS, e-commerce and app data', 'Segments and journeys', 'Phased UAT and releases'],
             process: [
@@ -740,9 +740,9 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Integrate', text: 'I write payload specs and coordinate vendors.' },
               { name: 'Launch', text: 'I release in phases with UAT and measurement.' },
             ],
-            proof: pick('en', 'sephora'),
+            proof: pick('en', 'beauty'),
             faq: [
-              { q: 'Which channels does Braze cover?', a: 'Email, push, in-app, SMS and more; at Sephora we integrated 5 channels.' },
+              { q: 'Which channels does Braze cover?', a: 'Email, push, in-app, SMS and more; at a global beauty retailer we integrated 5 channels.' },
               { q: 'Why a data lake?', a: 'To join POS, online orders, CRM and app data in one place and segment on complete data.' },
               { q: 'Do you do the technical part?', a: 'I define requirements and JSON specs and validate data with SQL; the team or vendor builds it.' },
             ],
@@ -766,7 +766,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Probar', text: 'Lanzo pruebas A/B o cambios medidos.' },
               { name: 'Escalar', text: 'Extiendo lo que funciona a todo el sitio.' },
             ],
-            proof: pick('es', 'balfour', 'freelance', 'farahiPortfolio'),
+            proof: pick('es', 'portfolio', 'freelance', 'lawFirmPortfolio'),
             faq: [
               { q: '¿Cuánto tráfico necesito para A/B testing?', a: 'Depende de tu conversión; con poco tráfico usamos cambios medidos antes y después.' },
               { q: '¿La velocidad influye en la conversión?', a: 'Sí, y también en el SEO; por eso la incluyo en cada auditoría.' },
@@ -787,7 +787,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Test', text: 'I run A/B tests or measured changes.' },
               { name: 'Scale', text: 'I roll out what works across the site.' },
             ],
-            proof: pick('en', 'balfour', 'freelance', 'farahiPortfolio'),
+            proof: pick('en', 'portfolio', 'freelance', 'lawFirmPortfolio'),
             faq: [
               { q: 'How much traffic do I need for A/B testing?', a: 'It depends on your conversion rate; with low traffic we use measured before/after changes.' },
               { q: 'Does speed affect conversion?', a: 'Yes, and SEO too; that is why it is part of every audit.' },
@@ -809,7 +809,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         metaTitle: 'Desarrollo web rápido, IA y software para negocios | Youssef El Karmi',
         metaDescription: 'Sitios rápidos con Next.js y Payload CMS, automatización con IA (Claude) y tableros de datos. Producto y tecnología en un solo responsable.',
         keywords: ['desarrollo web Next.js', 'automatización con IA', 'consultor de inteligencia artificial', 'sitio web rápido SEO', 'Payload CMS', 'dashboards de datos'],
-        answer: 'Youssef El Karmi construye sitios rápidos con Next.js y Payload CMS, automatizaciones con IA y tableros de datos para empresas. Une la visión de producto con la ejecución técnica, como en Lienwise, una plataforma de negociación con IA.',
+        answer: 'Youssef El Karmi construye sitios rápidos con Next.js y Payload CMS, automatizaciones con IA y tableros de datos para empresas. Une la visión de producto con la ejecución técnica, como en una plataforma de negociación con IA que lanzó para un despacho de abogados.',
         forWho: ['Negocios con un sitio lento o difícil de actualizar.', 'Equipos con tareas repetitivas que la IA puede resolver.', 'Dirección que necesita sus números en un solo tablero.'],
         deliverables: ['Sitios Next.js con CMS y SEO técnico', 'Automatizaciones y asistentes con IA', 'Tableros de KPIs con SQL y APIs', 'Despliegue en servidor propio (VPS)', 'Documentación y traspaso'],
         process: [
@@ -818,7 +818,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           { name: 'Construcción', text: 'Desarrollo en entregas cortas y revisables.' },
           { name: 'Puesta en marcha', text: 'Despliego, mido y documento.' },
         ],
-        proof: pick('es', 'farahi', 'farahiKpi', 'danone'),
+        proof: pick('es', 'lawFirm', 'lawFirmKpi', 'food'),
         faq: [
           { q: '¿Con qué tecnologías trabajas?', a: 'Next.js, React, Payload CMS, PostgreSQL, Docker, APIs REST, SQL, BigQuery y la API de Claude (Anthropic).' },
           { q: '¿El sitio será rápido y bueno para SEO?', a: 'Sí, el SEO técnico y la velocidad son parte del alcance desde el inicio.' },
@@ -830,7 +830,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         metaTitle: 'Fast Web Development, AI & Software for Business | Youssef El Karmi',
         metaDescription: 'Fast sites with Next.js and Payload CMS, AI automation (Claude) and data dashboards. Product and engineering in one owner.',
         keywords: ['Next.js development', 'AI automation', 'AI consultant', 'fast SEO website', 'Payload CMS', 'data dashboards'],
-        answer: 'Youssef El Karmi builds fast sites with Next.js and Payload CMS, AI automations and data dashboards for companies. He combines product thinking with technical execution, as with Lienwise, an AI-powered negotiation platform.',
+        answer: 'Youssef El Karmi builds fast sites with Next.js and Payload CMS, AI automations and data dashboards for companies. He combines product thinking with technical execution, as with an AI-powered negotiation platform he launched for a law firm.',
         forWho: ['Businesses with a slow or hard-to-update website.', 'Teams with repetitive tasks AI can handle.', 'Leadership that needs its numbers in one dashboard.'],
         deliverables: ['Next.js sites with CMS and technical SEO', 'AI automations and assistants', 'KPI dashboards with SQL and APIs', 'Deployment on your own server (VPS)', 'Documentation and handover'],
         process: [
@@ -839,7 +839,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           { name: 'Build', text: 'I develop in short, reviewable increments.' },
           { name: 'Launch', text: 'I deploy, measure and document.' },
         ],
-        proof: pick('en', 'farahi', 'farahiKpi', 'danone'),
+        proof: pick('en', 'lawFirm', 'lawFirmKpi', 'food'),
         faq: [
           { q: 'Which technologies do you use?', a: 'Next.js, React, Payload CMS, PostgreSQL, Docker, REST APIs, SQL, BigQuery and the Claude API (Anthropic).' },
           { q: 'Will the site be fast and SEO-friendly?', a: 'Yes, technical SEO and speed are in scope from day one.' },
@@ -865,7 +865,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Desarrollo', text: 'Construyo con revisión en un sitio de pruebas.' },
               { name: 'Publicación', text: 'Publico, verifico velocidad y doy de alta en Search Console.' },
             ],
-            proof: pick('es', 'danone', 'mollySchema'),
+            proof: pick('es', 'food', 'jewellerySchema'),
             faq: [
               { q: '¿Por qué Next.js y no WordPress?', a: 'Más velocidad, más seguridad y control total del SEO técnico; Payload da un panel de edición sencillo.' },
               { q: '¿Necesito pagar licencias?', a: 'No, Next.js y Payload son de código abierto; solo pagas el servidor.' },
@@ -886,7 +886,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Build', text: 'I build with review on a staging site.' },
               { name: 'Publish', text: 'I publish, check speed and register in Search Console.' },
             ],
-            proof: pick('en', 'danone', 'mollySchema'),
+            proof: pick('en', 'food', 'jewellerySchema'),
             faq: [
               { q: 'Why Next.js instead of WordPress?', a: 'More speed, more security and full control of technical SEO; Payload gives a simple editing panel.' },
               { q: 'Do I pay for licences?', a: 'No, Next.js and Payload are open source; you only pay for the server.' },
@@ -901,9 +901,9 @@ export const SERVICE_PAGES: ServicePage[] = [
           {
             title: 'Automatización e IA para negocios (Claude, agentes de voz)',
             metaTitle: 'Automatización con IA para empresas | Youssef El Karmi',
-            metaDescription: 'Automatización con inteligencia artificial: flujos con Claude (Anthropic), agentes de voz, CRM con IA y plataformas como Lienwise. Producto e IA aplicada.',
+            metaDescription: 'Automatización con inteligencia artificial: flujos con Claude (Anthropic), agentes de voz, CRM con IA y plataformas de negociación con IA. Producto e IA aplicada.',
             keywords: ['automatización con IA', 'consultor de inteligencia artificial', 'IA para empresas', 'agentes de IA', 'Claude API', 'agente de voz IA'],
-            answer: 'La automatización con IA quita trabajo repetitivo y acelera decisiones. Youssef El Karmi ha dirigido como producto sistemas de IA en operación: Lienwise (negociación con IA), un CRM para BDR con IA y evaluaciones de agentes de voz.',
+            answer: 'La automatización con IA quita trabajo repetitivo y acelera decisiones. Youssef El Karmi ha dirigido como producto sistemas de IA en operación: una plataforma de negociación con IA, un CRM para BDR con IA y evaluaciones de agentes de voz.',
             forWho: ['Equipos con tareas manuales repetitivas.', 'Empresas que quieren usar IA pero no saben por dónde empezar.', 'Áreas de atención, ventas o capacitación.'],
             deliverables: ['Mapa de oportunidades de IA', 'Prototipo con la API de Claude', 'Integración con tu CRM o sistemas', 'Evaluación de agentes de voz', 'Métricas de ahorro y calidad'],
             process: [
@@ -912,7 +912,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Integración', text: 'La conecto a tus herramientas y procesos.' },
               { name: 'Control', text: 'Mido calidad y ajusto con el equipo.' },
             ],
-            proof: pick('es', 'farahi'),
+            proof: pick('es', 'lawFirm'),
             faq: [
               { q: '¿Qué modelos usas?', a: 'Principalmente Claude de Anthropic; tengo el certificado Claude 101.' },
               { q: '¿Mis datos están seguros?', a: 'Diseñamos el flujo para enviar solo lo necesario y respetar tus políticas.' },
@@ -922,9 +922,9 @@ export const SERVICE_PAGES: ServicePage[] = [
           {
             title: 'AI automation for business (Claude, voice agents)',
             metaTitle: 'AI Automation for Business | Youssef El Karmi',
-            metaDescription: 'AI automation: workflows with Claude (Anthropic), voice agents, AI-powered CRM and platforms like Lienwise. Product leadership plus applied AI.',
+            metaDescription: 'AI automation: workflows with Claude (Anthropic), voice agents, AI-powered CRM and AI negotiation platforms. Product leadership plus applied AI.',
             keywords: ['AI automation', 'AI consultant', 'AI for business', 'AI agents', 'Claude API', 'voice AI agent'],
-            answer: 'AI automation removes repetitive work and speeds up decisions. Youssef El Karmi has product-led AI systems in production: Lienwise (AI negotiation), an AI-powered BDR CRM and voice AI agent assessments.',
+            answer: 'AI automation removes repetitive work and speeds up decisions. Youssef El Karmi has product-led AI systems in production: an AI negotiation platform, an AI-powered BDR CRM and voice AI agent assessments.',
             forWho: ['Teams with repetitive manual tasks.', 'Companies that want to use AI but do not know where to start.', 'Support, sales or training departments.'],
             deliverables: ['AI opportunity map', 'Prototype on the Claude API', 'Integration with your CRM or systems', 'Voice agent assessment', 'Time-saved and quality metrics'],
             process: [
@@ -933,7 +933,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Integrate', text: 'I connect it to your tools and processes.' },
               { name: 'Control', text: 'I measure quality and tune it with the team.' },
             ],
-            proof: pick('en', 'farahi'),
+            proof: pick('en', 'lawFirm'),
             faq: [
               { q: 'Which models do you use?', a: 'Mainly Claude by Anthropic; I hold the Claude 101 certificate.' },
               { q: 'Is my data safe?', a: 'We design the flow to send only what is needed and respect your policies.' },
@@ -959,7 +959,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Tablero', text: 'Diseño vistas claras para cada rol.' },
               { name: 'Uso', text: 'Acompaño las primeras semanas de uso.' },
             ],
-            proof: pick('es', 'farahiKpi', 'sephora'),
+            proof: pick('es', 'lawFirmKpi', 'beauty'),
             faq: [
               { q: '¿Qué herramientas usas?', a: 'SQL, BigQuery, GA4, Search Console, APIs REST y Looker Studio.' },
               { q: '¿Se actualiza solo?', a: 'Sí, el tablero se alimenta automáticamente de las fuentes conectadas.' },
@@ -980,7 +980,7 @@ export const SERVICE_PAGES: ServicePage[] = [
               { name: 'Dashboard', text: 'I design clear views for each role.' },
               { name: 'Adoption', text: 'I support the first weeks of use.' },
             ],
-            proof: pick('en', 'farahiKpi', 'sephora'),
+            proof: pick('en', 'lawFirmKpi', 'beauty'),
             faq: [
               { q: 'Which tools do you use?', a: 'SQL, BigQuery, GA4, Search Console, REST APIs and Looker Studio.' },
               { q: 'Does it update itself?', a: 'Yes, the dashboard feeds automatically from connected sources.' },

@@ -151,7 +151,7 @@ export const FR_SERVICE_PAGES: Record<string, FrPage> = {
         {
           h: 'Pour les marques qui vendent dans plusieurs pays ou langues',
           p: [
-            'Si vous vendez sur plusieurs marchés, le hreflang et la structure des URL décident quelle version voit chaque public. J’ai géré du contenu en espagnol, en français et en arabe avec hreflang pour plus de 100 hôtels RIU, et le SEO d’un portefeuille e-commerce de cinq marques avec +25 % de trafic organique.',
+            'Si vous vendez sur plusieurs marchés, le hreflang et la structure des URL décident quelle version voit chaque public. J’ai géré du contenu en espagnol, en français et en arabe avec hreflang pour plus de 100 hôtels d’une chaîne internationale, et le SEO d’un portefeuille e-commerce de cinq marques avec +25 % de trafic organique.',
           ],
         },
       ],
@@ -225,7 +225,7 @@ export const FR_SERVICE_PAGES: Record<string, FrPage> = {
       faq: [
         { q: 'Quelles plateformes connaissez-vous ?', a: 'Shopify, WooCommerce, Adobe Commerce (Magento), BigCommerce et Salesforce Commerce Cloud.' },
         { q: 'Comment gérez-vous les filtres ?', a: 'En décidant quelles combinaisons méritent d’être indexées, et en bloquant ou canonisant les autres.' },
-        { q: 'Le SEO et la publicité payante se concurrencent-ils ?', a: 'Bien alignés, ils se renforcent : chez Balfour & Co., l’alignement des mots-clés a amélioré le Quality Score de 23 %.' },
+        { q: 'Le SEO et la publicité payante se concurrencent-ils ?', a: 'Bien alignés, ils se renforcent : sur un portefeuille de 5 marques, l’alignement des mots-clés a amélioré le Quality Score de 23 %.' },
       ],
     },
   },
@@ -239,7 +239,7 @@ export const FR_SERVICE_PAGES: Record<string, FrPage> = {
       metaDescription: 'Consultant e-commerce avec plus de 12 ans d’expérience : opérations, CRM, programmes de fidélité et conversion. +20 % de chiffre d’affaires annuel sur un portefeuille de 5 marques.',
       keywords: ['consultant e-commerce', 'conseil e-commerce', 'consultant CRM', 'programme de fidélité', 'e-commerce manager freelance', 'Salesforce Commerce Cloud'],
       answer:
-        'Youssef El Karmi est consultant en e-commerce, CRM et fidélisation, basé à Mexico. Il a géré un portefeuille de 5 marques de plus de 10 M USD par an (+20 % par an) et le programme de fidélité Maxxim de Sephora Mexique.',
+        'Youssef El Karmi est consultant en e-commerce, CRM et fidélisation, basé à Mexico. Il a géré un portefeuille de 5 marques de plus de 10 M USD par an (+20 % par an) et le programme de fidélité d’un distributeur mondial de beauté au Mexique.',
       forWho: ['Marques qui vendent en ligne et veulent une croissance rentable.', 'Enseignes qui veulent mieux connaître et fidéliser leurs clients.', 'Équipes qui gèrent plusieurs boutiques ou marques à la fois.'],
       deliverables: ['Diagnostic du tunnel et des opérations', 'Roadmap e-commerce et CRM', 'Conception ou amélioration du programme de fidélité', 'Intégrations Braze, Salesforce et BigQuery', 'Tableaux de bord ventes, rétention et conversion'],
       process: [
@@ -274,7 +274,7 @@ export const FR_SERVICE_PAGES: Record<string, FrPage> = {
       ],
       faq: [
         { q: 'Pouvez-vous aider lors d’un changement de plateforme ?', a: 'Oui, en protégeant le SEO avec un plan de redirections et des audits de migration.' },
-        { q: 'Gérez-vous aussi la publicité payante ?', a: 'Je pilote le SEO et le SEA ensemble ; chez Balfour & Co., le ROAS moyen était de 3,2x.' },
+        { q: 'Gérez-vous aussi la publicité payante ?', a: 'Je pilote le SEO et le SEA ensemble ; sur un portefeuille de 5 marques, le ROAS moyen était de 3,2x.' },
         { q: 'Format de collaboration ?', a: 'Mission longue, mission courte ou au projet.' },
       ],
     },
@@ -284,10 +284,10 @@ export const FR_SERVICE_PAGES: Record<string, FrPage> = {
     copy: {
       title: 'Programmes de fidélité et CRM (Braze, Salesforce)',
       metaTitle: 'Programmes de fidélité et CRM avec Braze et Salesforce | Youssef El Karmi',
-      metaDescription: 'Conception et déploiement de programmes de fidélité et de CRM : Braze, Salesforce Marketing Cloud, segmentation et data lake BigQuery. Expérience chez Sephora Mexique.',
+      metaDescription: 'Conception et déploiement de programmes de fidélité et de CRM : Braze, Salesforce Marketing Cloud, segmentation et data lake BigQuery. Expérience dans la distribution mondiale de beauté.',
       keywords: ['programme de fidélité', 'consultant CRM', 'Braze', 'Salesforce Marketing Cloud', 'fidélisation client', 'BigQuery'],
       answer:
-        'Un programme de fidélité bien relié au CRM fait progresser le réachat. Youssef El Karmi a été Product Owner du programme Maxxim de Sephora Mexique, avec Braze sur 5 canaux et un data lake BigQuery pour la segmentation et la personnalisation.',
+        'Un programme de fidélité bien relié au CRM fait progresser le réachat. Youssef El Karmi a été Product Owner du programme de fidélité d’un distributeur mondial de beauté au Mexique, avec Braze sur 5 canaux et un data lake BigQuery pour la segmentation et la personnalisation.',
       forWho: ['Enseignes dont le programme de fidélité ne fait pas progresser le réachat.', 'Marques sur le point de déployer Braze ou Salesforce Marketing Cloud.', 'Équipes dont les données clients sont dispersées.'],
       deliverables: ['Roadmap du programme de fidélité', 'Exigences et intégration Braze ou Salesforce', 'Données unifiées caisse, e-commerce et application', 'Segments et parcours', 'Recette et mises en production par phases'],
       process: [
@@ -297,7 +297,7 @@ export const FR_SERVICE_PAGES: Record<string, FrPage> = {
         { name: 'Lancement', text: 'Je déploie par phases, avec recette et mesure.' },
       ],
       faq: [
-        { q: 'Quels canaux Braze couvre-t-il ?', a: 'E-mail, push, in-app, SMS et d’autres ; chez Sephora, nous avons intégré 5 canaux.' },
+        { q: 'Quels canaux Braze couvre-t-il ?', a: 'E-mail, push, in-app, SMS et d’autres ; chez un distributeur mondial de beauté, nous avons intégré 5 canaux.' },
         { q: 'Pourquoi un data lake ?', a: 'Pour réunir au même endroit les données de caisse, des commandes en ligne, du CRM et de l’application, et segmenter sur des données complètes.' },
         { q: 'Faites-vous la partie technique ?', a: 'Je définis les exigences et les spécifications JSON et je valide les données en SQL ; l’équipe ou le prestataire développe.' },
       ],
@@ -337,7 +337,7 @@ export const FR_SERVICE_PAGES: Record<string, FrPage> = {
       metaDescription: 'Sites rapides avec Next.js et Payload CMS, automatisation avec l’IA (Claude) et tableaux de bord. Produit et technique réunis dans une seule personne.',
       keywords: ['développement Next.js', 'automatisation IA', 'consultant IA', 'site web rapide SEO', 'Payload CMS', 'tableaux de bord'],
       answer:
-        'Youssef El Karmi construit des sites rapides avec Next.js et Payload CMS, des automatisations avec l’IA et des tableaux de bord pour les entreprises. Il allie vision produit et exécution technique, comme avec Lienwise, une plateforme de négociation propulsée par l’IA.',
+        'Youssef El Karmi construit des sites rapides avec Next.js et Payload CMS, des automatisations avec l’IA et des tableaux de bord pour les entreprises. Il allie vision produit et exécution technique, comme avec une plateforme de négociation propulsée par l’IA lancée pour un cabinet d’avocats.',
       forWho: ['Entreprises dont le site est lent ou difficile à mettre à jour.', 'Équipes avec des tâches répétitives que l’IA peut prendre en charge.', 'Directions qui veulent leurs chiffres dans un seul tableau de bord.'],
       deliverables: ['Sites Next.js avec CMS et SEO technique', 'Automatisations et assistants IA', 'Tableaux de bord d’indicateurs avec SQL et API', 'Déploiement sur votre propre serveur (VPS)', 'Documentation et passation'],
       process: [
@@ -382,10 +382,10 @@ export const FR_SERVICE_PAGES: Record<string, FrPage> = {
     copy: {
       title: 'Automatisation avec l’IA pour les entreprises (Claude, agents vocaux)',
       metaTitle: 'Automatisation avec l’IA pour les entreprises | Youssef El Karmi',
-      metaDescription: 'Automatisation avec l’IA : workflows avec Claude (Anthropic), agents vocaux, CRM propulsé par l’IA et plateformes comme Lienwise. Pilotage produit et IA appliquée.',
+      metaDescription: 'Automatisation avec l’IA : workflows avec Claude (Anthropic), agents vocaux, CRM propulsé par l’IA et plateformes de négociation par IA. Pilotage produit et IA appliquée.',
       keywords: ['automatisation IA', 'consultant IA', 'IA pour les entreprises', 'agents IA', 'API Claude', 'agent vocal IA'],
       answer:
-        'L’automatisation avec l’IA supprime le travail répétitif et accélère les décisions. Youssef El Karmi a piloté côté produit des systèmes d’IA en production : Lienwise (négociation par IA), un CRM BDR propulsé par l’IA et des évaluations d’agents vocaux.',
+        'L’automatisation avec l’IA supprime le travail répétitif et accélère les décisions. Youssef El Karmi a piloté côté produit des systèmes d’IA en production : une plateforme de négociation par IA, un CRM BDR propulsé par l’IA et des évaluations d’agents vocaux.',
       forWho: ['Équipes avec des tâches manuelles répétitives.', 'Entreprises qui veulent utiliser l’IA sans savoir par où commencer.', 'Services support, ventes ou formation.'],
       deliverables: ['Cartographie des opportunités IA', 'Prototype sur l’API Claude', 'Intégration avec votre CRM ou vos systèmes', 'Évaluation d’agents vocaux', 'Indicateurs de temps gagné et de qualité'],
       process: [

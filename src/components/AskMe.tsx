@@ -19,7 +19,7 @@ const T = {
     note: 'Respuestas generadas por IA. Para cotizar, usa la página de contacto.',
     error: 'No pude responder ahora. Intenta de nuevo o escribe a contact@youssefelkarmi.tech.',
     rate: 'Llegaste al límite de preguntas por ahora. Intenta más tarde.',
-    chips: ['¿Qué servicios ofrece?', '¿Con qué marcas ha trabajado?', '¿Qué es GEO?'],
+    chips: ['¿Qué servicios ofrece?', '¿En qué industrias ha trabajado?', '¿Qué es GEO?'],
   },
   en: {
     open: 'Ask me',
@@ -33,7 +33,7 @@ const T = {
     note: 'AI-generated answers. For a quote, use the contact page.',
     error: "I couldn't answer right now. Try again or email contact@youssefelkarmi.tech.",
     rate: "You've reached the question limit for now. Please try later.",
-    chips: ['What services does he offer?', 'Which brands has he worked with?', 'What is GEO?'],
+    chips: ['What services does he offer?', 'Which industries has he worked in?', 'What is GEO?'],
   },
   fr: {
     open: 'Posez une question',
@@ -47,7 +47,7 @@ const T = {
     note: 'Réponses générées par IA. Pour un devis, utilisez la page de contact.',
     error: 'Je n’ai pas pu répondre. Réessayez ou écrivez à contact@youssefelkarmi.tech.',
     rate: 'Vous avez atteint la limite de questions pour le moment. Réessayez plus tard.',
-    chips: ['Quels services propose-t-il ?', 'Avec quelles marques a-t-il travaillé ?', 'Qu’est-ce que le GEO ?'],
+    chips: ['Quels services propose-t-il ?', 'Dans quels secteurs a-t-il travaillé ?', 'Qu’est-ce que le GEO ?'],
   },
 } as const
 

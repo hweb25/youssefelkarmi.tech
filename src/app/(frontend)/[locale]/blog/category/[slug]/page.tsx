@@ -74,16 +74,8 @@ export default async function CategoryPage({ params }: Props) {
           <h2 id="projects-title">{{ es: 'Proyectos en los que he trabajado', en: "Projects I've worked on", fr: 'Projets sur lesquels j’ai travaillé' }[locale]}</h2>
           <ul className="projects__list">
             {projects.map((pr) => (
-              <li key={pr.name} className="project">
-                <h3>
-                  {pr.url ? (
-                    <a href={pr.url} target="_blank" rel="noopener">
-                      {pr.name}
-                    </a>
-                  ) : (
-                    pr.name
-                  )}
-                </h3>
+              <li key={pr.name.en} className="project">
+                <h3>{pr.name[locale]}</h3>
                 <p className="project__role">{pr.role[locale]}</p>
                 <p className="project__note">{pr.note[locale]}</p>
               </li>

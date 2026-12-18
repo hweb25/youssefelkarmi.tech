@@ -15,8 +15,8 @@ import { richText } from './richtext'
 const FR: Record<string, string> = {
   // site settings
   'Product, e-commerce, SEO and AI for business': 'Produit, e-commerce, SEO et IA pour les entreprises',
-  "Youssef El Karmi is a Senior Product Owner and SEO strategist with 12+ years of experience in e-commerce, enterprise systems (ERP, CRM, POS) and organic search, including optimization for AI answer engines (GEO). He has worked with brands such as Sephora Mexico, Danone and O'Reilly Auto Parts. He is based in Mexico City and works with companies on long-term contracts, short-term contracts or per project.":
-    "Youssef El Karmi est Senior Product Owner et stratège SEO, avec plus de 12 ans d’expérience en e-commerce, en systèmes d’entreprise (ERP, CRM, caisse) et en référencement naturel, y compris l’optimisation pour les moteurs de réponse IA (GEO). Il a travaillé avec des marques comme Sephora Mexique, Danone et O'Reilly Auto Parts. Il est basé à Mexico et travaille avec les entreprises en mission longue, en mission courte ou au projet.",
+  "Youssef El Karmi is a Senior Product Owner and SEO strategist with 12+ years of experience in e-commerce, enterprise systems (ERP, CRM, POS) and organic search, including optimization for AI answer engines (GEO). He has worked with a global beauty retailer, a global food group and a US auto parts retailer. He is based in Mexico City and works with companies on long-term contracts, short-term contracts or per project.":
+    "Youssef El Karmi est Senior Product Owner et stratège SEO, avec plus de 12 ans d’expérience en e-commerce, en systèmes d’entreprise (ERP, CRM, caisse) et en référencement naturel, y compris l’optimisation pour les moteurs de réponse IA (GEO). Il a travaillé avec un distributeur mondial de beauté, un groupe alimentaire mondial et un distributeur américain de pièces auto. Il est basé à Mexico et travaille avec les entreprises en mission longue, en mission courte ou au projet.",
   'Senior Product Owner and SEO, e-commerce & AI consultant': 'Senior Product Owner et consultant SEO, e-commerce et IA',
 
   // navigation
@@ -46,8 +46,8 @@ const FR: Record<string, string> = {
 
   // home page
   'Youssef El Karmi: Product Owner, SEO and e-commerce in Mexico City': 'Youssef El Karmi : Product Owner, SEO et e-commerce à Mexico',
-  "12+ years turning digital products, online stores and SEO into measurable results for brands like Sephora, Danone and O'Reilly. I work on long-term contracts, short-term contracts or per project.":
-    "Plus de 12 ans à transformer produits digitaux, boutiques en ligne et SEO en résultats mesurables pour des marques comme Sephora, Danone et O'Reilly. Je travaille en mission longue, en mission courte ou au projet.",
+  "12+ years turning digital products, online stores and SEO into measurable results for a global beauty retailer, a global food group and a US auto parts retailer. I work on long-term contracts, short-term contracts or per project.":
+    "Plus de 12 ans à transformer produits digitaux, boutiques en ligne et SEO en résultats mesurables pour un distributeur mondial de beauté, un groupe alimentaire mondial et un distributeur américain de pièces auto. Je travaille en mission longue, en mission courte ou au projet.",
   'Read the blog': 'Lire le blog',
   'Work with me': 'Travailler avec moi',
 
@@ -89,22 +89,22 @@ const FR: Record<string, string> = {
   'Digital Growth Strategist & Technical Product Lead': 'Digital Growth Strategist et Technical Product Lead',
   'Remote (US)': 'À distance (États-Unis)',
   'SEO, CRO, content and product across a 15-site portfolio, reporting to leadership.': 'SEO, CRO, contenu et produit sur un portefeuille de 15 sites, avec reporting à la direction.',
-  'Shipped Lienwise, an AI-powered provider negotiation platform.': 'Lancement de Lienwise, une plateforme de négociation avec les prestataires propulsée par l’IA.',
+  'Shipped an AI-powered provider negotiation platform.': 'Lancement d’une plateforme de négociation avec les prestataires propulsée par l’IA.',
   'Built a BDR CRM and KPI dashboard with SQL and REST APIs.': 'Création d’un CRM BDR et d’un tableau de bord KPI avec SQL et API REST.',
   'Technical audits, Core Web Vitals and backlink remediation on the flagship site.': 'Audits techniques, Core Web Vitals et nettoyage des backlinks sur le site principal.',
   'Product Owner, Loyalty & CRM': 'Product Owner, Fidélité et CRM',
   'Mexico City': 'Mexico',
-  'Backlog, roadmap and integrations for the Maxxim loyalty program with a squad of 5.': 'Backlog, roadmap et intégrations du programme de fidélité Maxxim avec une squad de 5 personnes.',
+  'Backlog, roadmap and integrations for the loyalty program with a squad of 5.': 'Backlog, roadmap et intégrations du programme de fidélité avec une squad de 5 personnes.',
   '5-channel Braze integration on Salesforce Marketing Cloud and Commerce Cloud.': 'Intégration Braze sur 5 canaux avec Salesforce Marketing Cloud et Commerce Cloud.',
   'BigQuery data lake unifying POS, online orders, CRM and app data.': 'Data lake BigQuery réunissant caisse, commandes en ligne, CRM et données de l’application.',
   'SEO Analyst': 'SEO Analyst',
-  'SEO strategist for mollycustomsilver.com and 3 related sites.': 'Stratège SEO pour mollycustomsilver.com et 3 sites associés.',
+  'SEO strategist for a silver jewellery e-commerce and 3 related sites.': 'Stratège SEO pour un e-commerce de bijoux en argent et 3 sites associés.',
   '+40% organic traffic and top-5 Google rankings for 72 terms.': '+40 % de trafic organique et top 5 sur Google pour 72 termes.',
   '150+ crawl and indexation issues fixed.': 'Plus de 150 erreurs d’exploration et d’indexation corrigées.',
   'Product, LocalBusiness and FAQ schema (~15% CTR lift).': 'Schema Product, LocalBusiness et FAQ (environ +15 % de CTR).',
   'Product Owner, E-commerce': 'Product Owner, E-commerce',
   Remote: 'À distance',
-  'Discovery, specs and UAT for oikos.com and happyfamilyorganics.com.': 'Discovery, spécifications et recette pour oikos.com et happyfamilyorganics.com.',
+  'Discovery, specs and UAT for two US online stores of a global food group.': 'Discovery, spécifications et recette pour deux boutiques en ligne américaines d’un groupe alimentaire mondial.',
   '200+ backlog items prioritized across 43 sprints.': 'Plus de 200 éléments de backlog priorisés sur 43 sprints.',
   '35% faster pages and zero critical defects at launch.': 'Des pages 35 % plus rapides et zéro défaut critique au lancement.',
   'Technical SEO requirements built into every sprint.': 'Exigences de SEO technique intégrées à chaque sprint.',

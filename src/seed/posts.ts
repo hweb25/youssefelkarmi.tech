@@ -99,7 +99,7 @@ const BASE_ARTICLES: Article[] = [
       excerpt: 'Dos métodos de priorización, cuándo usar cada uno y cómo combinarlos para que las decisiones del backlog se puedan explicar.',
       keyword: 'priorizar backlog MoSCoW RICE',
       body: [
-        'Priorizar es decidir qué no se hace todavía. El método importa menos que poder explicar la decisión a quien pidió la funcionalidad. En proyectos como el de oikos.com y happyfamilyorganics.com, donde priorizamos más de 200 elementos de backlog a lo largo de 43 sprints, esa transparencia fue lo que mantuvo la confianza del cliente.',
+        'Priorizar es decidir qué no se hace todavía. El método importa menos que poder explicar la decisión a quien pidió la funcionalidad. En proyectos como las tiendas en línea de dos marcas de un grupo global de alimentos, donde priorizamos más de 200 elementos de backlog a lo largo de 43 sprints, esa transparencia fue lo que mantuvo la confianza del cliente.',
         '## MoSCoW: para fechas fijas',
         'MoSCoW clasifica cada elemento en Must, Should, Could y Won’t (por ahora). Funciona mejor cuando hay una fecha de lanzamiento que no se mueve: obliga a separar lo indispensable para salir de lo deseable. La regla que aplico es que los "Must" no deben superar el 60 % de la capacidad del equipo.',
         '## RICE: para comparar ideas distintas',
@@ -128,7 +128,7 @@ const BASE_ARTICLES: Article[] = [
       excerpt: 'Two prioritisation methods, when to use each and how to combine them so backlog decisions can be explained.',
       keyword: 'backlog prioritisation MoSCoW RICE',
       body: [
-        'Prioritising means deciding what does not get done yet. The method matters less than being able to explain the decision to whoever asked for the feature. On projects like oikos.com and happyfamilyorganics.com, where we prioritised more than 200 backlog items across 43 sprints, that transparency is what kept the client’s trust.',
+        'Prioritising means deciding what does not get done yet. The method matters less than being able to explain the decision to whoever asked for the feature. On projects like the online stores of two brands of a global food group, where we prioritised more than 200 backlog items across 43 sprints, that transparency is what kept the client’s trust.',
         '## MoSCoW: for fixed dates',
         'MoSCoW sorts each item into Must, Should, Could and Won’t (for now). It works best when there is a launch date that will not move: it forces you to separate what you need to ship from what would be nice. My rule is that "Musts" should not exceed 60% of the team’s capacity.',
         '## RICE: for comparing different ideas',
@@ -230,7 +230,7 @@ const BASE_ARTICLES: Article[] = [
       excerpt: 'Las mejoras de rendimiento que más impacto tienen en conversión y SEO, ordenadas por esfuerzo, para equipos de e-commerce.',
       keyword: 'velocidad tienda online Core Web Vitals',
       body: [
-        'Una tienda lenta pierde ventas antes de que el cliente vea el producto. En el lanzamiento de oikos.com y happyfamilyorganics.com, tratar el rendimiento como requisito de cada sprint y no como tarea final nos dejó páginas un 35 % más rápidas y cero defectos críticos al salir. Esto es lo que priorizo.',
+        'Una tienda lenta pierde ventas antes de que el cliente vea el producto. En el lanzamiento de las tiendas en línea de dos marcas de un grupo global de alimentos, tratar el rendimiento como requisito de cada sprint y no como tarea final nos dejó páginas un 35 % más rápidas y cero defectos críticos al salir. Esto es lo que priorizo.',
         '## Mide en usuarios reales',
         'Las pruebas de laboratorio ayudan, pero Google evalúa datos de usuarios reales (CrUX). Revisa en Search Console qué plantillas fallan: casi siempre son la ficha de producto y el listado de categoría.',
         '## LCP: la imagen principal',
@@ -259,7 +259,7 @@ const BASE_ARTICLES: Article[] = [
       excerpt: 'The performance improvements with the biggest impact on conversion and SEO, ordered by effort, for e-commerce teams.',
       keyword: 'online store speed Core Web Vitals',
       body: [
-        'A slow store loses sales before the customer sees the product. When we launched oikos.com and happyfamilyorganics.com, treating performance as a requirement in every sprint rather than a final task left us with pages 35% faster and zero critical defects at launch. This is what I prioritise.',
+        'A slow store loses sales before the customer sees the product. When we launched the online stores of two brands of a global food group, treating performance as a requirement in every sprint rather than a final task left us with pages 35% faster and zero critical defects at launch. This is what I prioritise.',
         '## Measure real users',
         'Lab tests help, but Google evaluates real-user data (CrUX). Check in Search Console which templates fail: it is almost always the product page and the category listing.',
         '## LCP: the main image',
@@ -568,7 +568,7 @@ const BASE_ARTICLES: Article[] = [
       excerpt: 'Lecciones de producto para programas de lealtad en retail: beneficios, datos, integraciones y cómo medir si de verdad funciona.',
       keyword: 'programa de lealtad retail',
       body: [
-        'Un programa de lealtad no es un sistema de puntos: es una razón para volver. Como Product Owner del programa Maxxim de Sephora México, trabajé el backlog, el roadmap y las integraciones con un squad de cinco personas. Estas son las lecciones que aplico en cualquier programa.',
+        'Un programa de lealtad no es un sistema de puntos: es una razón para volver. Como Product Owner del programa de lealtad de un retailer global de belleza en México, trabajé el backlog, el roadmap y las integraciones con un squad de cinco personas. Estas son las lecciones que aplico en cualquier programa.',
         '## 1. Empieza por el comportamiento que quieres cambiar',
         '¿Quieres más frecuencia, ticket más alto o que prueben otra categoría? Cada objetivo pide beneficios distintos. Un programa que intenta todo a la vez no cambia nada.',
         '## 2. Beneficios que se sienten',
@@ -599,7 +599,7 @@ const BASE_ARTICLES: Article[] = [
       excerpt: 'Product lessons for retail loyalty programmes: benefits, data, integrations and how to measure whether it really works.',
       keyword: 'retail loyalty programme design',
       body: [
-        'A loyalty programme is not a points system: it is a reason to come back. As Product Owner for Sephora Mexico’s Maxxim programme, I worked on the backlog, roadmap and integrations with a five-person squad. These are the lessons I apply to any programme.',
+        'A loyalty programme is not a points system: it is a reason to come back. As Product Owner for a global beauty retailer’s loyalty programme in Mexico, I worked on the backlog, roadmap and integrations with a five-person squad. These are the lessons I apply to any programme.',
         '## 1. Start with the behaviour you want to change',
         'Do you want more frequency, a higher basket or trial of another category? Each goal needs different benefits. A programme that tries everything at once changes nothing.',
         '## 2. Benefits people feel',

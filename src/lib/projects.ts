@@ -1,65 +1,67 @@
 import type { Locale } from './i18n'
 
-/** Real sites and programmes Youssef has worked on, shown on the matching blog category hub. */
-export type Project = { name: string; url?: string; role: Record<Locale, string>; note: Record<Locale, string> }
+/**
+ * Programmes and sites Youssef has worked on, shown on the matching blog category hub.
+ * Employers and clients are described, never named: industry, region and scale only.
+ */
+export type Project = { name: Record<Locale, string>; role: Record<Locale, string>; note: Record<Locale, string> }
 
 export const PROJECTS_BY_CATEGORY: Record<string, Project[]> = {
   ecommerce: [
     {
-      name: 'Sephora México · Maxxim',
-      url: 'https://www.sephora.com.mx',
+      name: { es: 'Retailer global de belleza (México)', en: 'Global beauty retailer (Mexico)', fr: 'Distributeur mondial de beauté (Mexique)' },
       role: { es: 'Product Owner, Lealtad y CRM', en: 'Product Owner, Loyalty & CRM', fr: 'Product Owner, Fidélité et CRM' },
       note: {
-        es: 'Programa de lealtad Maxxim: Braze en 5 canales y data lake en BigQuery.',
-        en: 'Maxxim loyalty programme: 5-channel Braze integration and a BigQuery data lake.', fr: 'Programme de fidélité Maxxim : Braze sur 5 canaux et data lake BigQuery.',
+        es: 'Programa de lealtad: Braze en 5 canales y data lake en BigQuery.',
+        en: 'Loyalty programme: 5-channel Braze integration and a BigQuery data lake.',
+        fr: 'Programme de fidélité : Braze sur 5 canaux et data lake BigQuery.',
       },
     },
     {
-      name: 'Oikos · Happy Family Organics (Danone)',
-      url: 'https://www.oikos.com',
-      role: { es: 'Product Owner, E-commerce (Baufest)', en: 'Product Owner, E-commerce (Baufest)', fr: 'Product Owner, E-commerce (Baufest)' },
+      name: { es: 'Grupo global de alimentos · 2 marcas en EE. UU.', en: 'Global food group · 2 US brands', fr: 'Groupe alimentaire mondial · 2 marques aux États-Unis' },
+      role: { es: 'Product Owner, E-commerce (vía consultora)', en: 'Product Owner, E-commerce (via a consultancy)', fr: 'Product Owner, E-commerce (via un cabinet de conseil)' },
       note: {
-        es: 'oikos.com y happyfamilyorganics.com: páginas 35% más rápidas y cero defectos críticos al lanzar.',
-        en: 'oikos.com and happyfamilyorganics.com: 35% faster pages and zero critical defects at launch.', fr: 'oikos.com et happyfamilyorganics.com : pages 35 % plus rapides et zéro défaut critique au lancement.',
+        es: 'Dos tiendas en línea: páginas 35% más rápidas y cero defectos críticos al lanzar.',
+        en: 'Two online stores: 35% faster pages and zero critical defects at launch.',
+        fr: 'Deux boutiques en ligne : pages 35 % plus rapides et zéro défaut critique au lancement.',
       },
     },
     {
-      name: "O'Reilly Auto Parts",
-      url: 'https://www.oreillyautoparts.com',
+      name: { es: 'Retailer de autopartes de EE. UU. (operación México)', en: 'US auto parts retailer (Mexico operations)', fr: 'Distributeur américain de pièces auto (activité Mexique)' },
       role: { es: 'Business Systems Analyst, ERP y catálogo', en: 'Business Systems Analyst, ERP & Catalog', fr: 'Business Systems Analyst, ERP et catalogue' },
       note: {
         es: 'Microsoft Dynamics ERP y catálogo electrónico con búsqueda por VIN (99.5% de precisión de datos).',
-        en: 'Microsoft Dynamics ERP and a VIN-based electronic catalog (99.5% data accuracy).', fr: 'Microsoft Dynamics ERP et catalogue électronique avec recherche par VIN (99,5 % de précision des données).',
+        en: 'Microsoft Dynamics ERP and a VIN-based electronic catalog (99.5% data accuracy).',
+        fr: 'Microsoft Dynamics ERP et catalogue électronique avec recherche par VIN (99,5 % de précision des données).',
       },
     },
     {
-      name: 'Balfour & Co.',
+      name: { es: 'Portafolio e-commerce de 5 marcas', en: '5-brand e-commerce portfolio', fr: 'Portefeuille e-commerce de 5 marques' },
       role: { es: 'E-commerce Manager / Product Lead', en: 'E-commerce Manager / Product Lead', fr: 'E-commerce Manager / Product Lead' },
       note: {
-        es: 'Portafolio de 5 marcas con más de 10 M USD anuales: +20% de ingresos anuales y +15% de conversión.',
-        en: '5-brand portfolio with $10M+ a year: +20% YoY revenue and a 15% conversion lift.', fr: 'Portefeuille de 5 marques de plus de 10 M USD par an : +20 % de chiffre d’affaires annuel et +15 % de conversion.',
+        es: 'Más de 10 M USD anuales: +20% de ingresos anuales y +15% de conversión.',
+        en: '$10M+ a year: +20% YoY revenue and a 15% conversion lift.',
+        fr: 'Plus de 10 M USD par an : +20 % de chiffre d’affaires annuel et +15 % de conversion.',
       },
     },
     {
-      name: "Molly's Custom Silver",
-      url: 'https://www.mollycustomsilver.com',
+      name: { es: 'E-commerce de joyería de plata', en: 'Silver jewellery e-commerce', fr: 'E-commerce de bijoux en argent' },
       role: { es: 'SEO Analyst', en: 'SEO Analyst', fr: 'SEO Analyst' },
       note: {
         es: '+40% de tráfico orgánico y top 5 en Google para 72 términos.',
-        en: '+40% organic traffic and top-5 Google rankings for 72 terms.', fr: '+40 % de trafic organique et top 5 sur Google pour 72 termes.',
+        en: '+40% organic traffic and top-5 Google rankings for 72 terms.',
+        fr: '+40 % de trafic organique et top 5 sur Google pour 72 termes.',
       },
     },
     {
-      name: 'WeGut',
-      url: 'https://wegut.mx',
+      name: { es: 'Tienda en línea en México', en: 'Online store in Mexico', fr: 'Boutique en ligne au Mexique' },
       role: { es: 'Proyecto de e-commerce', en: 'E-commerce project', fr: 'Projet e-commerce' },
-      note: { es: 'Tienda en línea en México.', en: 'Online store in Mexico.', fr: 'Boutique en ligne au Mexique.' },
+      note: { es: 'Tienda en línea de una marca mexicana.', en: 'Online store for a Mexican brand.', fr: 'Boutique en ligne d’une marque mexicaine.' },
     },
     {
-      name: 'X2B Shoes',
-      url: 'https://x2bshoes.com',
+      name: { es: 'Tienda en línea de calzado', en: 'Online footwear store', fr: 'Boutique en ligne de chaussures' },
       role: { es: 'Proyecto de e-commerce', en: 'E-commerce project', fr: 'Projet e-commerce' },
-      note: { es: 'Tienda en línea de calzado.', en: 'Online footwear store.', fr: 'Boutique en ligne de chaussures.' },
+      note: { es: 'Tienda en línea de una marca de calzado.', en: 'Online store for a footwear brand.', fr: 'Boutique en ligne d’une marque de chaussures.' },
     },
   ],
 }

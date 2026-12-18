@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { anyone, isStaff, publishedOrStaff } from '../access'
+import { anyone, isStaff, isStaffField, publishedOrStaff } from '../access'
 import { slugField } from '../fields/slug'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidate'
 
@@ -11,13 +11,25 @@ const staffWrite = { create: isStaff, update: isStaff, delete: isStaff }
 export const ExperienceItems: CollectionConfig = {
   slug: 'experience-items',
   labels: { singular: 'Experience', plural: 'Experience' },
-  admin: { useAsTitle: 'role', defaultColumns: ['role', 'company', 'startDate', 'endDate'], group: 'Profile' },
+  admin: { useAsTitle: 'role', defaultColumns: ['role', 'employer', 'startDate', 'endDate'], group: 'Profile' },
   defaultSort: '-startDate',
   access: { read: anyone, ...staffWrite },
   hooks,
   fields: [
     { name: 'role', type: 'text', required: true, localized: true },
-    { name: 'company', type: 'text', required: true },
+    {
+      name: 'company',
+      type: 'text',
+      required: true,
+      access: { read: isStaffField },
+      admin: { description: 'Internal only: never shown on the site or in the public API.' },
+    },
+    {
+      name: 'employer',
+      type: 'text',
+      localized: true,
+      admin: { description: 'Shown on the site instead of the company name: industry, region and size (e.g. "Global beauty retailer (Mexico)").' },
+    },
     { name: 'location', type: 'text', localized: true },
     { name: 'startDate', type: 'date', required: true, admin: { date: { pickerAppearance: 'monthOnly' } } },
     { name: 'endDate', type: 'date', admin: { date: { pickerAppearance: 'monthOnly' }, description: 'Empty = current role' } },

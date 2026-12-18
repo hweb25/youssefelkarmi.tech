@@ -67,7 +67,8 @@ const copy: Record<Locale, Record<string, string>> = {
     bubbles: 'Producto|E-commerce|SEO / GEO|IA',
     expNum: '12+',
     expLabel: 'años de experiencia',
-    brandsLabel: 'He trabajado con',
+    brandsLabel: 'He trabajado en',
+    brandsValue: 'Retail · Consumo · Autopartes',
     topicsKicker: 'Especialidades',
     topicsTitle: 'Áreas en las que te ayudo',
     topicsText: 'Estrategia y ejecución conectadas: producto, tienda en línea, posicionamiento e inteligencia artificial.',
@@ -93,7 +94,8 @@ const copy: Record<Locale, Record<string, string>> = {
     bubbles: 'Product|E-commerce|SEO / GEO|AI',
     expNum: '12+',
     expLabel: 'years of experience',
-    brandsLabel: "I've worked with",
+    brandsLabel: "I've worked in",
+    brandsValue: 'Retail · Consumer goods · Auto parts',
     topicsKicker: 'Specialties',
     topicsTitle: 'Where I can help you',
     topicsText: 'Strategy and execution that connect: product, online store, search visibility and artificial intelligence.',
@@ -119,7 +121,8 @@ const copy: Record<Locale, Record<string, string>> = {
     bubbles: 'Produit|E-commerce|SEO / GEO|IA',
     expNum: '12+',
     expLabel: 'ans d’expérience',
-    brandsLabel: 'J’ai travaillé avec',
+    brandsLabel: 'J’ai travaillé dans',
+    brandsValue: 'Distribution · Grande consommation · Pièces auto',
     topicsKicker: 'Spécialités',
     topicsTitle: 'Les domaines où je peux vous aider',
     topicsText: 'Stratégie et exécution reliées : produit, boutique en ligne, visibilité dans la recherche et intelligence artificielle.',
@@ -240,7 +243,7 @@ export default async function Home({ params }: Props) {
             </p>
             <p className="chip chip--brands">
               <span>{c.brandsLabel}</span>
-              <strong>Sephora · Danone · O&apos;Reilly</strong>
+              <strong>{c.brandsValue}</strong>
             </p>
           </div>
         </div>

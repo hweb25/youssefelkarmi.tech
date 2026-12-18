@@ -21,7 +21,7 @@ const COPY: Record<Locale, { kicker: string; title: string; lead: string; ai: st
     lead: 'Cada etapa del negocio digital conectada a la siguiente, con una capa de IA que aprende de los datos y mejora el ciclo completo.',
     ai: 'Capa de IA',
     loop: 'Los datos de cada compra alimentan el siguiente ciclo',
-    proof: 'Aplicado en Sephora México (lealtad Maxxim con Braze y BigQuery), Danone (Oikos y Happy Family) y O’Reilly Auto Parts (ERP y catálogo por VIN).',
+    proof: 'Aplicado en un retailer global de belleza (lealtad con Braze y BigQuery), un grupo global de alimentos (2 tiendas en EE. UU.) y un retailer de autopartes (ERP y catálogo por VIN).',
     cta: 'Ver servicio de e-commerce y CRM',
     stages: [
       { name: 'Atraer', text: 'Tráfico orgánico que llega con intención.', tools: ['SEO', 'GEO', 'Contenido'], ai: 'Contenido que Google y ChatGPT citan', icon: ICONS.attract },
@@ -37,7 +37,7 @@ const COPY: Record<Locale, { kicker: string; title: string; lead: string; ai: st
     lead: 'Every stage of the digital business connected to the next, with an AI layer that learns from the data and improves the whole cycle.',
     ai: 'AI layer',
     loop: 'Data from every purchase feeds the next cycle',
-    proof: 'Applied at Sephora Mexico (Maxxim loyalty with Braze and BigQuery), Danone (Oikos and Happy Family) and O’Reilly Auto Parts (ERP and VIN catalog).',
+    proof: 'Applied at a global beauty retailer (loyalty with Braze and BigQuery), a global food group (2 US stores) and an auto parts retailer (ERP and VIN catalog).',
     cta: 'See the e-commerce & CRM service',
     stages: [
       { name: 'Attract', text: 'Organic traffic that arrives with intent.', tools: ['SEO', 'GEO', 'Content'], ai: 'Content Google and ChatGPT cite', icon: ICONS.attract },
@@ -53,7 +53,7 @@ const COPY: Record<Locale, { kicker: string; title: string; lead: string; ai: st
     lead: 'Chaque étape de l’activité digitale reliée à la suivante, avec une couche d’IA qui apprend des données et améliore tout le cycle.',
     ai: 'Couche IA',
     loop: 'Les données de chaque achat alimentent le cycle suivant',
-    proof: 'Appliqué chez Sephora Mexique (fidélité Maxxim avec Braze et BigQuery), Danone (Oikos et Happy Family) et O’Reilly Auto Parts (ERP et catalogue par VIN).',
+    proof: 'Appliqué chez un distributeur mondial de beauté (fidélité avec Braze et BigQuery), un groupe alimentaire mondial (2 boutiques aux États-Unis) et un distributeur de pièces auto (ERP et catalogue par VIN).',
     cta: 'Voir le service e-commerce et CRM',
     stages: [
       { name: 'Attirer', text: 'Un trafic organique qui arrive avec une intention.', tools: ['SEO', 'GEO', 'Contenu'], ai: 'Du contenu cité par Google et ChatGPT', icon: ICONS.attract },

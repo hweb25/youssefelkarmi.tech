@@ -1,6 +1,7 @@
 import type { Payload } from 'payload'
 
 import { refreshAboutStory } from './about'
+import { anonymiseCompanies } from './anonymise'
 import { ensureFrench } from './french'
 import { LEGAL, refreshLegalPages } from './legal'
 import { attachArticleCovers, ensureFrenchPosts, ensureStarterPosts, repairSpanishSkillGroups } from './posts'
@@ -60,7 +61,7 @@ export async function seed(payload: Payload): Promise<void> {
     const settings: any = await payload.findGlobal({ slug: 'site-settings', locale: 'es', fallbackLocale: false })
     if (settings?.tagline) {
       await repairHomePillars(payload)
-      for (const step of [repairSpanishSkillGroups, ensureStarterPosts, attachArticleCovers, refreshAboutStory, refreshLegalPages, ensureFrench, ensureFrenchPosts]) {
+      for (const step of [repairSpanishSkillGroups, ensureStarterPosts, attachArticleCovers, refreshAboutStory, refreshLegalPages, ensureFrench, ensureFrenchPosts, anonymiseCompanies]) {
         try {
           await step(payload)
         } catch (err) {
