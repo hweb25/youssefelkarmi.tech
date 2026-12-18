@@ -1,14 +1,16 @@
 import type { Locale } from './i18n'
+import { type ScaleKey } from './scale'
 
 /**
  * Programmes and sites Youssef has worked on, shown on the matching blog category hub.
  * Employers and clients are described, never named: industry, region and scale only.
  */
-export type Project = { name: Record<Locale, string>; role: Record<Locale, string>; note: Record<Locale, string> }
+export type Project = { name: Record<Locale, string>; scale?: ScaleKey; role: Record<Locale, string>; note: Record<Locale, string> }
 
 export const PROJECTS_BY_CATEGORY: Record<string, Project[]> = {
   ecommerce: [
     {
+      scale: 'beauty',
       name: { es: 'Retailer global de belleza (México)', en: 'Global beauty retailer (Mexico)', fr: 'Distributeur mondial de beauté (Mexique)' },
       role: { es: 'Product Owner, Lealtad y CRM', en: 'Product Owner, Loyalty & CRM', fr: 'Product Owner, Fidélité et CRM' },
       note: {
@@ -18,6 +20,7 @@ export const PROJECTS_BY_CATEGORY: Record<string, Project[]> = {
       },
     },
     {
+      scale: 'food',
       name: { es: 'Grupo global de alimentos · 2 marcas en EE. UU.', en: 'Global food group · 2 US brands', fr: 'Groupe alimentaire mondial · 2 marques aux États-Unis' },
       role: { es: 'Product Owner, E-commerce (vía consultora)', en: 'Product Owner, E-commerce (via a consultancy)', fr: 'Product Owner, E-commerce (via un cabinet de conseil)' },
       note: {
@@ -27,6 +30,7 @@ export const PROJECTS_BY_CATEGORY: Record<string, Project[]> = {
       },
     },
     {
+      scale: 'autoParts',
       name: { es: 'Retailer de autopartes de EE. UU. (operación México)', en: 'US auto parts retailer (Mexico operations)', fr: 'Distributeur américain de pièces auto (activité Mexique)' },
       role: { es: 'Business Systems Analyst, ERP y catálogo', en: 'Business Systems Analyst, ERP & Catalog', fr: 'Business Systems Analyst, ERP et catalogue' },
       note: {
@@ -36,6 +40,7 @@ export const PROJECTS_BY_CATEGORY: Record<string, Project[]> = {
       },
     },
     {
+      scale: 'portfolio',
       name: { es: 'Portafolio e-commerce de 5 marcas', en: '5-brand e-commerce portfolio', fr: 'Portefeuille e-commerce de 5 marques' },
       role: { es: 'E-commerce Manager / Product Lead', en: 'E-commerce Manager / Product Lead', fr: 'E-commerce Manager / Product Lead' },
       note: {
@@ -45,6 +50,7 @@ export const PROJECTS_BY_CATEGORY: Record<string, Project[]> = {
       },
     },
     {
+      scale: 'jewellery',
       name: { es: 'E-commerce de joyería de plata', en: 'Silver jewellery e-commerce', fr: 'E-commerce de bijoux en argent' },
       role: { es: 'SEO Analyst', en: 'SEO Analyst', fr: 'SEO Analyst' },
       note: {

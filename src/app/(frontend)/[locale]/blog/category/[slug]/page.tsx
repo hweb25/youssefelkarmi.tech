@@ -7,6 +7,7 @@ import { getCategories, getCategory, getPosts } from '@/lib/data'
 import { href, isLocale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph } from '@/lib/jsonld'
 import { PROJECTS_BY_CATEGORY } from '@/lib/projects'
+import { scale } from '@/lib/scale'
 import { buildMetadata } from '@/lib/seo'
 
 export const revalidate = 3600
@@ -75,7 +76,10 @@ export default async function CategoryPage({ params }: Props) {
           <ul className="projects__list">
             {projects.map((pr) => (
               <li key={pr.name.en} className="project">
-                <h3>{pr.name[locale]}</h3>
+                <h3>
+                  {pr.name[locale]}
+                  {pr.scale ? scale(pr.scale, locale) : ''}
+                </h3>
                 <p className="project__role">{pr.role[locale]}</p>
                 <p className="project__note">{pr.note[locale]}</p>
               </li>

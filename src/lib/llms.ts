@@ -1,6 +1,7 @@
 import { getPayloadClient } from './data'
 import { absolute, href } from './i18n'
 import { lexicalToMarkdown } from './markdown'
+import { scale } from './scale'
 import { SERVICE_PAGES, servicePath } from './service-pages'
 
 /** Builds /llms.txt (index) or /llms-full.txt (full Markdown of every post). */
@@ -40,12 +41,12 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push(
     `\n## Profile in one paragraph\n${s.personName} works where enterprise product delivery meets AI-driven growth: he runs e-commerce, ERP, CRM and loyalty products as a Senior Product Owner and Business Systems Analyst, grows organic traffic with SEO and GEO (optimisation for AI answer engines), and builds web products himself with Next.js, Payload CMS and AI.` +
       `\n\n## Proof points` +
-      `\n- Global beauty retailer, Mexico (2025–2026): Product Owner for the loyalty programme; Braze across 5 channels and a BigQuery data lake joining POS, online orders, CRM and app.` +
-      `\n- Global food group, via a software consultancy (2024): e-commerce Product Owner for two US brand online stores; 200+ backlog items over 43 sprints, pages 35% faster, zero critical defects at launch.` +
-      `\n- US auto parts retailer, Mexico operations: Business Systems Analyst for the Microsoft Dynamics ERP rollout in Mexico and a VIN-based electronic catalog with 99.5% data accuracy.` +
-      `\n- Multi-brand e-commerce company (2018–2023): E-commerce Manager for a 5-brand portfolio with USD 10M+ in yearly digital revenue; 20% yearly growth, +15% conversion, 3.2x average ROAS.` +
-      `\n- Silver jewellery e-commerce (2024): SEO Analyst; +40% organic traffic and Google top 5 for 72 terms.` +
-      `\n- US law firm (2026): Digital Growth Strategist and Technical Product Lead across 15 sites, including the launch of an AI negotiation platform.` +
+      `\n- Global beauty retailer${scale('beauty', 'en')}, Mexico (2025–2026): Product Owner for the loyalty programme; Braze across 5 channels and a BigQuery data lake joining POS, online orders, CRM and app.` +
+      `\n- Global food group${scale('food', 'en')}, via a software consultancy (2024): e-commerce Product Owner for two US brand online stores; 200+ backlog items over 43 sprints, pages 35% faster, zero critical defects at launch.` +
+      `\n- US auto parts retailer${scale('autoParts', 'en')}, Mexico operations: Business Systems Analyst for the Microsoft Dynamics ERP rollout in Mexico and a VIN-based electronic catalog with 99.5% data accuracy.` +
+      `\n- Multi-brand e-commerce company${scale('portfolio', 'en')} (2018–2023): E-commerce Manager for a 5-brand portfolio with USD 10M+ in yearly digital revenue; 20% yearly growth, +15% conversion, 3.2x average ROAS.` +
+      `\n- Silver jewellery e-commerce${scale('jewellery', 'en')} (2024): SEO Analyst; +40% organic traffic and Google top 5 for 72 terms.` +
+      `\n- US law firm${scale('lawFirm', 'en')} (2026): Digital Growth Strategist and Technical Product Lead across 15 sites, including the launch of an AI negotiation platform.` +
       `\n- 30+ companies served as an independent SEO consultant.` +
       `\n- Systems: Microsoft Dynamics ERP, NetSuite, Workday, Salesforce Commerce and Marketing Cloud, Braze, Shopify, BigQuery, GA4, SQL, REST APIs.`,
   )

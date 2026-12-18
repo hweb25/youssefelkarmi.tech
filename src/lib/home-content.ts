@@ -1,4 +1,5 @@
 import type { Locale } from './i18n'
+import { scale } from './scale'
 
 /**
  * Home-page sections that are not edited in the CMS: every fact comes from the CV
@@ -52,12 +53,12 @@ export const HOME: Record<Locale, HomeContent> = {
       text: 'Producto, e-commerce, sistemas y SEO en retail, consumo, autopartes, joyería y legal tech.',
       cta: 'Ver toda la experiencia',
       cards: [
-        { title: 'Retailer global de belleza (México)', meta: 'Product Owner, Lealtad y CRM · 2025–2026', text: 'Programa de lealtad: integración de Braze en 5 canales sobre Salesforce Marketing Cloud y Commerce Cloud, y un data lake en BigQuery que unifica POS, pedidos online, CRM y app.' },
-        { title: 'Grupo global de alimentos · 2 marcas en EE. UU.', meta: 'Product Owner, E-commerce (vía consultora) · 2024–2025', text: 'Más de 200 elementos de backlog en 43 sprints; páginas 35% más rápidas y cero defectos críticos al lanzar.' },
-        { title: 'Retailer de autopartes de EE. UU. (operación México)', meta: 'Business Systems Analyst, ERP y catálogo · 2023–2024', text: 'Implementación de Microsoft Dynamics ERP para México y catálogo electrónico con búsqueda por VIN con 99.5% de precisión de datos.' },
-        { title: 'Portafolio e-commerce de 5 marcas', meta: 'E-commerce Manager / Product Lead · 2018–2023', text: 'Portafolio de 5 marcas con más de 10 M USD anuales: 20% de crecimiento anual, 15% más conversión y ROAS promedio de 3.2x.' },
-        { title: 'E-commerce de joyería de plata', meta: 'SEO Analyst · 2024', text: '+40% de tráfico orgánico, top 5 en Google para 72 términos y más de 150 errores de rastreo e indexación resueltos.' },
-        { title: 'Despacho de abogados en EE. UU. (15 sitios)', meta: 'Digital Growth Strategist y Technical Product Lead · 2026', text: 'SEO, CRO y producto en un portafolio de 15 sitios, y lanzamiento de una plataforma de negociación impulsada por IA.' },
+        { title: `Retailer global de belleza (México)${scale('beauty', 'es')}`, meta: 'Product Owner, Lealtad y CRM · 2025–2026', text: 'Programa de lealtad: integración de Braze en 5 canales sobre Salesforce Marketing Cloud y Commerce Cloud, y un data lake en BigQuery que unifica POS, pedidos online, CRM y app.' },
+        { title: `Grupo global de alimentos · 2 marcas en EE. UU.${scale('food', 'es')}`, meta: 'Product Owner, E-commerce (vía consultora) · 2024–2025', text: 'Más de 200 elementos de backlog en 43 sprints; páginas 35% más rápidas y cero defectos críticos al lanzar.' },
+        { title: `Retailer de autopartes de EE. UU. (operación México)${scale('autoParts', 'es')}`, meta: 'Business Systems Analyst, ERP y catálogo · 2023–2024', text: 'Implementación de Microsoft Dynamics ERP para México y catálogo electrónico con búsqueda por VIN con 99.5% de precisión de datos.' },
+        { title: `Portafolio e-commerce de 5 marcas${scale('portfolio', 'es')}`, meta: 'E-commerce Manager / Product Lead · 2018–2023', text: 'Portafolio de 5 marcas con más de 10 M USD anuales: 20% de crecimiento anual, 15% más conversión y ROAS promedio de 3.2x.' },
+        { title: `E-commerce de joyería de plata${scale('jewellery', 'es')}`, meta: 'SEO Analyst · 2024', text: '+40% de tráfico orgánico, top 5 en Google para 72 términos y más de 150 errores de rastreo e indexación resueltos.' },
+        { title: `Despacho de abogados en EE. UU. (15 sitios)${scale('lawFirm', 'es')}`, meta: 'Digital Growth Strategist y Technical Product Lead · 2026', text: 'SEO, CRO y producto en un portafolio de 15 sitios, y lanzamiento de una plataforma de negociación impulsada por IA.' },
       ],
     },
     process: {
@@ -135,12 +136,12 @@ export const HOME: Record<Locale, HomeContent> = {
       text: 'Product, e-commerce, systems and SEO across retail, CPG, auto parts, jewellery and legal tech.',
       cta: 'See full experience',
       cards: [
-        { title: 'Global beauty retailer (Mexico)', meta: 'Product Owner, Loyalty & CRM · 2025–2026', text: 'Loyalty programme: a 5-channel Braze integration on Salesforce Marketing Cloud and Commerce Cloud, plus a BigQuery data lake unifying POS, online orders, CRM and app data.' },
-        { title: 'Global food group · 2 US brands', meta: 'E-commerce Product Owner (via a consultancy) · 2024–2025', text: '200+ backlog items across 43 sprints; 35% faster pages and zero critical defects at launch.' },
-        { title: 'US auto parts retailer (Mexico operations)', meta: 'Business Systems Analyst, ERP & Catalog · 2023–2024', text: 'Microsoft Dynamics ERP rollout for Mexico and an in-store electronic catalogue with VIN lookup at 99.5% data accuracy.' },
-        { title: '5-brand e-commerce portfolio', meta: 'E-commerce Manager / Product Lead · 2018–2023', text: 'A 5-brand portfolio with $10M+ a year: 20% YoY revenue growth, a 15% conversion lift and 3.2x average ROAS.' },
-        { title: 'Silver jewellery e-commerce', meta: 'SEO Analyst · 2024', text: '+40% organic traffic, top-5 Google rankings for 72 terms and 150+ crawl and indexation issues fixed.' },
-        { title: 'US law firm (15 sites)', meta: 'Digital Growth Strategist & Technical Product Lead · 2026', text: 'SEO, CRO and product across a 15-site portfolio, and the launch of an AI-powered negotiation platform.' },
+        { title: `Global beauty retailer (Mexico)${scale('beauty', 'en')}`, meta: 'Product Owner, Loyalty & CRM · 2025–2026', text: 'Loyalty programme: a 5-channel Braze integration on Salesforce Marketing Cloud and Commerce Cloud, plus a BigQuery data lake unifying POS, online orders, CRM and app data.' },
+        { title: `Global food group · 2 US brands${scale('food', 'en')}`, meta: 'E-commerce Product Owner (via a consultancy) · 2024–2025', text: '200+ backlog items across 43 sprints; 35% faster pages and zero critical defects at launch.' },
+        { title: `US auto parts retailer (Mexico operations)${scale('autoParts', 'en')}`, meta: 'Business Systems Analyst, ERP & Catalog · 2023–2024', text: 'Microsoft Dynamics ERP rollout for Mexico and an in-store electronic catalogue with VIN lookup at 99.5% data accuracy.' },
+        { title: `5-brand e-commerce portfolio${scale('portfolio', 'en')}`, meta: 'E-commerce Manager / Product Lead · 2018–2023', text: 'A 5-brand portfolio with $10M+ a year: 20% YoY revenue growth, a 15% conversion lift and 3.2x average ROAS.' },
+        { title: `Silver jewellery e-commerce${scale('jewellery', 'en')}`, meta: 'SEO Analyst · 2024', text: '+40% organic traffic, top-5 Google rankings for 72 terms and 150+ crawl and indexation issues fixed.' },
+        { title: `US law firm (15 sites)${scale('lawFirm', 'en')}`, meta: 'Digital Growth Strategist & Technical Product Lead · 2026', text: 'SEO, CRO and product across a 15-site portfolio, and the launch of an AI-powered negotiation platform.' },
       ],
     },
     process: {
@@ -218,12 +219,12 @@ export const HOME: Record<Locale, HomeContent> = {
       text: 'Produit, e-commerce, systèmes et SEO dans le retail, la grande consommation, les pièces auto, la bijouterie et la legal tech.',
       cta: 'Voir tout le parcours',
       cards: [
-        { title: 'Distributeur mondial de beauté (Mexique)', meta: 'Product Owner, Fidélité et CRM · 2025–2026', text: 'Programme de fidélité : intégration Braze sur 5 canaux avec Salesforce Marketing Cloud et Commerce Cloud, et un data lake BigQuery qui réunit caisse, commandes en ligne, CRM et application.' },
-        { title: 'Groupe alimentaire mondial · 2 marques aux États-Unis', meta: 'Product Owner e-commerce (via un cabinet de conseil) · 2024–2025', text: 'Plus de 200 éléments de backlog sur 43 sprints ; des pages 35 % plus rapides et zéro défaut critique au lancement.' },
-        { title: 'Distributeur américain de pièces auto (activité Mexique)', meta: 'Business Systems Analyst, ERP et catalogue · 2023–2024', text: 'Déploiement de Microsoft Dynamics ERP pour le Mexique et catalogue électronique en magasin avec recherche par VIN et 99,5 % de précision des données.' },
-        { title: 'Portefeuille e-commerce de 5 marques', meta: 'E-commerce Manager / Product Lead · 2018–2023', text: 'Un portefeuille de 5 marques de plus de 10 M USD par an : +20 % de chiffre d’affaires annuel, +15 % de conversion et un ROAS moyen de 3,2x.' },
-        { title: 'E-commerce de bijoux en argent', meta: 'SEO Analyst · 2024', text: '+40 % de trafic organique, top 5 sur Google pour 72 termes et plus de 150 erreurs d’exploration et d’indexation corrigées.' },
-        { title: 'Cabinet d’avocats aux États-Unis (15 sites)', meta: 'Digital Growth Strategist et Technical Product Lead · 2026', text: 'SEO, CRO et produit sur un portefeuille de 15 sites, et lancement d’une plateforme de négociation propulsée par l’IA.' },
+        { title: `Distributeur mondial de beauté (Mexique)${scale('beauty', 'fr')}`, meta: 'Product Owner, Fidélité et CRM · 2025–2026', text: 'Programme de fidélité : intégration Braze sur 5 canaux avec Salesforce Marketing Cloud et Commerce Cloud, et un data lake BigQuery qui réunit caisse, commandes en ligne, CRM et application.' },
+        { title: `Groupe alimentaire mondial · 2 marques aux États-Unis${scale('food', 'fr')}`, meta: 'Product Owner e-commerce (via un cabinet de conseil) · 2024–2025', text: 'Plus de 200 éléments de backlog sur 43 sprints ; des pages 35 % plus rapides et zéro défaut critique au lancement.' },
+        { title: `Distributeur américain de pièces auto (activité Mexique)${scale('autoParts', 'fr')}`, meta: 'Business Systems Analyst, ERP et catalogue · 2023–2024', text: 'Déploiement de Microsoft Dynamics ERP pour le Mexique et catalogue électronique en magasin avec recherche par VIN et 99,5 % de précision des données.' },
+        { title: `Portefeuille e-commerce de 5 marques${scale('portfolio', 'fr')}`, meta: 'E-commerce Manager / Product Lead · 2018–2023', text: 'Un portefeuille de 5 marques de plus de 10 M USD par an : +20 % de chiffre d’affaires annuel, +15 % de conversion et un ROAS moyen de 3,2x.' },
+        { title: `E-commerce de bijoux en argent${scale('jewellery', 'fr')}`, meta: 'SEO Analyst · 2024', text: '+40 % de trafic organique, top 5 sur Google pour 72 termes et plus de 150 erreurs d’exploration et d’indexation corrigées.' },
+        { title: `Cabinet d’avocats aux États-Unis (15 sites)${scale('lawFirm', 'fr')}`, meta: 'Digital Growth Strategist et Technical Product Lead · 2026', text: 'SEO, CRO et produit sur un portefeuille de 15 sites, et lancement d’une plateforme de négociation propulsée par l’IA.' },
       ],
     },
     process: {
