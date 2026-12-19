@@ -1,6 +1,9 @@
 import type { Payload } from 'payload'
 
+import type { Locale } from '../lib/i18n'
+import { BATCH_2026_12 } from './posts-2026-12'
 import { NEW_ARTICLES } from './posts-new'
+import { SEO_META } from './posts-seo'
 import { FR_POSTS } from './posts.fr'
 import { richText } from './richtext'
 
@@ -18,6 +21,9 @@ export type Lang = {
   body: string[]
   takeaways: string[]
   faq: [string, string][]
+  /** Search result title (about 50–60 characters, keyword first) and description (140–155 characters). */
+  seoTitle?: string
+  seoDescription?: string
 }
 export type Article = { slug: string; category: string; date: string; es: Lang; en: Lang; fr?: Lang }
 
@@ -903,13 +909,20 @@ const BASE_ARTICLES: Article[] = [
   },
 ]
 
-const ARTICLES: Article[] = [...BASE_ARTICLES, ...NEW_ARTICLES].map((a) => ({ ...a, fr: a.fr ?? FR_POSTS[a.slug] }))
+const withSeo = (l: Lang | undefined, seo?: [string, string]): Lang | undefined =>
+  l && seo && !l.seoTitle ? { ...l, seoTitle: seo[0], seoDescription: seo[1] } : l
 
-const toLocale = (l: Lang) => ({
+export const ARTICLES: Article[] = [...BASE_ARTICLES, ...NEW_ARTICLES, ...BATCH_2026_12].map((a) => {
+  const seo = SEO_META[a.slug]
+  return { ...a, es: withSeo(a.es, seo?.es)!, en: withSeo(a.en, seo?.en)!, fr: withSeo(a.fr ?? FR_POSTS[a.slug], seo?.fr) }
+})
+
+const toLocale = (l: Lang, locale: Locale) => ({
   title: l.title,
   excerpt: l.excerpt,
   focusKeyword: l.keyword,
-  content: richText(l.body),
+  content: richText(l.body, locale),
+  ...(l.seoTitle ? { meta: { title: l.seoTitle, description: l.seoDescription } } : {}),
   keyTakeaways: l.takeaways.map((text) => ({ text })),
   faq: l.faq.map(([question, answer]) => ({ question, answer })),
 })
@@ -936,7 +949,7 @@ export async function ensureStarterPosts(payload: Payload): Promise<void> {
       user,
       overrideAccess: true,
       data: {
-        ...toLocale(a.es),
+        ...toLocale(a.es, 'es'),
         slug: a.slug,
         _status: 'published',
         publishedAt: a.date,
@@ -953,7 +966,7 @@ export async function ensureStarterPosts(payload: Payload): Promise<void> {
       draft: false,
       user,
       overrideAccess: true,
-      data: { ...toLocale(a.en), _status: 'published' } as any,
+      data: { ...toLocale(a.en, 'en'), _status: 'published' } as any,
     })
     if (a.fr)
       await payload.update({
@@ -963,7 +976,7 @@ export async function ensureStarterPosts(payload: Payload): Promise<void> {
         draft: false,
         user,
         overrideAccess: true,
-        data: { ...toLocale(a.fr), _status: 'published' } as any,
+        data: { ...toLocale(a.fr, 'fr'), _status: 'published' } as any,
       })
     created++
   }
@@ -1057,11 +1070,45 @@ export async function ensureFrenchPosts(payload: Payload): Promise<void> {
       draft: false,
       user,
       overrideAccess: true,
-      data: { ...toLocale(a.fr), ...(post._status === 'published' ? { _status: 'published' } : {}) } as any,
+      data: { ...toLocale(a.fr, 'fr'), ...(post._status === 'published' ? { _status: 'published' } : {}) } as any,
     } as any)
     const media = typeof post.heroImage === 'object' ? post.heroImage?.id : post.heroImage
     if (media) await payload.update({ collection: 'media', id: media, locale: 'fr', data: { alt: a.fr.title } as any, overrideAccess: true })
     added++
   }
   if (added) payload.logger.info(`Seed: added French to ${added} article(s)`)
+}
+
+/**
+ * Search titles and descriptions (the SEO tab) for every starter article and language. Written only
+ * where the article's own SEO title is still empty, so titles set in the admin are kept.
+ */
+export async function ensureSeoMeta(payload: Payload): Promise<void> {
+  const owner = await payload.find({ collection: 'users', where: { roles: { contains: 'owner' } }, limit: 1, depth: 0 })
+  const user: any = owner.docs[0]
+  if (!user) return
+  if (!user.collection) user.collection = 'users'
+  let n = 0
+  for (const a of ARTICLES) {
+    const found = await payload.find({ collection: 'posts', where: { slug: { equals: a.slug } }, limit: 1, depth: 0, draft: true } as any)
+    const post: any = found.docs[0]
+    if (!post) continue
+    for (const locale of ['es', 'en', 'fr'] as const) {
+      const l = a[locale]
+      if (!l?.seoTitle) continue
+      const cur: any = await payload.findByID({ collection: 'posts', id: post.id, locale, fallbackLocale: false, depth: 0, draft: true } as any).catch(() => null)
+      if (!cur?.title || cur.meta?.title) continue
+      await payload.update({
+        collection: 'posts',
+        id: post.id,
+        locale,
+        draft: false,
+        user,
+        overrideAccess: true,
+        data: { meta: { ...(cur.meta ?? {}), title: l.seoTitle, description: l.seoDescription }, ...(cur._status === 'published' ? { _status: 'published' } : {}) } as any,
+      } as any)
+      n++
+    }
+  }
+  if (n) payload.logger.info(`Seed: search titles and descriptions set on ${n} article version(s)`)
 }
