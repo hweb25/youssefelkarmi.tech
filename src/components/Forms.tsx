@@ -84,6 +84,12 @@ export function LeadMagnetForm({ locale, d, slug }: { locale: Locale; d: Dict; s
 
 export function ContactForm({ locale, d, turnstileSiteKey }: { locale: Locale; d: Dict; turnstileSiteKey?: string }) {
   const [state, action, pending] = useActionState(contactAction, null)
+  // A product link from the shop (?product=…) starts the message with a price request.
+  const prefill = (el: HTMLTextAreaElement | null) => {
+    if (!el || el.value) return
+    const product = new URLSearchParams(window.location.search).get('product')
+    if (product) el.value = { es: `Hola, me interesa: ${product}. ¿Me das el precio?`, en: `Hi, I'm interested in: ${product}. Could you send me the price?`, fr: `Bonjour, je suis intéressé par : ${product}. Pouvez-vous m'indiquer le prix ?` }[locale]
+  }
   if (state?.ok) return <p className="form-msg form-msg--big" role="status">{d.sent}</p>
   return (
     <form action={action} className="contact-form">
@@ -118,7 +124,7 @@ export function ContactForm({ locale, d, turnstileSiteKey }: { locale: Locale; d
       </div>
       <label>
         <span>{d.message}</span>
-        <textarea name="message" required minLength={10} maxLength={5000} rows={6} />
+        <textarea name="message" required minLength={10} maxLength={5000} rows={6} ref={prefill} />
       </label>
       {turnstileSiteKey ? <div className="cf-turnstile" data-sitekey={turnstileSiteKey} /> : null}
       <PrivacyNote locale={locale} />
