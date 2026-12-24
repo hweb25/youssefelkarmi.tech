@@ -51,6 +51,11 @@
 .wf__led { fill: #fff; animation: wf-led 2.4s ease-in-out infinite; animation-delay: calc(var(--d, 0) * 0.3s); }
 @keyframes wf-led { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
 .wf__label { fill: #fff; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.wf__label--sm { font-size: 13px; font-weight: 600; fill: #e6e6e6; }
+.wf__group {
+  fill: #8f8f8f; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+}
 .wf__label--lg { font-size: 18px; letter-spacing: -0.02em; }
 .wf__sub {
   fill: #8f8f8f; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;

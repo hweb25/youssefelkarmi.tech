@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Scroll motion: CSS only (scroll-driven animations), black / white / grey.
+   Where a browser lacks animation-timeline, or the visitor prefers reduced motion,
+   everything simply stays visible and still. Keyframes use the individual
+   `translate` / `scale` properties so hover transforms on cards keep working.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    /* Thin reading-progress line across the top of the page. */
+    body::after {
+      content: ''; position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 1000; pointer-events: none;
+      background: linear-gradient(90deg, #6b6b6b, #ffffff);
+      transform-origin: 0 50%; scale: 0 1;
+      animation: mo-progress linear both; animation-timeline: scroll(root);
+    }
+    @keyframes mo-progress { to { scale: 1 1; } }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Section titles: rise out of a soft blur. */
+    main h2:not(.reveal *):not(.wf *) {
+      animation: mo-title linear both; animation-timeline: view(); animation-range: entry 0% entry 70%;
+    }
+    @keyframes mo-title {
+      from { opacity: 0; translate: 0 26px; filter: blur(8px); }
+      to { opacity: 1; translate: 0 0; filter: blur(0); }
+    }
+
+    /* Leads and kickers follow the title a beat later. */
+    main :is(.lead, .kicker, .wf__lead, .wf__kicker):not(.reveal *) {
+      animation: mo-fade linear both; animation-timeline: view(); animation-range: entry 10% entry 80%;
+    }
+    @keyframes mo-fade { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+
+    /* Cards and list items: lift in, one after another. */
+    main :is(.grid, .svc-grid, .pillars, .values, .topics, .projects__list, .lp__steps, .intro__grid, .faq, .contact-grid) > :not(.reveal *) {
+      animation: mo-card linear both; animation-timeline: view(); animation-range: entry 0% entry 60%;
+    }
+    main :is(.grid, .svc-grid, .pillars, .values, .topics, .projects__list, .lp__steps, .faq) > :nth-child(3n + 2) { animation-range: entry 6% entry 68%; }
+    main :is(.grid, .svc-grid, .pillars, .values, .topics, .projects__list, .lp__steps, .faq) > :nth-child(3n + 3) { animation-range: entry 12% entry 76%; }
+    @keyframes mo-card {
+      from { opacity: 0; translate: 0 44px; scale: 0.96; }
+      to { opacity: 1; translate: 0 0; scale: 1; }
+    }
+
+    /* Images: a subtle parallax inside their frames. */
+    main :is(.card__media, .about-teaser__frame) img {
+      scale: 1.12;
+      animation: mo-parallax linear both; animation-timeline: view(); animation-range: cover 0% cover 100%;
+    }
+    @keyframes mo-parallax { from { translate: 0 -5%; } to { translate: 0 5%; } }
+
+    /* The dark diagram section opens up as it arrives. */
+    main .wf__stage {
+      animation: mo-stage linear both; animation-timeline: view(); animation-range: entry 0% cover 35%;
+    }
+    @keyframes mo-stage {
+      from { opacity: 0.2; scale: 0.94; }
+      to { opacity: 1; scale: 1; }
+    }
+  }
+}

@@ -9,7 +9,8 @@ type Copy = {
   title: string
   lead: string
   touch: [string, string, string, string]
-  seo: string
+  mkt: string
+  sources: string[]
   pay: string
   store: string
   chips: [string, string, string]
@@ -25,7 +26,8 @@ const COPY: Record<Locale, Copy> = {
     title: 'Un e-commerce con IA, de punta a punta',
     lead: 'Cada canal, cada pedido y cada cliente, conectados.',
     touch: ['Web', 'App', 'Tienda', 'WhatsApp'],
-    seo: 'SEO · GEO',
+    mkt: 'Marketing',
+    sources: ['SEO', 'GEO', 'Redes sociales', 'Email', 'Puerta a puerta', 'Chat con IA', 'Call center'],
     pay: 'Pagos',
     store: 'Tienda en línea',
     chips: ['Catálogo', 'Carrito', 'Checkout'],
@@ -39,7 +41,8 @@ const COPY: Record<Locale, Copy> = {
     title: 'AI-powered e-commerce, end to end',
     lead: 'Every channel, every order and every customer, connected.',
     touch: ['Web', 'App', 'Store', 'WhatsApp'],
-    seo: 'SEO · GEO',
+    mkt: 'Marketing',
+    sources: ['SEO', 'GEO', 'Social media', 'Email', 'Door to door', 'AI chat', 'Call center'],
     pay: 'Payments',
     store: 'Online store',
     chips: ['Catalog', 'Cart', 'Checkout'],
@@ -53,7 +56,8 @@ const COPY: Record<Locale, Copy> = {
     title: 'Un e-commerce propulsé par l’IA, de bout en bout',
     lead: 'Chaque canal, chaque commande et chaque client, connectés.',
     touch: ['Web', 'App', 'Magasin', 'WhatsApp'],
-    seo: 'SEO · GEO',
+    mkt: 'Marketing',
+    sources: ['SEO', 'GEO', 'Réseaux sociaux', 'E-mail', 'Porte-à-porte', 'Chat IA', 'Centre d’appels'],
     pay: 'Paiements',
     store: 'Boutique en ligne',
     chips: ['Catalogue', 'Panier', 'Paiement'],
@@ -64,7 +68,7 @@ const COPY: Record<Locale, Copy> = {
   },
 }
 
-type Pill = { x: number; y: number; w: number; h: number; label: string; sub?: string; d: number }
+type Pill = { x: number; y: number; w: number; h: number; label: string; sub?: string; d: number; sm?: boolean }
 type Flow = { id: string; d: string; n: number; dur: number; back?: boolean; delay?: number; loop?: boolean }
 type Layout = {
   key: 'd' | 'm'
@@ -76,6 +80,7 @@ type Layout = {
   orb: { x: number; y: number; r: number }
   flows: Flow[]
   loopLabel: { x: number; y: number }
+  group: { x: number; y: number }
 }
 
 /** Desktop: touchpoints on top, the store in the middle, the AI core under it and the systems below. */
@@ -89,16 +94,15 @@ function desktop(c: Copy): Layout {
     h: 680,
     pills: [
       ...c.touch.map((label, i) => ({ x: tx[i], y: 64, w: 132, h: 46, label, d: i })),
-      { x: 150, y: 250, w: 150, h: 50, label: c.seo, d: 4 },
+      ...c.sources.map((label, i) => ({ x: 118, y: 124 + i * 50, w: 164, h: 36, label, d: 1 + i * 0.5, sm: true })),
       { x: 1050, y: 250, w: 150, h: 50, label: c.pay, d: 5 },
     ],
     systems: c.systems.map(([label, sub], i) => ({ x: sx[i], y: 586, w: 180, h: 74, label, sub, d: 8 + i })),
     store: { x: 400, y: 192, w: 400, h: 116, chipsY: 272, chipX: [486, 600, 714], chipW: 100 },
     orb: { x: 600, y: 410, r: 46 },
     flows: [
-      { id: 'seo', d: 'M150 225 V100 Q150 64 186 64 H264', n: 2, dur: 3.2 },
+      ...c.sources.map((_, i) => { const y = 124 + i * 50, e = 214 + i * 12; return { id: `m${i}`, d: `M200 ${y} C300 ${y} 320 ${e} 400 ${e}`, n: 1, dur: 2.4, delay: i * 0.35 } }),
       ...tx.map((x, i) => ({ id: `t${i}`, d: `M${x} 87 C${x} 150 ${entry[i]} 140 ${entry[i]} 192`, n: 1, dur: 2.2, delay: i * 0.45 })),
-      { id: 'seo2', d: 'M225 250 H400', n: 1, dur: 1.8, delay: 0.6 },
       { id: 'pay', d: 'M800 243 H975', n: 1, dur: 1.8 },
       { id: 'pay2', d: 'M800 257 H975', n: 1, dur: 1.8, back: true, delay: 0.9 },
       { id: 'core', d: 'M600 308 V364', n: 2, dur: 1.4 },
@@ -106,38 +110,43 @@ function desktop(c: Copy): Layout {
       { id: 'loop', d: 'M1050 586 H1112 Q1148 586 1148 550 V100 Q1148 64 1112 64 H936', n: 3, dur: 6, loop: true },
     ],
     loopLabel: { x: 600, y: 662 },
+    group: { x: 118, y: 88 },
   }
 }
 
 /** Mobile: the same system, stacked vertically so labels stay readable. */
 function mobile(c: Copy): Layout {
   const col = [108, 292]
+  const D = 128 // room for the marketing sources on top
+  // By source index: SEO, GEO and email (short) share the first row; the longer labels get wide chips.
+  const src: [number, number, number][] = [[70, 60, 112], [200, 60, 112], [108, 104, 168], [330, 60, 112], [292, 104, 168], [108, 148, 168], [292, 148, 168]]
   return {
     key: 'm',
     w: 400,
-    h: 860,
+    h: 860 + D - 40,
     pills: [
-      { x: 200, y: 40, w: 150, h: 46, label: c.seo, d: 0 },
-      ...c.touch.map((label, i) => ({ x: col[i % 2], y: i < 2 ? 130 : 186, w: 150, h: 42, label, d: 1 + i })),
-      { x: 300, y: 470, w: 130, h: 44, label: c.pay, d: 6 },
+      ...c.sources.map((label, i) => ({ x: src[i][0], y: src[i][1], w: src[i][2], h: 32, label, d: i * 0.4, sm: true })),
+      ...c.touch.map((label, i) => ({ x: col[i % 2], y: (i < 2 ? 130 : 186) + D - 40, w: 150, h: 42, label, d: 3 + i })),
+      { x: 300, y: 470 + D - 40, w: 130, h: 44, label: c.pay, d: 6 },
     ],
-    systems: c.systems.map(([label, sub], i) => ({ x: col[i % 2], y: i < 2 ? 640 : 726, w: 164, h: 68, label, sub, d: 8 + i })),
-    store: { x: 30, y: 250, w: 340, h: 116, chipsY: 330, chipX: [96, 200, 304], chipW: 92 },
-    orb: { x: 120, y: 470, r: 42 },
+    systems: c.systems.map(([label, sub], i) => ({ x: col[i % 2], y: (i < 2 ? 640 : 726) + D - 40, w: 164, h: 68, label, sub, d: 8 + i })),
+    store: { x: 30, y: 250 + D - 40, w: 340, h: 116, chipsY: 330 + D - 40, chipX: [96, 200, 304], chipW: 92 },
+    orb: { x: 120, y: 470 + D - 40, r: 42 },
     flows: [
-      { id: 'seo', d: 'M200 63 C200 92 108 84 108 109', n: 1, dur: 1.6 },
-      { id: 'seo1', d: 'M200 63 C200 92 292 84 292 109', n: 1, dur: 1.6, delay: 0.8 },
-      { id: 't0', d: 'M108 207 V250', n: 1, dur: 1.4, delay: 0.2 },
-      { id: 't1', d: 'M292 207 V250', n: 1, dur: 1.4, delay: 0.7 },
-      { id: 'core', d: 'M120 366 V428', n: 2, dur: 1.4 },
-      { id: 'pay', d: 'M300 366 V448', n: 1, dur: 1.6, delay: 0.4 },
-      { id: 's0', d: 'M120 512 C120 560 108 560 108 606', n: 1, dur: 1.8 },
-      { id: 's1', d: 'M120 512 C120 570 292 560 292 606', n: 1, dur: 2, delay: 0.5 },
-      { id: 's2', d: 'M108 674 V692', n: 1, dur: 1, delay: 0.9 },
-      { id: 's3', d: 'M292 674 V692', n: 1, dur: 1, delay: 1.3 },
-      { id: 'loop', d: 'M374 726 H384 Q392 726 392 718 V138 Q392 130 384 130 H367', n: 3, dur: 6, loop: true },
+      { id: 'm0', d: `M108 164 V${109 + D - 40}`, n: 1, dur: 1.6 },
+      { id: 'm1', d: `M292 164 V${109 + D - 40}`, n: 1, dur: 1.6, delay: 0.8 },
+      { id: 't0', d: `M108 ${207 + D - 40} V${250 + D - 40}`, n: 1, dur: 1.4, delay: 0.2 },
+      { id: 't1', d: `M292 ${207 + D - 40} V${250 + D - 40}`, n: 1, dur: 1.4, delay: 0.7 },
+      { id: 'core', d: `M120 ${366 + D - 40} V${428 + D - 40}`, n: 2, dur: 1.4 },
+      { id: 'pay', d: `M300 ${366 + D - 40} V${448 + D - 40}`, n: 1, dur: 1.6, delay: 0.4 },
+      { id: 's0', d: `M120 ${512 + D - 40} C120 ${560 + D - 40} 108 ${560 + D - 40} 108 ${606 + D - 40}`, n: 1, dur: 1.8 },
+      { id: 's1', d: `M120 ${512 + D - 40} C120 ${570 + D - 40} 292 ${560 + D - 40} 292 ${606 + D - 40}`, n: 1, dur: 2, delay: 0.5 },
+      { id: 's2', d: `M108 ${674 + D - 40} V${692 + D - 40}`, n: 1, dur: 1, delay: 0.9 },
+      { id: 's3', d: `M292 ${674 + D - 40} V${692 + D - 40}`, n: 1, dur: 1, delay: 1.3 },
+      { id: 'loop', d: `M374 ${726 + D - 40} H384 Q392 ${726 + D - 40} 392 ${718 + D - 40} V${138 + D - 40} Q392 ${130 + D - 40} 384 ${130 + D - 40} H367`, n: 3, dur: 6, loop: true },
     ],
-    loopLabel: { x: 200, y: 830 },
+    loopLabel: { x: 200, y: 830 + D - 40 },
+    group: { x: 200, y: 30 },
   }
 }
 
@@ -201,8 +210,8 @@ function Diagram({ l, c }: { l: Layout; c: Copy }) {
       {l.pills.map((n) => (
         <g key={n.label} className="wf__node" style={{ ['--d' as string]: n.d }}>
           <rect x={n.x - n.w / 2} y={n.y - n.h / 2} width={n.w} height={n.h} rx={n.h / 2} className="wf__pill" />
-          <circle cx={n.x - n.w / 2 + 20} cy={n.y} r="3.5" className="wf__led" />
-          <text x={n.x + 8} y={n.y + 5} textAnchor="middle" className="wf__label">
+          <circle cx={n.x - n.w / 2 + (n.sm ? 15 : 20)} cy={n.y} r={n.sm ? 2.8 : 3.5} className="wf__led" />
+          <text x={n.x + (n.sm ? 6 : 8)} y={n.y + (n.sm ? 4.5 : 5)} textAnchor="middle" className={`wf__label${n.sm ? ' wf__label--sm' : ''}`}>
             {n.label}
           </text>
         </g>
@@ -261,6 +270,10 @@ function Diagram({ l, c }: { l: Layout; c: Copy }) {
           </text>
         </g>
       ))}
+
+      <text x={l.group.x} y={l.group.y} textAnchor="middle" className="wf__group">
+        {c.mkt}
+      </text>
 
       <text x={l.loopLabel.x} y={l.loopLabel.y} textAnchor="middle" className="wf__loop">
         ↺ {c.loop}

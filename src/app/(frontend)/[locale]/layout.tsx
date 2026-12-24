@@ -15,6 +15,7 @@ import { graph, personSchema, websiteSchema } from '@/lib/jsonld'
 import '../styles.css'
 import '../portrait.css'
 import '../uber.css'
+import '../motion.css'
 
 // One variable family for everything: fewer bytes, one preload.
 const body = Manrope({ subsets: ['latin'], variable: '--font-body', display: 'optional' })
