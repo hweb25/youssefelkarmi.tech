@@ -927,6 +927,28 @@ const toLocale = (l: Lang, locale: Locale) => ({
   faq: l.faq.map(([question, answer]) => ({ question, answer })),
 })
 
+/** Categories added after the first seed (the initial seed only creates the five pillars). */
+const EXTRA_CATEGORIES = [
+  {
+    slug: 'experiencia-profesional',
+    order: 5,
+    es: { title: 'Experiencia profesional', description: 'Historias en primera persona de mis roles en e-commerce, producto y CRM: qué construimos y qué aprendí.' },
+    en: { title: 'Career stories', description: 'First-person stories from my roles in e-commerce, product and CRM: what we built and what I learned.' },
+    fr: { title: 'Expérience professionnelle', description: 'Récits à la première personne de mes rôles en e-commerce, produit et CRM : ce que nous avons construit et ce que j’ai appris.' },
+  },
+]
+
+export async function ensureExtraCategories(payload: Payload): Promise<void> {
+  for (const c of EXTRA_CATEGORIES) {
+    const found = await payload.count({ collection: 'categories', where: { slug: { equals: c.slug } } })
+    if (found.totalDocs > 0) continue
+    const doc = await payload.create({ collection: 'categories', locale: 'es', data: { ...c.es, slug: c.slug, order: c.order } as any })
+    await payload.update({ collection: 'categories', id: doc.id, locale: 'en', data: c.en as any })
+    await payload.update({ collection: 'categories', id: doc.id, locale: 'fr', data: c.fr as any })
+    payload.logger.info(`Seed: category ${c.slug} created`)
+  }
+}
+
 export async function ensureStarterPosts(payload: Payload): Promise<void> {
   const cats = await payload.find({ collection: 'categories', limit: 50, depth: 0, pagination: false })
   const catId = new Map(cats.docs.map((c: any) => [c.slug, c.id]))

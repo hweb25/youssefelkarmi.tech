@@ -3,6 +3,7 @@ import { AI } from './ai'
 import { CLIENTES } from './clientes'
 import { CRM } from './crm'
 import { ECOM } from './ecommerce'
+import { EXPERIENCIA } from './experiencia'
 import { IA27 } from './ia2027'
 import { PLAN } from './plan2027'
 import { PM } from './pm'
@@ -15,4 +16,5 @@ import { VENTAS } from './ventas'
 export const BATCH_2026_12: Article[] = [
   ...CRM, ...AI, ...SEO, ...ECOM, ...PM,
   ...PLAN, ...VENTAS, ...CLIENTES, ...IA27, ...SEO27, ...PRODUCTO,
+  ...EXPERIENCIA,
 ]

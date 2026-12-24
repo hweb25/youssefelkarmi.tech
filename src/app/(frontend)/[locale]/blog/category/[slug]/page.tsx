@@ -34,6 +34,7 @@ const CATEGORY_ART: Record<string, ArtKind> = {
   'crm-lealtad': 'ecommerce',
   'seo-geo': 'seo',
   'ia-para-negocios': 'web',
+  'experiencia-profesional': 'product',
 }
 
 /** Category = pillar hub that links to every cluster post in the topic. */

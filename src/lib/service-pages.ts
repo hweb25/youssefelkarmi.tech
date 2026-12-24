@@ -1013,6 +1013,7 @@ const SERVICE_BY_CATEGORY: Record<string, string> = {
   'crm-lealtad': 'ecommerce-y-crm',
   'seo-geo': 'seo-y-geo',
   'ia-para-negocios': 'web-y-software',
+  'experiencia-profesional': 'ecommerce-y-crm',
 }
 export const serviceForCategory = (slug?: string | null) =>
   slug ? SERVICE_PAGES.find((p) => p.cmsSlug === SERVICE_BY_CATEGORY[slug]) : undefined
