@@ -113,6 +113,8 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 .art--photo .portrait__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
 @media (max-width: 900px) {
   .page-head--art .art--photo .portrait__img { aspect-ratio: 16 / 9; border-radius: 14px; }
+  /* The photo banner sizes itself; the 4:5 portrait box left a tall empty gap under it */
+  .page-head--art .art { aspect-ratio: auto; height: auto; }
 }
 
 /* Tighter rhythm under page heads: no stacked gaps (head margin + section padding + heading margin) */
