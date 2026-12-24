@@ -16,6 +16,85 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
     const id = slugify(textOf(node))
     return <Tag id={id || undefined}>{nodesToJSX({ nodes: node.children })}</Tag>
   },
+  blocks: {
+    figure: ({ node }: any) => {
+      const f = node.fields
+      return (
+        <figure className="rx-figure">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={f.src} alt={f.alt ?? ''} loading="lazy" decoding="async" width={1200} height={675} />
+          {f.caption ? <figcaption>{f.caption}</figcaption> : null}
+        </figure>
+      )
+    },
+    table: ({ node }: any) => {
+      const f = node.fields
+      const head: string[] = Array.isArray(f.head) ? f.head : []
+      const rows: string[][] = Array.isArray(f.rows) ? f.rows : []
+      return (
+        <figure className="rx-table">
+          {f.caption ? <figcaption>{f.caption}</figcaption> : null}
+          <div className="rx-table__scroll">
+            <table>
+              <thead>
+                <tr>
+                  {head.map((h, i) => (
+                    <th key={i} scope="col">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r, i) => (
+                  <tr key={i}>
+                    {r.map((c, j) =>
+                      j === 0 ? (
+                        <th key={j} scope="row">
+                          {c}
+                        </th>
+                      ) : (
+                        <td key={j} className={c === '✓' ? 'yes' : c === '✗' ? 'no' : undefined}>
+                          {c}
+                        </td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </figure>
+      )
+    },
+    callout: ({ node }: any) => {
+      const f = node.fields
+      return (
+        <aside className={`rx-callout rx-callout--${f.tone ?? 'tip'}`}>
+          <span className="rx-callout__icon" aria-hidden="true">
+            {f.tone === 'warning' ? '!' : f.tone === 'example' ? '→' : '✦'}
+          </span>
+          <div>
+            {f.title ? <p className="rx-callout__title">{f.title}</p> : null}
+            <p>{f.text}</p>
+          </div>
+        </aside>
+      )
+    },
+    stats: ({ node }: any) => {
+      const items: { value: string; label: string }[] = Array.isArray(node.fields.items) ? node.fields.items : []
+      return (
+        <div className="rx-stats">
+          {items.map((it, i) => (
+            <div key={i}>
+              <strong>{it.value}</strong>
+              <span>{it.label}</span>
+            </div>
+          ))}
+        </div>
+      )
+    },
+  },
 })
 
 export function Rich({ data, className = 'prose' }: { data: unknown; className?: string }) {

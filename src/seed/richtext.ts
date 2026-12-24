@@ -19,12 +19,20 @@ function resolve(target: string, locale: Locale): string {
   return target.startsWith('/') ? href(locale, target) : target
 }
 
-/** Text with inline "[label](target)" links. */
+/** Plain text with "**bold**" spans. */
+function styled(t: string) {
+  return t
+    .split(/(\*\*[^*]+\*\*)/)
+    .filter(Boolean)
+    .map((part) => (part.startsWith('**') && part.endsWith('**') ? { ...text(part.slice(2, -2)), format: 1 } : text(part)))
+}
+
+/** Text with inline "[label](target)" links and "**bold**". */
 function inline(line: string, locale: Locale) {
   const out: any[] = []
   let last = 0
   for (const m of line.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
-    if (m.index! > last) out.push(text(line.slice(last, m.index)))
+    if (m.index! > last) out.push(...styled(line.slice(last, m.index)))
     out.push({
       type: 'link',
       version: 3,
@@ -36,28 +44,85 @@ function inline(line: string, locale: Locale) {
     })
     last = m.index! + m[0].length
   }
-  if (last < line.length) out.push(text(line.slice(last)))
+  if (last < line.length) out.push(...styled(line.slice(last)))
   return out
 }
 
 const base = { format: '', indent: 0, version: 1, direction: 'ltr' as const }
 
+let blockN = 0
+const block = (fields: Record<string, unknown>) => ({
+  type: 'block',
+  version: 2,
+  format: '',
+  fields: { id: `b${(++blockN).toString(36)}${Math.random().toString(36).slice(2, 8)}`, blockName: '', ...fields },
+})
+const cells = (line: string) =>
+  line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((c) => c.trim())
+
+/**
+ * Line syntax:
+ * "## " H2 · "### " H3 · "- " bullet · "**x**" bold · "[label](target)" link
+ * "![alt](/blog/x.jpg \"caption\")" image · "| a | b |" table rows (first row = header, "|---|" ignored; "Table: caption" line before it)
+ * "> text" tip · ">e text" example · ">! text" warning (an optional "**Title**" opens the text)
+ * "%% value | label" key figure (consecutive lines form one row)
+ */
 function blocks(lines: string[], locale: Locale) {
   const out: any[] = []
+  let caption = ''
   for (const line of lines) {
-    if (line.startsWith('## ')) out.push({ ...base, type: 'heading', tag: 'h2', children: inline(line.slice(3), locale) })
+    const prev = out[out.length - 1]
+    const img = line.match(/^!\[([^\]]*)\]\((\S+)(?:\s+"([^"]*)")?\)$/)
+    if (img) {
+      out.push(block({ blockType: 'figure', src: img[2], alt: img[1], caption: img[3] ?? '' }))
+    } else if (line.startsWith('Table: ') || line.startsWith('Tabla: ') || line.startsWith('Tableau : ')) {
+      caption = line.slice(line.indexOf(':') + 1).trim()
+      if (prev?.type === 'block') prev.fields.open = false
+    } else if (line.trim().startsWith('|')) {
+      const row = cells(line)
+      if (row.every((c) => /^:?-{2,}:?$/.test(c))) continue
+      if (prev?.type === 'block' && prev.fields.blockType === 'table' && prev.fields.open) prev.fields.rows.push(row)
+      else {
+        out.push(block({ blockType: 'table', caption, head: row, rows: [], open: true }))
+        caption = ''
+      }
+    } else if (/^>[e!]?\s/.test(line)) {
+      const tone = line[1] === '!' ? 'warning' : line[1] === 'e' ? 'example' : 'tip'
+      let body = line.replace(/^>[e!]?\s+/, '')
+      let title = ''
+      const t = body.match(/^\*\*([^*]+)\*\*\s*/)
+      if (t) {
+        title = t[1].replace(/[:.]$/, '')
+        body = body.slice(t[0].length)
+        body = body.charAt(0).toUpperCase() + body.slice(1)
+      }
+      out.push(block({ blockType: 'callout', tone, title, text: body }))
+    } else if (line.startsWith('%% ')) {
+      const [value, label] = line.slice(3).split('|').map((x) => x.trim())
+      if (prev?.type === 'block' && prev.fields.blockType === 'stats') prev.fields.items.push({ value, label })
+      else out.push(block({ blockType: 'stats', items: [{ value, label }] }))
+    } else if (line.startsWith('## ')) out.push({ ...base, type: 'heading', tag: 'h2', children: inline(line.slice(3), locale) })
     else if (line.startsWith('### ')) out.push({ ...base, type: 'heading', tag: 'h3', children: inline(line.slice(4), locale) })
     else if (line.startsWith('- ')) {
       const item = { ...base, type: 'listitem', value: 1, children: inline(line.slice(2), locale) }
-      const prev = out[out.length - 1]
       if (prev?.type === 'list') {
         item.value = prev.children.length + 1
         prev.children.push(item)
       } else out.push({ ...base, type: 'list', listType: 'bullet', start: 1, tag: 'ul', children: [item] })
     } else out.push({ ...base, type: 'paragraph', textFormat: 0, children: inline(line, locale) })
   }
+  for (const n of out) if (n.type === 'block') delete n.fields.open
   return out
 }
+
+/** True when a stored body already uses blocks (images, tables, callouts…). */
+export const hasBlocks = (content: unknown): boolean =>
+  Array.isArray((content as any)?.root?.children) && (content as any).root.children.some((n: any) => n?.type === 'block')
 
 export const richText = (lines: string[], locale: Locale = 'es') => ({
   root: { type: 'root', format: '', indent: 0, version: 1, direction: 'ltr' as const, children: blocks(lines, locale) },

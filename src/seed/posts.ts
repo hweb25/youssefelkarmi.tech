@@ -5,7 +5,8 @@ import { BATCH_2026_12 } from './posts-2026-12'
 import { NEW_ARTICLES } from './posts-new'
 import { SEO_META } from './posts-seo'
 import { FR_POSTS } from './posts.fr'
-import { richText } from './richtext'
+import { RICH_BODIES } from './rich'
+import { hasBlocks, richText } from './richtext'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -914,7 +915,14 @@ const withSeo = (l: Lang | undefined, seo?: [string, string]): Lang | undefined 
 
 export const ARTICLES: Article[] = [...BASE_ARTICLES, ...NEW_ARTICLES, ...BATCH_2026_12].map((a) => {
   const seo = SEO_META[a.slug]
-  return { ...a, es: withSeo(a.es, seo?.es)!, en: withSeo(a.en, seo?.en)!, fr: withSeo(a.fr ?? FR_POSTS[a.slug], seo?.fr) }
+  const rich = RICH_BODIES[a.slug]
+  const fr = a.fr ?? FR_POSTS[a.slug]
+  return {
+    ...a,
+    es: withSeo(rich ? { ...a.es, body: rich.es } : a.es, seo?.es)!,
+    en: withSeo(rich ? { ...a.en, body: rich.en } : a.en, seo?.en)!,
+    fr: withSeo(rich && fr ? { ...fr, body: rich.fr } : fr, seo?.fr),
+  }
 })
 
 const toLocale = (l: Lang, locale: Locale) => ({
@@ -1133,4 +1141,38 @@ export async function ensureSeoMeta(payload: Payload): Promise<void> {
     }
   }
   if (n) payload.logger.info(`Seed: search titles and descriptions set on ${n} article version(s)`)
+}
+
+/**
+ * Upgrades posts that are still on their short starter body to the long rich body
+ * (images, tables, callouts). A post whose body already holds blocks is left alone,
+ * so later edits made in the admin are kept.
+ */
+export async function ensureRichPosts(payload: Payload): Promise<void> {
+  const owner = await payload.find({ collection: 'users', where: { roles: { contains: 'owner' } }, limit: 1, depth: 0 })
+  const user: any = owner.docs[0]
+  if (!user) return
+  if (!user.collection) user.collection = 'users'
+  let n = 0
+  for (const a of ARTICLES) {
+    if (!RICH_BODIES[a.slug]) continue
+    const found = await payload.find({ collection: 'posts', where: { slug: { equals: a.slug } }, limit: 1, depth: 0, locale: 'es' })
+    const post: any = found.docs[0]
+    if (!post) continue
+    for (const [locale, l] of [['es', a.es], ['en', a.en], ['fr', a.fr]] as const) {
+      if (!l) continue
+      const cur: any = locale === 'es' ? post : await payload.findByID({ collection: 'posts', id: post.id, locale, depth: 0 })
+      if (hasBlocks(cur?.content)) continue
+      await payload.update({
+        collection: 'posts',
+        id: post.id,
+        locale,
+        user,
+        overrideAccess: true,
+        data: { content: richText(l.body, locale), ...(post._status === 'published' ? { _status: 'published' } : {}) } as any,
+      })
+      n++
+    }
+  }
+  if (n) payload.logger.info(`Seed: ${n} article version(s) upgraded to rich bodies`)
 }

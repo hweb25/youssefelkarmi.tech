@@ -2,12 +2,13 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { resendAdapter } from '@payloadcms/email-resend'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { BlocksFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { RICH_BLOCKS } from './blocks/rich'
 import { isStaff } from './access'
 import { Leads, LeadMagnets, Subscribers } from './collections/Audience'
 import { Media } from './collections/Media'
@@ -62,7 +63,7 @@ export default buildConfig({
     Users,
   ],
   globals: [SiteSettings, Navigation, HomePage, AboutPage],
-  editor: lexicalEditor(),
+  editor: lexicalEditor({ features: ({ defaultFeatures }) => [...defaultFeatures, BlocksFeature({ blocks: RICH_BLOCKS })] }),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
