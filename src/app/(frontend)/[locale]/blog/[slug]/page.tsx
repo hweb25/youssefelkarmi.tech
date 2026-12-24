@@ -70,24 +70,25 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article>
-      <header className="wrap narrow article-head" style={{ maxWidth: 1000 }}>
-        <Breadcrumbs items={crumbs} />
-        <h1>{post.title}</h1>
-        <p className="meta">
-          {cat ? `${cat.title} · ` : ''}
-          {settings.personName} · {d.published} {formatDate(post.publishedAt, locale)}
-          {post.updatedAt && post.publishedAt && post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10)
-            ? ` · ${d.updated} ${formatDate(post.updatedAt, locale)}`
-            : ''}
-          {post.readingTime ? ` · ${post.readingTime} ${d.minRead}` : ''}
-        </p>
+      <header className={`article-cover${mediaOf(post.heroImage) ? ' article-cover--img' : ''}`}>
+        {mediaOf(post.heroImage) ? (
+          <div className="article-cover__bg" aria-hidden="true">
+            <Img media={post.heroImage} size="wide" priority sizes="100vw" />
+          </div>
+        ) : null}
+        <div className="wrap narrow article-cover__inner" style={{ maxWidth: 1000 }}>
+          <Breadcrumbs items={crumbs} />
+          <h1>{post.title}</h1>
+          <p className="meta">
+            {cat ? `${cat.title} · ` : ''}
+            {settings.personName} · {d.published} {formatDate(post.publishedAt, locale)}
+            {post.updatedAt && post.publishedAt && post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10)
+              ? ` · ${d.updated} ${formatDate(post.updatedAt, locale)}`
+              : ''}
+            {post.readingTime ? ` · ${post.readingTime} ${d.minRead}` : ''}
+          </p>
+        </div>
       </header>
-
-      {mediaOf(post.heroImage) ? (
-        <figure className="article-hero">
-          <Img media={post.heroImage} size="wide" priority sizes="(max-width: 1100px) 100vw, 1040px" />
-        </figure>
-      ) : null}
 
       <div className="wrap article-layout">
         <div>

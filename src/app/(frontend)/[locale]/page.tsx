@@ -249,7 +249,7 @@ export default async function Home({ params }: Props) {
         </div>
       </section>
 
-      <div className="wrap" style={{ paddingBottom: 'clamp(40px, 6vw, 72px)' }}>
+      <div className="wrap home-stats">
         <ul className="lp__modes">
           {h.stats.map((st) => (
             <li key={st.label}>

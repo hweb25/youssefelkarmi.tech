@@ -140,3 +140,45 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 .form-note { flex-basis: 100%; margin: 4px 0 0; font-size: 0.82rem; color: var(--ink-soft); }
 .form-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .langs { display: inline-flex; gap: 6px; align-items: center; }
+
+/* Home: tighter rhythm between the hero, the stats row and the specialties */
+.intro { padding-bottom: clamp(28px, 4vw, 48px); }
+.home-stats { padding-bottom: clamp(8px, 2vw, 24px); }
+.home-stats + .section { padding-top: clamp(40px, 5vw, 64px); }
+
+/* Article hero: full-bleed cover photo in greyscale, dark veil, white type */
+.article-cover {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: flex-end;
+  min-height: clamp(380px, 62vh, 620px);
+  margin-bottom: clamp(40px, 6vw, 72px);
+  background:
+    radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    radial-gradient(80% 90% at 80% 0%, #2a2a2a, #000 70%);
+  color: #fff;
+}
+.article-cover__bg { position: absolute; inset: 0; z-index: -2; }
+.article-cover__bg img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(1) contrast(1.08) brightness(0.9);
+  transform: scale(1.04);
+  animation: cover-in 1.6s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes cover-in { from { transform: scale(1.14); opacity: 0; } }
+.article-cover--img::after {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 35%, rgba(0,0,0,0.88) 100%),
+    linear-gradient(90deg, rgba(0,0,0,0.6) 0%, transparent 70%);
+}
+.article-cover__inner { width: 100%; padding-block: clamp(56px, 8vw, 104px) clamp(36px, 5vw, 64px); }
+.article-cover h1 {
+  color: #fff; font-size: clamp(2.2rem, 5vw, 3.8rem); max-width: 22ch; line-height: 1.04; letter-spacing: -0.035em;
+  margin: 0 0 0.45em; text-wrap: balance; text-shadow: 0 2px 30px rgba(0,0,0,0.35);
+}
+.article-cover .crumbs ol { color: rgba(255,255,255,0.72); }
+.article-cover .crumbs a { color: rgba(255,255,255,0.72); }
+.article-cover .crumbs a:hover { color: #fff; }
+.article-cover .crumbs [aria-current] { color: #fff; }
+.article-cover .meta { color: rgba(255,255,255,0.78); margin: 0; font-size: 0.95rem; }
+@media (prefers-reduced-motion: reduce) { .article-cover__bg img { animation: none; } }

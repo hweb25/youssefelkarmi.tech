@@ -2,287 +2,361 @@ import Link from 'next/link'
 
 import { href, type Locale } from '@/lib/i18n'
 
+import { EMBLEMS, SCENES } from './workflow-art'
 import './workflow.css'
 
 type Copy = {
   kicker: string
   title: string
   lead: string
-  touch: [string, string, string, string]
   mkt: string
   sources: string[]
-  pay: string
-  store: string
-  chips: [string, string, string]
+  phases: [string, string, string]
+  stages: [string, string][]
   ai: string
-  systems: [string, string][]
   loop: string
   cta: string
 }
 
+/* Fifteen stages, in order: the path an order follows from the first click to the next purchase. */
 const COPY: Record<Locale, Copy> = {
   es: {
     kicker: 'Cómo trabajo',
-    title: 'Un e-commerce con IA, de punta a punta',
-    lead: 'Cada canal, cada pedido y cada cliente, conectados.',
-    touch: ['Web', 'App', 'Tienda', 'WhatsApp'],
-    mkt: 'Marketing',
+    title: 'El ciclo completo de un e\u2011commerce',
+    lead: 'Del primer clic a la siguiente compra, conectado y con IA.',
+    mkt: 'Fuentes',
     sources: ['SEO', 'GEO', 'Redes sociales', 'Email', 'Puerta a puerta', 'Chat con IA', 'Call center'],
-    pay: 'Pagos',
-    store: 'Tienda en línea',
-    chips: ['Catálogo', 'Carrito', 'Checkout'],
-    ai: 'IA',
-    systems: [['ERP', 'inventario'], ['CRM', 'clientes'], ['Datos', 'BigQuery'], ['Lealtad', 'Braze']],
-    loop: 'Cada compra mejora el siguiente ciclo',
+    phases: ['Atraer y vender', 'Operar', 'Fidelizar'],
+    stages: [
+      ['Marketing', 'campañas'], ['Visita', 'GA4'], ['Producto', 'catálogo'], ['Carrito', 'CRO'], ['Pago', 'checkout'],
+      ['Pedido', 'OMS'], ['ERP', 'NetSuite'], ['Fulfillment', 'picking y empaque'], ['Envío', 'paquetería'], ['Entrega', 'rastreo'],
+      ['Atención', 'soporte y devoluciones'], ['CRM', 'cliente 360 · BigQuery'], ['Lealtad', 'puntos'], ['Mensajes', 'Braze'], ['Recompra', 'LTV'],
+    ],
+    ai: 'IA en cada etapa',
+    loop: 'Cada compra alimenta el siguiente ciclo',
     cta: 'Ver servicio de e-commerce y CRM',
   },
   en: {
     kicker: 'How I work',
-    title: 'AI-powered e-commerce, end to end',
-    lead: 'Every channel, every order and every customer, connected.',
-    touch: ['Web', 'App', 'Store', 'WhatsApp'],
-    mkt: 'Marketing',
+    title: 'The complete e\u2011commerce cycle',
+    lead: 'From the first click to the next purchase, connected and AI-powered.',
+    mkt: 'Sources',
     sources: ['SEO', 'GEO', 'Social media', 'Email', 'Door to door', 'AI chat', 'Call center'],
-    pay: 'Payments',
-    store: 'Online store',
-    chips: ['Catalog', 'Cart', 'Checkout'],
-    ai: 'AI',
-    systems: [['ERP', 'inventory'], ['CRM', 'customers'], ['Data', 'BigQuery'], ['Loyalty', 'Braze']],
-    loop: 'Every purchase improves the next cycle',
+    phases: ['Attract & sell', 'Operate', 'Retain'],
+    stages: [
+      ['Marketing', 'campaigns'], ['Visit', 'GA4'], ['Product', 'catalog'], ['Cart', 'CRO'], ['Payment', 'checkout'],
+      ['Order', 'OMS'], ['ERP', 'NetSuite'], ['Fulfillment', 'pick & pack'], ['Shipping', 'carrier'], ['Delivery', 'tracking'],
+      ['Support', 'service & returns'], ['CRM', 'customer 360 · BigQuery'], ['Loyalty', 'points'], ['Messages', 'Braze'], ['Repeat', 'LTV'],
+    ],
+    ai: 'AI at every stage',
+    loop: 'Every purchase feeds the next cycle',
     cta: 'See the e-commerce & CRM service',
   },
   fr: {
     kicker: 'Ma méthode',
-    title: 'Un e-commerce propulsé par l’IA, de bout en bout',
-    lead: 'Chaque canal, chaque commande et chaque client, connectés.',
-    touch: ['Web', 'App', 'Magasin', 'WhatsApp'],
-    mkt: 'Marketing',
+    title: 'Le cycle complet d’un e\u2011commerce',
+    lead: 'Du premier clic au prochain achat, connecté et propulsé par l’IA.',
+    mkt: 'Sources',
     sources: ['SEO', 'GEO', 'Réseaux sociaux', 'E-mail', 'Porte-à-porte', 'Chat IA', 'Centre d’appels'],
-    pay: 'Paiements',
-    store: 'Boutique en ligne',
-    chips: ['Catalogue', 'Panier', 'Paiement'],
-    ai: 'IA',
-    systems: [['ERP', 'stocks'], ['CRM', 'clients'], ['Données', 'BigQuery'], ['Fidélité', 'Braze']],
-    loop: 'Chaque achat améliore le cycle suivant',
+    phases: ['Attirer et vendre', 'Opérer', 'Fidéliser'],
+    stages: [
+      ['Marketing', 'campagnes'], ['Visite', 'GA4'], ['Produit', 'catalogue'], ['Panier', 'CRO'], ['Paiement', 'checkout'],
+      ['Commande', 'OMS'], ['ERP', 'NetSuite'], ['Fulfillment', 'préparation'], ['Expédition', 'transporteur'], ['Livraison', 'suivi'],
+      ['Service client', 'SAV et retours'], ['CRM', 'client 360 · BigQuery'], ['Fidélité', 'points'], ['Messages', 'Braze'], ['Réachat', 'LTV'],
+    ],
+    ai: 'L’IA à chaque étape',
+    loop: 'Chaque achat alimente le cycle suivant',
     cta: 'Voir le service e-commerce et CRM',
   },
 }
 
-type Pill = { x: number; y: number; w: number; h: number; label: string; sub?: string; d: number; sm?: boolean }
-type Flow = { id: string; d: string; n: number; dur: number; back?: boolean; delay?: number; loop?: boolean }
+/** Stages where AI does real work: campaigns, recommendations, demand forecast, AI chat support, personalised messages. */
+const AI_STAGES = new Set([0, 2, 6, 10, 13])
+const SPARK = 'M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z'
+const DUR = 18 // seconds for one full order cycle
+
+type P = [number, number]
+type Seg = { to: P; c1?: P; c2?: P }
+
+/** Builds an SVG path and the distance along it at the end of every segment. */
+function build(start: P, segs: Seg[]) {
+  let d = `M${start[0]} ${start[1]}`
+  let at: P = start
+  let total = 0
+  const ends: number[] = []
+  for (const s of segs) {
+    if (s.c1 && s.c2) {
+      d += ` C${s.c1[0]} ${s.c1[1]} ${s.c2[0]} ${s.c2[1]} ${s.to[0]} ${s.to[1]}`
+      let prev = at
+      for (let k = 1; k <= 24; k++) {
+        const t = k / 24
+        const u = 1 - t
+        const pt: P = [
+          u * u * u * at[0] + 3 * u * u * t * s.c1[0] + 3 * u * t * t * s.c2[0] + t * t * t * s.to[0],
+          u * u * u * at[1] + 3 * u * u * t * s.c1[1] + 3 * u * t * t * s.c2[1] + t * t * t * s.to[1],
+        ]
+        total += Math.hypot(pt[0] - prev[0], pt[1] - prev[1])
+        prev = pt
+      }
+    } else {
+      d += ` L${s.to[0]} ${s.to[1]}`
+      total += Math.hypot(s.to[0] - at[0], s.to[1] - at[1])
+    }
+    ends.push(total)
+    at = s.to
+  }
+  return { d, ends, total }
+}
+
+type Node = { x: number; y: number; seg: number } // seg: index of the segment ending at this node (-1 = start)
+type Chip = { x: number; y: number; w: number }
 type Layout = {
   key: 'd' | 'm'
   w: number
   h: number
-  pills: Pill[]
-  systems: Pill[]
-  store: { x: number; y: number; w: number; h: number; chipsY: number; chipX: number[]; chipW: number }
-  orb: { x: number; y: number; r: number }
-  flows: Flow[]
-  loopLabel: { x: number; y: number }
+  tile: number
+  nodes: Node[]
+  side: boolean // labels to the right of the tile (mobile) instead of under it
+  path: ReturnType<typeof build>
+  phases: { x: number; y: number; anchor: 'middle' | 'start'; from: number; to: number }[]
+  chips: Chip[]
+  feeds: string[]
   group: { x: number; y: number }
+  legend: { x: number; y: number }
 }
 
-/** Desktop: touchpoints on top, the store in the middle, the AI core under it and the systems below. */
-function desktop(c: Copy): Layout {
-  const tx = [330, 510, 690, 870]
-  const sx = [240, 480, 720, 960]
-  const entry = [500, 566, 634, 700]
+function desktop(): Layout {
+  const X = [250, 450, 650, 850, 1050]
+  const Y = [160, 385, 610]
+  const segs: Seg[] = []
+  const nodes: Node[] = [{ x: X[0], y: Y[0], seg: -1 }]
+  const add = (to: P, c1?: P, c2?: P) => {
+    segs.push({ to, c1, c2 })
+    nodes.push({ x: to[0], y: to[1], seg: segs.length - 1 })
+  }
+  for (let i = 1; i < 5; i++) add([X[i], Y[0]])
+  add([X[4], Y[1]], [1165, Y[0]], [1165, Y[1]])
+  for (let i = 3; i >= 0; i--) add([X[i], Y[1]])
+  add([X[0], Y[2]], [135, Y[1]], [135, Y[2]])
+  for (let i = 1; i < 5; i++) add([X[i], Y[2]])
+  // Return loop: up the right edge, across the top and back into Marketing.
+  segs.push(
+    { c1: [1150, Y[2]], c2: [1180, Y[2]], to: [1180, 560] },
+    { to: [1180, 74] },
+    { c1: [1180, 38], c2: [1180, 38], to: [1144, 38] },
+    { to: [286, 38] },
+    { c1: [250, 38], c2: [250, 38], to: [250, 74] },
+    { to: [X[0], Y[0]] },
+  )
+  const chips = [0, 1, 2, 3, 4, 5, 6].map((i) => ({ x: 92, y: Y[0] + (i - 3) * 38, w: 148 }))
   return {
     key: 'd',
     w: 1200,
-    h: 680,
-    pills: [
-      ...c.touch.map((label, i) => ({ x: tx[i], y: 64, w: 132, h: 46, label, d: i })),
-      ...c.sources.map((label, i) => ({ x: 118, y: 124 + i * 50, w: 164, h: 36, label, d: 1 + i * 0.5, sm: true })),
-      { x: 1050, y: 250, w: 150, h: 50, label: c.pay, d: 5 },
-    ],
-    systems: c.systems.map(([label, sub], i) => ({ x: sx[i], y: 586, w: 180, h: 74, label, sub, d: 8 + i })),
-    store: { x: 400, y: 192, w: 400, h: 116, chipsY: 272, chipX: [486, 600, 714], chipW: 100 },
-    orb: { x: 600, y: 410, r: 46 },
-    flows: [
-      ...c.sources.map((_, i) => { const y = 124 + i * 50, e = 214 + i * 12; return { id: `m${i}`, d: `M200 ${y} C300 ${y} 320 ${e} 400 ${e}`, n: 1, dur: 2.4, delay: i * 0.35 } }),
-      ...tx.map((x, i) => ({ id: `t${i}`, d: `M${x} 87 C${x} 150 ${entry[i]} 140 ${entry[i]} 192`, n: 1, dur: 2.2, delay: i * 0.45 })),
-      { id: 'pay', d: 'M800 243 H975', n: 1, dur: 1.8 },
-      { id: 'pay2', d: 'M800 257 H975', n: 1, dur: 1.8, back: true, delay: 0.9 },
-      { id: 'core', d: 'M600 308 V364', n: 2, dur: 1.4 },
-      ...sx.map((x, i) => ({ id: `s${i}`, d: `M600 456 C600 520 ${x} 500 ${x} 549`, n: 1, dur: 2, delay: 0.3 + i * 0.35 })),
-      { id: 'loop', d: 'M1050 586 H1112 Q1148 586 1148 550 V100 Q1148 64 1112 64 H936', n: 3, dur: 6, loop: true },
-    ],
-    loopLabel: { x: 600, y: 662 },
-    group: { x: 118, y: 88 },
+    h: 780,
+    tile: 84,
+    nodes,
+    side: false,
+    path: build([X[0], Y[0]], segs),
+    phases: [0, 1, 2].map((p) => ({ x: 650, y: Y[p] - 80, anchor: 'middle' as const, from: p * 5, to: p * 5 + 4 })),
+    chips,
+    feeds: chips.map((c) => `M${c.x + c.w / 2} ${c.y} C190 ${c.y} 180 ${Y[0]} ${X[0] - 42} ${Y[0]}`),
+    group: { x: 92, y: 20 },
+    legend: { x: 650, y: 760 },
   }
 }
 
-/** Mobile: the same system, stacked vertically so labels stay readable. */
-function mobile(c: Copy): Layout {
-  const col = [108, 292]
-  const D = 128 // room for the marketing sources on top
-  // By source index: SEO, GEO and email (short) share the first row; the longer labels get wide chips.
-  const src: [number, number, number][] = [[70, 60, 112], [200, 60, 112], [108, 104, 168], [330, 60, 112], [292, 104, 168], [108, 148, 168], [292, 148, 168]]
+function mobile(): Layout {
+  const x = 62
+  const y = (i: number) => 300 + i * 80 + Math.floor(i / 5) * 48
+  const nodes: Node[] = [{ x, y: y(0), seg: -1 }]
+  const segs: Seg[] = []
+  for (let i = 1; i < 15; i++) {
+    segs.push({ to: [x, y(i)] })
+    nodes.push({ x, y: y(i), seg: segs.length - 1 })
+  }
+  const yl = y(14)
+  const y0 = y(0)
+  const top = y0 - 100
+  segs.push(
+    { c1: [x, yl + 52], c2: [x, yl + 52], to: [x + 34, yl + 52] },
+    { to: [356, yl + 52] },
+    { c1: [388, yl + 52], c2: [388, yl + 52], to: [388, yl + 20] },
+    { to: [388, top + 32] },
+    { c1: [388, top], c2: [388, top], to: [356, top] },
+    { to: [x + 34, top] },
+    { c1: [x, top], c2: [x, top], to: [x, top + 32] },
+    { to: [x, y0] },
+  )
+  const chips: Chip[] = (
+    [
+      [70, 58, 116],
+      [200, 58, 116],
+      [108, 100, 172],
+      [330, 58, 116],
+      [292, 100, 172],
+      [108, 142, 172],
+      [292, 142, 172],
+    ] as const
+  ).map(([cx, cy, w]) => ({ x: cx, y: cy, w }))
   return {
     key: 'm',
     w: 400,
-    h: 860 + D - 40,
-    pills: [
-      ...c.sources.map((label, i) => ({ x: src[i][0], y: src[i][1], w: src[i][2], h: 32, label, d: i * 0.4, sm: true })),
-      ...c.touch.map((label, i) => ({ x: col[i % 2], y: (i < 2 ? 130 : 186) + D - 40, w: 150, h: 42, label, d: 3 + i })),
-      { x: 300, y: 470 + D - 40, w: 130, h: 44, label: c.pay, d: 6 },
-    ],
-    systems: c.systems.map(([label, sub], i) => ({ x: col[i % 2], y: (i < 2 ? 640 : 726) + D - 40, w: 164, h: 68, label, sub, d: 8 + i })),
-    store: { x: 30, y: 250 + D - 40, w: 340, h: 116, chipsY: 330 + D - 40, chipX: [96, 200, 304], chipW: 92 },
-    orb: { x: 120, y: 470 + D - 40, r: 42 },
-    flows: [
-      { id: 'm0', d: `M108 164 V${109 + D - 40}`, n: 1, dur: 1.6 },
-      { id: 'm1', d: `M292 164 V${109 + D - 40}`, n: 1, dur: 1.6, delay: 0.8 },
-      { id: 't0', d: `M108 ${207 + D - 40} V${250 + D - 40}`, n: 1, dur: 1.4, delay: 0.2 },
-      { id: 't1', d: `M292 ${207 + D - 40} V${250 + D - 40}`, n: 1, dur: 1.4, delay: 0.7 },
-      { id: 'core', d: `M120 ${366 + D - 40} V${428 + D - 40}`, n: 2, dur: 1.4 },
-      { id: 'pay', d: `M300 ${366 + D - 40} V${448 + D - 40}`, n: 1, dur: 1.6, delay: 0.4 },
-      { id: 's0', d: `M120 ${512 + D - 40} C120 ${560 + D - 40} 108 ${560 + D - 40} 108 ${606 + D - 40}`, n: 1, dur: 1.8 },
-      { id: 's1', d: `M120 ${512 + D - 40} C120 ${570 + D - 40} 292 ${560 + D - 40} 292 ${606 + D - 40}`, n: 1, dur: 2, delay: 0.5 },
-      { id: 's2', d: `M108 ${674 + D - 40} V${692 + D - 40}`, n: 1, dur: 1, delay: 0.9 },
-      { id: 's3', d: `M292 ${674 + D - 40} V${692 + D - 40}`, n: 1, dur: 1, delay: 1.3 },
-      { id: 'loop', d: `M374 ${726 + D - 40} H384 Q392 ${726 + D - 40} 392 ${718 + D - 40} V${138 + D - 40} Q392 ${130 + D - 40} 384 ${130 + D - 40} H367`, n: 3, dur: 6, loop: true },
-    ],
-    loopLabel: { x: 200, y: 830 + D - 40 },
-    group: { x: 200, y: 30 },
+    h: yl + 130,
+    tile: 60,
+    nodes,
+    side: true,
+    path: build([x, y0], segs),
+    phases: [0, 1, 2].map((p) => ({ x: x + 46, y: y(p * 5) - 48, anchor: 'start' as const, from: p * 5, to: p * 5 + 4 })),
+    chips,
+    feeds: [`M108 156 V${top}`, `M292 156 V${top}`],
+    group: { x: 200, y: 24 },
+    legend: { x: 200, y: yl + 112 },
   }
 }
 
 function Diagram({ l, c }: { l: Layout; c: Copy }) {
-  const p = (id: string) => `wf-${l.key}-${id}`
-  const s = l.store
+  const id = (k: string) => `wf-${l.key}-${k}`
+  const hit = (n: Node) => (n.seg < 0 ? 0 : (l.path.ends[n.seg] / l.path.total) * DUR)
+  const T = l.tile
+  // Each phase title brightens while the order is travelling through its five stages.
+  const phaseCss = l.phases
+    .map((p, i) => {
+      const a = (hit(l.nodes[p.from]) / DUR) * 100
+      const b = (hit(l.nodes[p.to]) / DUR) * 100 + 4
+      const on = '{opacity:1}'
+      const off = '{opacity:.32}'
+      return i === 0
+        ? `@keyframes ${id(`ph${i}`)}{0%,${b.toFixed(1)}%${on}${(b + 3).toFixed(1)}%,97%${off}100%${on}}`
+        : `@keyframes ${id(`ph${i}`)}{0%,${(a - 2).toFixed(1)}%${off}${a.toFixed(1)}%,${b.toFixed(1)}%${on}${(b + 3).toFixed(1)}%,100%${off}}`
+    })
+    .join('')
   return (
-    <svg className={`wf__svg wf__svg--${l.key}`} viewBox={`0 0 ${l.w} ${l.h}`} role="img" aria-label={c.title}>
+    <svg className={`wf__svg wf__svg--${l.key}`} viewBox={`0 0 ${l.w} ${l.h}`} role="img" aria-label={`${c.title}: ${c.stages.map((s) => s[0]).join(', ')}`}>
+      <style>{phaseCss}</style>
       <defs>
-        <filter id={p('glow')} x="-200%" y="-200%" width="500%" height="500%">
-          <feGaussianBlur stdDeviation="3.2" result="b" />
+        <filter id={id('glow')} x="-300%" y="-300%" width="700%" height="700%">
+          <feGaussianBlur stdDeviation="4" result="b" />
           <feMerge>
+            <feMergeNode in="b" />
             <feMergeNode in="b" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
-        <radialGradient id={p('orb')} cx="50%" cy="40%" r="60%">
-          <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="45%" stopColor="#bdbdbd" />
-          <stop offset="100%" stopColor="#2a2a2a" />
+        <radialGradient id={id('aura')}>
+          <stop offset="0%" stopColor="#fff" stopOpacity="0.3" />
+          <stop offset="100%" stopColor="#fff" stopOpacity="0" />
         </radialGradient>
-        <radialGradient id={p('halo')}>
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id={p('card')} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#1c1c1c" />
-          <stop offset="100%" stopColor="#0a0a0a" />
-        </linearGradient>
-        <linearGradient id={p('edge')} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.55" />
-          <stop offset="50%" stopColor="#ffffff" stopOpacity="0.08" />
-          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.3" />
+        <linearGradient id={id('tile')} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#232323" />
+          <stop offset="100%" stopColor="#0c0c0c" />
         </linearGradient>
       </defs>
 
-      {/* Connections: a faint rail plus a moving dash, then data packets travelling along it. */}
-      {l.flows.map((f) => (
-        <g key={f.id}>
-          <path id={p(f.id)} d={f.d} className={`wf__rail${f.loop ? ' wf__rail--loop' : ''}`} />
-          <path d={f.d} className={`wf__dash${f.back ? ' wf__dash--back' : ''}`} />
-          {Array.from({ length: f.n }, (_, k) => (
-            <circle key={k} r={f.loop ? 2.4 : 3.2} className="wf__pkt" opacity="0" filter={`url(#${p('glow')})`}>
-              {/* Hidden until its first run starts, so it never sits at the SVG origin. */}
-              <set attributeName="opacity" to="1" begin={`${(f.delay ?? 0) + (k * f.dur) / f.n}s`} />
-              <animateMotion
-                dur={`${f.dur}s`}
-                begin={`${(f.delay ?? 0) + (k * f.dur) / f.n}s`}
-                repeatCount="indefinite"
-                rotate="auto"
-                {...(f.back ? { keyPoints: '1;0', keyTimes: '0;1', calcMode: 'linear' } : {})}
-              >
-                <mpath href={`#${p(f.id)}`} />
-              </animateMotion>
-            </circle>
-          ))}
-        </g>
-      ))}
-
-      {/* Touchpoints, traffic and payments */}
-      {l.pills.map((n) => (
-        <g key={n.label} className="wf__node" style={{ ['--d' as string]: n.d }}>
-          <rect x={n.x - n.w / 2} y={n.y - n.h / 2} width={n.w} height={n.h} rx={n.h / 2} className="wf__pill" />
-          <circle cx={n.x - n.w / 2 + (n.sm ? 15 : 20)} cy={n.y} r={n.sm ? 2.8 : 3.5} className="wf__led" />
-          <text x={n.x + (n.sm ? 6 : 8)} y={n.y + (n.sm ? 4.5 : 5)} textAnchor="middle" className={`wf__label${n.sm ? ' wf__label--sm' : ''}`}>
-            {n.label}
-          </text>
-        </g>
-      ))}
-
-      {/* The store: the heart of the commerce flow */}
-      <g className="wf__node wf__store" style={{ ['--d' as string]: 6 }}>
-        <rect x={s.x - 8} y={s.y - 8} width={s.w + 16} height={s.h + 16} rx="30" className="wf__store-glow" />
-        <rect x={s.x} y={s.y} width={s.w} height={s.h} rx="24" fill={`url(#${p('card')})`} />
-        <rect x={s.x + 0.75} y={s.y + 0.75} width={s.w - 1.5} height={s.h - 1.5} rx="23.5" fill="none" stroke={`url(#${p('edge')})`} strokeWidth="1.5" />
-        <g transform={`translate(${s.x + 22} ${s.y + 22})`} className="wf__dots">
-          <circle cx="0" cy="0" r="3.5" />
-          <circle cx="12" cy="0" r="3.5" />
-          <circle cx="24" cy="0" r="3.5" />
-        </g>
-        <text x={s.x + s.w / 2} y={s.y + 44} textAnchor="middle" className="wf__title">
-          {c.store}
-        </text>
-        {c.chips.map((chip, i) => (
-          <g key={chip} className="wf__chip" style={{ ['--c' as string]: i }}>
-            <rect x={s.chipX[i] - s.chipW / 2} y={s.chipsY - 16} width={s.chipW} height="32" rx="16" />
-            <text x={s.chipX[i]} y={s.chipsY + 5} textAnchor="middle">
-              {chip}
-            </text>
-          </g>
-        ))}
-      </g>
-
-      {/* AI core */}
-      <g className="wf__node wf__orb" style={{ ['--d' as string]: 7 }}>
-        <circle cx={l.orb.x} cy={l.orb.y} r={l.orb.r * 2.4} fill={`url(#${p('halo')})`} className="wf__halo" />
-        <g className="wf__ring" style={{ transformOrigin: `${l.orb.x}px ${l.orb.y}px` }}>
-          <circle cx={l.orb.x} cy={l.orb.y} r={l.orb.r + 18} className="wf__ring-a" />
-        </g>
-        <g className="wf__ring wf__ring--rev" style={{ transformOrigin: `${l.orb.x}px ${l.orb.y}px` }}>
-          <circle cx={l.orb.x} cy={l.orb.y} r={l.orb.r + 30} className="wf__ring-b" />
-          <circle cx={l.orb.x + l.orb.r + 30} cy={l.orb.y} r="3" className="wf__sat" />
-        </g>
-        <circle cx={l.orb.x} cy={l.orb.y} r={l.orb.r} fill={`url(#${p('orb')})`} />
-        <circle cx={l.orb.x} cy={l.orb.y} r={l.orb.r} className="wf__orb-edge" />
-        <text x={l.orb.x} y={l.orb.y + 9} textAnchor="middle" className="wf__ai">
-          {c.ai}
-        </text>
-      </g>
-
-      {/* Systems */}
-      {l.systems.map((n) => (
-        <g key={n.label} className="wf__node" style={{ ['--d' as string]: n.d }}>
-          <rect x={n.x - n.w / 2} y={n.y - n.h / 2} width={n.w} height={n.h} rx="18" className="wf__sys" />
-          <rect x={n.x - n.w / 2} y={n.y - n.h / 2} width={n.w} height="3" rx="1.5" className="wf__sys-bar" />
-          <text x={n.x} y={n.y + 1} textAnchor="middle" className="wf__label wf__label--lg">
-            {n.label}
-          </text>
-          <text x={n.x} y={n.y + 22} textAnchor="middle" className="wf__sub">
-            {n.sub}
-          </text>
-        </g>
-      ))}
-
+      {/* Marketing sources feeding the start of the cycle */}
       <text x={l.group.x} y={l.group.y} textAnchor="middle" className="wf__group">
         {c.mkt}
       </text>
+      {l.feeds.map((d, i) => (
+        <g key={i}>
+          <path id={id(`f${i}`)} d={d} className="wf__rail" />
+          <circle r="2.4" className="wf__pkt" filter={`url(#${id('glow')})`}>
+            <animateMotion dur="2.6s" begin={`${-i * 0.37}s`} repeatCount="indefinite">
+              <mpath href={`#${id(`f${i}`)}`} />
+            </animateMotion>
+          </circle>
+        </g>
+      ))}
+      {l.chips.map((ch, i) => {
+        const Em = EMBLEMS[i]
+        const ex = ch.x - ch.w / 2 + 6
+        return (
+          <g key={c.sources[i]}>
+            <rect x={ch.x - ch.w / 2} y={ch.y - 15} width={ch.w} height="30" rx="15" className="wf__src" />
+            <circle cx={ex + 9} cy={ch.y} r="11" className="wf__src-dot" />
+            <g transform={`translate(${ex + 2} ${ch.y - 7}) scale(${14 / 24})`}>
+              <Em />
+            </g>
+            <text x={ch.x + 12} y={ch.y + 4.5} textAnchor="middle" className="wf__srclabel">
+              {c.sources[i]}
+            </text>
+          </g>
+        )
+      })}
 
-      <text x={l.loopLabel.x} y={l.loopLabel.y} textAnchor="middle" className="wf__loop">
-        ↺ {c.loop}
-      </text>
+      {/* The journey: rail, flowing dashes, ambient packets and the order comet */}
+      <path id={id('path')} d={l.path.d} className="wf__rail wf__rail--main" />
+      <path d={l.path.d} className="wf__dash" />
+      {Array.from({ length: 7 }, (_, k) => (
+        <circle key={`a${k}`} r="1.8" className="wf__amb">
+          <animateMotion dur={`${DUR}s`} begin={`${-((k + 0.5) * DUR) / 7}s`} repeatCount="indefinite">
+            <mpath href={`#${id('path')}`} />
+          </animateMotion>
+        </circle>
+      ))}
+      <g filter={`url(#${id('glow')})`}>
+        {Array.from({ length: 10 }, (_, k) => (
+          <circle key={`c${k}`} r={k === 0 ? 5.5 : 4.6 - k * 0.38} className="wf__comet" opacity={k === 0 ? 1 : 0.85 - k * 0.08}>
+            <animateMotion dur={`${DUR}s`} begin={`${k * 0.045 - DUR}s`} repeatCount="indefinite">
+              <mpath href={`#${id('path')}`} />
+            </animateMotion>
+          </circle>
+        ))}
+      </g>
+
+      {/* Phase titles */}
+      {l.phases.map((p, i) => (
+        <text key={i} x={p.x} y={p.y} textAnchor={p.anchor} className="wf__phase" style={{ animation: `${id(`ph${i}`)} ${DUR}s linear infinite` }}>
+          {`0${i + 1}  ·  ${c.phases[i]}`}
+        </text>
+      ))}
+
+      {/* Stages: each scene lights up as the order reaches it */}
+      {l.nodes.map((n, i) => {
+        const [name, sub] = c.stages[i]
+        const Scene = SCENES[i]
+        const style = { ['--t' as string]: `${hit(n).toFixed(2)}s`, ['--dur' as string]: `${DUR}s` }
+        const lx = l.side ? n.x + T / 2 + 18 : n.x
+        const anchor = l.side ? 'start' : 'middle'
+        const pad = T * 0.14
+        return (
+          <g key={name} className="wf__stagenode" style={style}>
+            <circle cx={n.x} cy={n.y} r={T * 1.15} fill={`url(#${id('aura')})`} className="wf__aura" />
+            <rect x={n.x - T / 2 - 5} y={n.y - T / 2 - 5} width={T + 10} height={T + 10} rx={T * 0.3 + 5} className="wf__ripple" />
+            <rect x={n.x - T / 2} y={n.y - T / 2} width={T} height={T} rx={T * 0.3} fill={`url(#${id('tile')})`} className="wf__tile" />
+            <g className="wf__scene" transform={`translate(${n.x - T / 2 + pad} ${n.y - T / 2 + pad}) scale(${(T - 2 * pad) / 64})`}>
+              <Scene />
+            </g>
+            {AI_STAGES.has(i) ? (
+              <g className="wf__badge">
+                <circle cx={n.x + T / 2 - 3} cy={n.y - T / 2 + 3} r={T * 0.15} />
+                <path d={SPARK} transform={`translate(${n.x + T / 2 - 3 - T * 0.09} ${n.y - T / 2 + 3 - T * 0.09}) scale(${(T * 0.18) / 24})`} />
+              </g>
+            ) : null}
+            <text x={lx} y={l.side ? n.y - 1 : n.y + T / 2 + 26} textAnchor={anchor} className="wf__name">
+              {name}
+            </text>
+            <text x={lx} y={l.side ? n.y + 17 : n.y + T / 2 + 44} textAnchor={anchor} className="wf__sub">
+              {sub}
+            </text>
+          </g>
+        )
+      })}
+
+      {l.side ? (
+        <text x={l.legend.x} y={l.legend.y - 10} textAnchor="middle" className="wf__legend">
+          <tspan x={l.legend.x}>{`✦ ${c.ai}`}</tspan>
+          <tspan x={l.legend.x} dy="20">{`↺ ${c.loop}`}</tspan>
+        </text>
+      ) : (
+        <text x={l.legend.x} y={l.legend.y} textAnchor="middle" className="wf__legend">
+          {`✦ ${c.ai}    ·    ↺ ${c.loop}`}
+        </text>
+      )}
     </svg>
   )
 }
 
-/** Home-page diagram: an animated e-commerce architecture (SVG, so it stays sharp and translatable). */
+/** Home-page diagram: the complete e-commerce cycle, animated (SVG, so it stays sharp and translatable). */
 export function AIWorkflow({ locale }: { locale: Locale }) {
   const c = COPY[locale]
   return (
@@ -296,8 +370,8 @@ export function AIWorkflow({ locale }: { locale: Locale }) {
         </header>
 
         <div className="wf__stage">
-          <Diagram l={desktop(c)} c={c} />
-          <Diagram l={mobile(c)} c={c} />
+          <Diagram l={desktop()} c={c} />
+          <Diagram l={mobile()} c={c} />
         </div>
 
         <footer className="wf__foot">
