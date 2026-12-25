@@ -958,6 +958,20 @@ const EXTRA_CATEGORIES = [
     en: { title: 'AI marketing automation', description: 'Marketing automation with artificial intelligence: email and WhatsApp flows, lead scoring, nurturing, repurchase and how to measure real sales.' },
     fr: { title: 'Automatisation marketing avec l’IA', description: 'Automatisation marketing avec l’intelligence artificielle : flux e-mail et WhatsApp, lead scoring, nurturing, réachat et mesure des ventes réelles.' },
   },
+  {
+    slug: 'viajes',
+    order: 8,
+    es: { title: 'Viajes y trabajo remoto', description: 'Guías para viajar y trabajar en remoto en México: coworkings, dónde hospedarse, comparativas de destinos y consejos prácticos para nómadas digitales.' },
+    en: { title: 'Travel and remote work', description: 'Guides to travelling and working remotely in Mexico: coworking spaces, where to stay, destination comparisons and practical tips for digital nomads.' },
+    fr: { title: 'Voyage et télétravail', description: 'Guides pour voyager et télétravailler au Mexique : coworkings, où loger, comparatifs de destinations et conseils pratiques pour nomades numériques.' },
+  },
+  {
+    slug: 'quintana-roo',
+    order: 9,
+    es: { title: 'Tulum y Quintana Roo', description: 'Trabajar en remoto en Tulum, Playa del Carmen y Cancún: coworkings, zonas para hospedarse, qué pasó con Selina Tulum y comparativas para nómadas digitales.' },
+    en: { title: 'Tulum and Quintana Roo', description: 'Remote work in Tulum, Playa del Carmen and Cancún: coworking spaces, where to stay, what happened to Selina Tulum and comparisons for digital nomads.' },
+    fr: { title: 'Tulum et Quintana Roo', description: 'Télétravailler à Tulum, Playa del Carmen et Cancún : coworkings, où loger, ce qui est arrivé à Selina Tulum et comparatifs pour nomades numériques.' },
+  },
 ]
 
 /** Existing posts that also belong in a later category (added next to their first category, never replacing it). */
@@ -969,6 +983,10 @@ const CATEGORY_LINKS: Record<string, string[]> = {
   'recuperar-carritos-abandonados-guia': ['marketing-automation-ia'],
   'segmentacion-rfm-clientes': ['marketing-automation-ia'],
   'prompts-para-equipos-de-ventas-y-atencion': ['marketing-automation-ia'],
+  'selina-tulum-que-paso-y-alternativas': ['viajes'],
+  'coworking-en-tulum': ['viajes'],
+  'tulum-vs-playa-del-carmen-vs-merida-trabajo-remoto': ['viajes'],
+  'donde-hospedarse-en-tulum-para-trabajar-remoto': ['viajes'],
 }
 
 export async function ensureCategoryLinks(payload: Payload): Promise<void> {
