@@ -25,7 +25,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   out.push(`# ${s.siteName}`)
   out.push(`> ${s.defaultDescription ?? s.tagline ?? ''}`)
   out.push(
-    `${s.personName} — ${s.jobTitle ?? ''}. ${s.shortBio ?? ''} Content in Spanish (primary, /es) and English (/en). Every article is also available as Markdown by adding ".md" to its URL.`,
+    `${s.personName} — ${s.jobTitle ?? ''}. Content in Spanish (primary, /es), English (/en) and French (/fr): every article exists at /es/blog/<slug>, /en/blog/<slug> and /fr/blog/<slug>, and as Markdown by adding ".md" to its URL.`,
   )
 
   const en = await payload.findGlobal({ slug: 'site-settings', locale: 'en' })
@@ -59,7 +59,7 @@ export async function buildLlms(full: boolean): Promise<string> {
     ['Blog', '/blog'],
     ['Contact and booking', '/contact'],
   ] as const)
-    out.push(`- [${name}](${absolute(href('es', p))})`)
+    out.push(`- [${name}](${absolute(href('es', p))}) · EN ${absolute(href('en', p))} · FR ${absolute(href('fr', p))}`)
   if (s.bookingUrl) out.push(`- [Book a consulting call](${s.bookingUrl})`)
 
   out.push('\n## Services (landing pages)')
