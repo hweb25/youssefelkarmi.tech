@@ -1,9 +1,11 @@
 import Link from 'next/link'
 
 import { CategoryTabs } from '@/components/CategoryTabs'
+import { CategoryTiles } from '@/components/CategoryTiles'
+import { ListHero } from '@/components/ListHero'
 import { notFound } from 'next/navigation'
 
-import { ArtHead, Breadcrumbs, JsonLd, PostCard, SectionHead } from '@/components/ui'
+import { JsonLd, PostCard } from '@/components/ui'
 import { getPosts } from '@/lib/data'
 import { href, isLocale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph } from '@/lib/jsonld'
@@ -32,16 +34,19 @@ export async function BlogList({ locale, page }: { locale: string; page: number 
     { name: d.home, url: href(locale, '/') },
     { name: d.blogTitle, url: href(locale, '/blog') },
   ]
+  const facts = {
+    es: [`${posts.totalDocs} artículos`, 'Español · English · Français', 'Casos reales, sin relleno'],
+    en: [`${posts.totalDocs} articles`, 'Español · English · Français', 'Real cases, no filler'],
+    fr: [`${posts.totalDocs} articles`, 'Español · English · Français', 'Des cas réels, sans remplissage'],
+  }[locale]
   return (
+    <>
+      <ListHero crumbs={crumbs} title={page > 1 ? `${d.blogTitle} · ${PAGE_WORD[locale]} ${page}` : d.blogTitle} intro={d.blogIntro} images={posts.docs.slice(0, 4).map((p) => p.heroImage)} facts={facts} />
     <div className="wrap">
-      <ArtHead art="blog" locale={locale} className="page-head--indigo page-head--list">
-        <Breadcrumbs items={crumbs} />
-        <SectionHead as="h1" title={d.blogTitle} intro={d.blogIntro} />
-      </ArtHead>
-      <CategoryTabs locale={locale} />
+      {page === 1 ? <CategoryTiles locale={locale} /> : <CategoryTabs locale={locale} />}
       {posts.docs.length ? (
-        <section aria-labelledby="posts-h">
-        <h2 id="posts-h" className="sr-only">{{ es: 'Artículos', en: 'Articles', fr: 'Articles' }[locale]}</h2>
+        <section aria-labelledby="posts-h" className="latest">
+        <h2 id="posts-h" className="latest__h">{page === 1 ? { es: 'Últimos artículos', en: 'Latest articles', fr: 'Derniers articles' }[locale] : { es: 'Artículos', en: 'Articles', fr: 'Articles' }[locale]}</h2>
         <div className="grid">
           {posts.docs.map((p, i) => (
             <PostCard key={p.id} post={p} locale={locale} d={d} priority={i < 2} />
@@ -80,5 +85,6 @@ export async function BlogList({ locale, page }: { locale: string; page: number 
       ) : null}
       <JsonLd data={graph(breadcrumbSchema(crumbs))} />
     </div>
+    </>
   )
 }

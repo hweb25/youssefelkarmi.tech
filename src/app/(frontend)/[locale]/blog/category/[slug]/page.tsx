@@ -1,10 +1,10 @@
 import Link from 'next/link'
 
 import { CategoryTabs } from '@/components/CategoryTabs'
+import { ListHero } from '@/components/ListHero'
 import { notFound } from 'next/navigation'
 
-import type { ArtKind } from '@/components/SectionArt'
-import { ArtHead, Breadcrumbs, JsonLd, PostCard, SectionHead } from '@/components/ui'
+import { JsonLd, PostCard } from '@/components/ui'
 import { getCategory, getPosts } from '@/lib/data'
 import { absolute, href, isLocale, langTag, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph } from '@/lib/jsonld'
@@ -39,15 +39,6 @@ export async function generateMetadata({ params }: Props) {
   })
 }
 
-const CATEGORY_ART: Record<string, ArtKind> = {
-  'product-management': 'product',
-  ecommerce: 'ecommerce',
-  'crm-lealtad': 'ecommerce',
-  'seo-geo': 'seo',
-  'ia-para-negocios': 'web',
-  'experiencia-profesional': 'product',
-}
-
 /** The pillar guide of each hub, shown first as "start here" (internal link to the strongest page of the cluster). */
 const PILLAR: Record<string, string> = {
   'seo-geo': 'seo-en-mexico-guia-para-empresas',
@@ -77,18 +68,18 @@ export default async function CategoryPage({ params }: Props) {
     { name: d.blogTitle, url: href(locale, '/blog') },
     { name: cat.title, url: href(locale, `/blog/category/${slug}`) },
   ]
+  const count = { es: `${posts.totalDocs} artículos`, en: `${posts.totalDocs} articles`, fr: `${posts.totalDocs} articles` }[locale]
   return (
-    <div className="wrap">
-      <ArtHead art={CATEGORY_ART[cat.slug ?? ''] ?? 'blog'} locale={locale} className="page-head--list">
-        <Breadcrumbs items={crumbs} />
-        <SectionHead as="h1" title={cat.title} intro={cat.description} />
+    <>
+      <ListHero crumbs={crumbs} title={cat.title} intro={cat.description} images={posts.docs.slice(0, 4).map((p) => p.heroImage)} facts={[count]}>
         {pillar ? (
           <p className="cat-pillar">
             <strong>{{ es: 'Empieza aquí:', en: 'Start here:', fr: 'Commencez ici :' }[locale]}</strong>{' '}
             <Link href={href(locale, `/blog/${pillar.slug}`)}>{pillar.title}</Link>
           </p>
         ) : null}
-      </ArtHead>
+      </ListHero>
+    <div className="wrap">
       <CategoryTabs locale={locale} current={slug} />
       {projects.length ? (
         <section className="projects" aria-labelledby="projects-title">
@@ -135,5 +126,6 @@ export default async function CategoryPage({ params }: Props) {
         })}
       />
     </div>
+    </>
   )
 }
