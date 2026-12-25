@@ -59,7 +59,7 @@ const nextConfig: NextConfig = {
     deviceSizes: [400, 640, 828, 1080, 1280, 1600],
     imageSizes: [72, 120, 260, 400],
     minimumCacheTTL: 60 * 60 * 24 * 30,
-    localPatterns: [{ pathname: '/api/media/file/**' }],
+    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/portfolio/**' }],
   },
   async rewrites() {
     return {
