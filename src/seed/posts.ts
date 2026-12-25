@@ -944,7 +944,60 @@ const EXTRA_CATEGORIES = [
     en: { title: 'Career stories', description: 'First-person stories from my roles in e-commerce, product and CRM: what we built and what I learned.' },
     fr: { title: 'Expérience professionnelle', description: 'Récits à la première personne de mes rôles en e-commerce, produit et CRM : ce que nous avons construit et ce que j’ai appris.' },
   },
+  {
+    slug: 'automatizacion-ia',
+    order: 6,
+    es: { title: 'Automatización con IA', description: 'Automatización de procesos con inteligencia artificial: n8n, Make, Zapier, agentes de IA, WhatsApp y facturas, con ejemplos para empresas en México.' },
+    en: { title: 'AI automation', description: 'Business process automation with artificial intelligence: n8n, Make, Zapier, AI agents, WhatsApp and invoices, with practical examples.' },
+    fr: { title: 'Automatisation avec l’IA', description: 'Automatisation des processus avec l’intelligence artificielle : n8n, Make, Zapier, agents IA, WhatsApp et factures, avec des exemples concrets.' },
+  },
+  {
+    slug: 'marketing-automation-ia',
+    order: 7,
+    es: { title: 'Automatización de marketing con IA', description: 'Marketing automation con inteligencia artificial: flujos de correo y WhatsApp, lead scoring, nurturing, recompra y cómo medir ventas reales.' },
+    en: { title: 'AI marketing automation', description: 'Marketing automation with artificial intelligence: email and WhatsApp flows, lead scoring, nurturing, repurchase and how to measure real sales.' },
+    fr: { title: 'Automatisation marketing avec l’IA', description: 'Automatisation marketing avec l’intelligence artificielle : flux e-mail et WhatsApp, lead scoring, nurturing, réachat et mesure des ventes réelles.' },
+  },
 ]
+
+/** Existing posts that also belong in a later category (added next to their first category, never replacing it). */
+const CATEGORY_LINKS: Record<string, string[]> = {
+  'tareas-que-puedes-automatizar-con-ia': ['automatizacion-ia'],
+  'chatbot-vs-agente-de-ia': ['automatizacion-ia'],
+  'agentes-de-voz-con-ia-para-negocios': ['automatizacion-ia'],
+  'automatizar-crm-con-ia': ['automatizacion-ia', 'marketing-automation-ia'],
+  'recuperar-carritos-abandonados-guia': ['marketing-automation-ia'],
+  'segmentacion-rfm-clientes': ['marketing-automation-ia'],
+  'prompts-para-equipos-de-ventas-y-atencion': ['marketing-automation-ia'],
+}
+
+export async function ensureCategoryLinks(payload: Payload): Promise<void> {
+  const owner = await payload.find({ collection: 'users', where: { roles: { contains: 'owner' } }, limit: 1, depth: 0 })
+  const user: any = owner.docs[0]
+  if (!user) return
+  if (!user.collection) user.collection = 'users'
+  const cats = await payload.find({ collection: 'categories', limit: 50, depth: 0, pagination: false })
+  const catId = new Map(cats.docs.map((c: any) => [c.slug, c.id]))
+  let n = 0
+  for (const [slug, extra] of Object.entries(CATEGORY_LINKS)) {
+    const found = await payload.find({ collection: 'posts', where: { slug: { equals: slug } }, limit: 1, depth: 0, locale: 'es' })
+    const post: any = found.docs[0]
+    if (!post) continue
+    const current: any[] = (post.categories || []).map((c: any) => (typeof c === 'object' ? c.id : c))
+    const add = extra.map((c) => catId.get(c)).filter((id) => id && !current.includes(id))
+    if (!add.length) continue
+    await payload.update({
+      collection: 'posts',
+      id: post.id,
+      locale: 'es',
+      user,
+      overrideAccess: true,
+      data: { categories: [...current, ...add], ...(post._status === 'published' ? { _status: 'published' } : {}) } as any,
+    })
+    n++
+  }
+  if (n) payload.logger.info(`Seed: ${n} posts linked to extra categories`)
+}
 
 export async function ensureExtraCategories(payload: Payload): Promise<void> {
   for (const c of EXTRA_CATEGORIES) {

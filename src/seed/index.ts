@@ -4,7 +4,7 @@ import { refreshAboutStory } from './about'
 import { anonymiseCompanies } from './anonymise'
 import { ensureFrench } from './french'
 import { LEGAL, refreshLegalPages } from './legal'
-import { attachArticleCovers, ensureExtraCategories, ensureFrenchPosts, ensureRichPosts, ensureSeoMeta, ensureStarterPosts, repairSpanishSkillGroups } from './posts'
+import { attachArticleCovers, ensureCategoryLinks, ensureExtraCategories, ensureFrenchPosts, ensureRichPosts, ensureSeoMeta, ensureStarterPosts, repairSpanishSkillGroups } from './posts'
 import { richText } from './richtext'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -61,7 +61,7 @@ export async function seed(payload: Payload): Promise<void> {
     const settings: any = await payload.findGlobal({ slug: 'site-settings', locale: 'es', fallbackLocale: false })
     if (settings?.tagline) {
       await repairHomePillars(payload)
-      for (const step of [repairSpanishSkillGroups, ensureExtraCategories, ensureStarterPosts, attachArticleCovers, refreshAboutStory, refreshLegalPages, ensureFrench, ensureFrenchPosts, ensureRichPosts, ensureSeoMeta, anonymiseCompanies]) {
+      for (const step of [repairSpanishSkillGroups, ensureExtraCategories, ensureStarterPosts, ensureCategoryLinks, attachArticleCovers, refreshAboutStory, refreshLegalPages, ensureFrench, ensureFrenchPosts, ensureRichPosts, ensureSeoMeta, anonymiseCompanies]) {
         try {
           await step(payload)
         } catch (err) {
