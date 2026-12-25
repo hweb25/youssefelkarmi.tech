@@ -8,6 +8,7 @@ export const isLocale = (v: string): v is Locale => (locales as readonly string[
 export const esSegments: Record<string, string> = {
   about: 'sobre-mi',
   experience: 'experiencia',
+  portfolio: 'portafolio',
   services: 'servicios',
   contact: 'contacto',
   shop: 'tienda',

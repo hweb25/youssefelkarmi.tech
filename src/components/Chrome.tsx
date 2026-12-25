@@ -22,6 +22,11 @@ export async function Header({ locale }: { locale: Locale }) {
       .map((c) => ({ id: `cat-${c.id}`, label: c.title, href: `/blog/category/${c.slug}`, description: null }))
     return { ...it, children: [...kids, ...extra] }
   })
+  // Portfolio sits right after Experience unless the CMS navigation already has it.
+  if (!items.some((it) => it.href === '/portfolio')) {
+    const at = items.findIndex((it) => it.href === '/experience')
+    items.splice(at + 1, 0, { id: 'portfolio', label: { es: 'Portafolio', en: 'Portfolio', fr: 'Portfolio' }[locale], href: '/portfolio', children: [] } as unknown as (typeof items)[number])
+  }
   return (
     <header className="site-header">
       <MenuCloser />

@@ -10,6 +10,7 @@ const dirname = path.dirname(__filename)
 const esSegments: Record<string, string> = {
   'sobre-mi': 'about',
   experiencia: 'experience',
+  portafolio: 'portfolio',
   servicios: 'services',
   contacto: 'contact',
   tienda: 'shop',

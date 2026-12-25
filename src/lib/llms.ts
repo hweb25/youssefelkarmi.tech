@@ -55,6 +55,7 @@ export async function buildLlms(full: boolean): Promise<string> {
   for (const [name, p] of [
     ['About', '/about'],
     ['Experience and case studies', '/experience'],
+    ['Portfolio: Balfour, ArtCarved, WeGut, X2B Shoes', '/portfolio'],
     ['Services', '/services'],
     ['Blog', '/blog'],
     ['Contact and booking', '/contact'],

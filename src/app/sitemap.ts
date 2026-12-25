@@ -50,7 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const siteUpdated = max((settings as any)?.updatedAt, undefined) ?? latest
 
-  const staticPaths = ['/', '/about', '/experience', '/blog', '/services', '/contact']
+  const staticPaths = ['/', '/about', '/experience', '/portfolio', '/blog', '/services', '/contact']
   const entries: MetadataRoute.Sitemap = []
 
   for (const p of staticPaths)
