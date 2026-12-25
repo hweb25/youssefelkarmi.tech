@@ -194,7 +194,7 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 .prose .rx-table { margin: 2.2em 0; }
 .prose .rx-table figcaption { margin: 0 0 10px; font-weight: 700; color: var(--ink); font-size: 0.95rem; }
 .rx-table__scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; -webkit-overflow-scrolling: touch; }
-.prose .rx-table table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.94rem; margin: 0; }
+.prose .rx-table table { display: table; overflow: visible; width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.94rem; margin: 0; }
 .prose .rx-table th, .prose .rx-table td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.45; }
 .prose .rx-table thead th { background: var(--ink); color: var(--paper, #fff); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 0; }
 .prose .rx-table tbody tr:last-child > * { border-bottom: 0; }
