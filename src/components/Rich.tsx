@@ -13,6 +13,17 @@ const textOf = (node: any): string =>
 /** H2/H3 get stable ids so the table of contents can link to them. */
 const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
+  // Affiliate links (/go/<key>) are marked sponsored and open in a new tab; other links keep the defaults.
+  link: ({ node, nodesToJSX }: any) => {
+    const url: string = node.fields?.url ?? ''
+    const aff = url.startsWith('/go/')
+    const newTab = aff || node.fields?.newTab
+    return (
+      <a href={url} rel={aff ? 'sponsored nofollow noopener' : newTab ? 'noopener noreferrer' : undefined} target={newTab ? '_blank' : undefined}>
+        {nodesToJSX({ nodes: node.children })}
+      </a>
+    )
+  },
   heading: ({ node, nodesToJSX }) => {
     const Tag = node.tag as 'h2' | 'h3' | 'h4'
     const id = slugify(textOf(node))

@@ -3,7 +3,7 @@ import { type NextRequest, NextResponse } from 'next/server'
 const LOCALES = ['es', 'en', 'fr']
 
 /** Paths that never get a language prefix. */
-const BYPASS = /^\/(admin|api|_next|feed|md|media|sitemap|robots|llms|icon|favicon|apple-touch|opengraph)|\.[a-z0-9]{2,5}$/i
+const BYPASS = /^\/(admin|api|go\/|_next|feed|md|media|sitemap|robots|llms|icon|favicon|apple-touch|opengraph)|\.[a-z0-9]{2,5}$/i
 
 /** Adds the language prefix: "/" → "/es" (or "/en" / "/fr" for English or French browsers), "/blog" → "/es/blog". */
 export function proxy(req: NextRequest) {

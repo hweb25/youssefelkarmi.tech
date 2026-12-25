@@ -1,11 +1,13 @@
 import { href, type Locale } from '../lib/i18n'
+import { affiliateHref } from '../lib/affiliates'
 import { SERVICE_PAGES, servicePath } from '../lib/service-pages'
 
 /** Builds Lexical rich-text JSON from simple blocks ("## " prefix = H2, "- " prefix = bullet). */
 const text = (t: string) => ({ type: 'text', text: t, format: 0, detail: 0, mode: 'normal', style: '', version: 1 })
 
-/** Internal link targets: "blog:<slug>", "service:<Spanish service slug>" or a site path ("/contact"). */
+/** Internal link targets: "aff:<affiliate key>" (→ /go/<key>, rel sponsored), "blog:<slug>", "service:<Spanish service slug>" or a site path ("/contact"). */
 function resolve(target: string, locale: Locale): string {
+  if (target.startsWith('aff:')) return affiliateHref(target.slice(4))
   if (target.startsWith('blog:')) return href(locale, `/blog/${target.slice(5)}`)
   if (target.startsWith('service:')) {
     const slug = target.slice(8)
