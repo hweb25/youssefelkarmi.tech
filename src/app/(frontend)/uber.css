@@ -196,7 +196,7 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 .rx-table__scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; -webkit-overflow-scrolling: touch; }
 .prose .rx-table table { display: table; overflow: visible; width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.94rem; margin: 0; }
 .prose .rx-table th, .prose .rx-table td { padding: 13px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); line-height: 1.45; }
-.prose .rx-table thead th { background: var(--accent); color: var(--accent-ink); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 0; }
+.prose .rx-table thead th { background: var(--secondary); color: var(--secondary-ink); font-size: 0.82rem; letter-spacing: 0.04em; text-transform: uppercase; border-bottom: 0; }
 .prose .rx-table tbody tr:last-child > * { border-bottom: 0; }
 .prose .rx-table tbody tr:nth-child(even) { background: var(--bg-soft); }
 .prose .rx-table tbody th { font-weight: 700; }
@@ -205,11 +205,11 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 .prose .rx-callout { display: flex; gap: 14px; margin: 1.8em 0; padding: 18px 20px; border-radius: 16px; background: var(--bg-soft); border: 1px solid var(--line); }
 .prose .rx-callout--warning { border-color: var(--ink); }
 .prose .rx-callout--example { border-left: 4px solid var(--ink); }
-.rx-callout__icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 0.9rem; }
+.rx-callout__icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--secondary); color: var(--secondary-ink); font-weight: 800; font-size: 0.9rem; }
 .prose .rx-callout p { margin: 0; }
 .prose .rx-callout .rx-callout__title { font-weight: 800; margin-bottom: 4px; }
 .prose .rx-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 2em 0; }
-.prose .rx-stats > div { padding: 18px; border-radius: 16px; background: var(--accent); color: var(--accent-ink); }
+.prose .rx-stats > div { padding: 18px; border-radius: 16px; background: var(--secondary); color: var(--secondary-ink); }
 .prose .rx-stats strong { display: block; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.05; letter-spacing: -0.03em; }
 .prose .rx-stats span { display: block; margin-top: 6px; font-size: 0.88rem; opacity: 0.78; line-height: 1.35; }
 
@@ -265,8 +265,8 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 .tabs__list { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
 .tab { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 10px 8px 18px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--paper); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: background-color .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
 .tab__n { display: inline-grid; place-items: center; min-width: 28px; height: 28px; padding: 0 8px; border-radius: 999px; background: var(--bg-soft); font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.tab[aria-current='page'] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.tab[aria-current='page'] .tab__n { background: var(--accent-ink); color: var(--accent); }
+.tab[aria-current='page'] { background: var(--secondary); color: var(--secondary-ink); border-color: var(--secondary); }
+.tab[aria-current='page'] .tab__n { background: var(--secondary-ink); color: var(--secondary); }
 @media (hover: hover) { .tab:hover:not([aria-current='page']) { border-color: var(--ink); transform: translateY(-1px); } }
 .tab:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 @media (max-width: 760px) {
@@ -283,3 +283,10 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 
 /* WCAG 2.2 target size: breadcrumb links get a 24px+ tap area. */
 .crumbs a { display: inline-block; padding: 4px 0; min-height: 24px; }
+
+/* Secondary olive accents: kicker pills, tab counts, pagination, pillar link and callout edge. */
+.kicker { color: var(--secondary); border-color: color-mix(in srgb, var(--secondary) 45%, transparent); }
+.tab__n { background: color-mix(in srgb, var(--secondary) 14%, var(--paper)); color: var(--secondary); }
+.pager ol a[aria-current='page'] { background: var(--secondary); color: var(--secondary-ink); }
+.cat-pillar a { text-decoration-color: var(--secondary); text-decoration-thickness: 2px; }
+.prose a { text-decoration-color: var(--secondary); text-decoration-thickness: 2px; }

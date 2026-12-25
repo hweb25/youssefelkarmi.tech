@@ -3,13 +3,13 @@
    Light, open layout; soft colour blooms; rounded cards; pill buttons;
    colour-coded words. Every colour is a token, so light and dark share it all.
    ========================================================================== */
-/* Three colours only: cream (paper), warm charcoal (ink) and olive green (accent).
-   Every other shade is mixed from these three. Olive on cream is 7.5:1 (WCAG AAA). */
+/* Three colours only: black (primary), cream (paper) and olive green (secondary).
+   Every other shade is mixed from these three. Black on cream is 18:1 and olive on cream 7.5:1 (WCAG AAA). */
 :root {
   --cream: #f5f0e8;
-  --charcoal: #26241f;
+  --charcoal: #000000;
   --olive: #465036;
-  --dark: color-mix(in srgb, var(--olive) 78%, var(--charcoal));
+  --dark: var(--charcoal);
   --dark-2: color-mix(in srgb, var(--dark) 88%, var(--cream));
   --dark-3: color-mix(in srgb, var(--dark) 80%, var(--cream));
   --dark-4: color-mix(in srgb, var(--dark) 60%, var(--cream));
@@ -17,13 +17,15 @@
   --cream-2: color-mix(in srgb, var(--cream) 90%, var(--olive));
   --paper: var(--cream);
   --ink: var(--charcoal);
-  --accent: var(--olive);
+  --accent: var(--charcoal);
   --accent-ink: var(--cream);
+  --secondary: var(--olive);
+  --secondary-ink: var(--cream);
   color-scheme: light;
 }
-:root[data-theme='dark'] { --paper: #1c2018; --ink: var(--cream); --accent: #bcc6a3; --accent-ink: #1c2018; color-scheme: dark; }
+:root[data-theme='dark'] { --paper: #000000; --ink: var(--cream); --accent: var(--cream); --accent-ink: #000000; --secondary: #bcc6a3; --secondary-ink: #000000; color-scheme: dark; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) { --paper: #1c2018; --ink: var(--cream); --accent: #bcc6a3; --accent-ink: #1c2018; color-scheme: dark; }
+  :root:not([data-theme='light']) { --paper: #000000; --ink: var(--cream); --accent: var(--cream); --accent-ink: #000000; --secondary: #bcc6a3; --secondary-ink: #000000; color-scheme: dark; }
 }
 :root, :root[data-theme='dark'], :root:not([data-theme='light']) {
   --bg: var(--paper);
