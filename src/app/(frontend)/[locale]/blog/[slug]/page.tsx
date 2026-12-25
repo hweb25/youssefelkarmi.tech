@@ -2,12 +2,12 @@ import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 
 import { NewsletterForm } from '@/components/Forms'
-import { headingsOf, Rich } from '@/components/Rich'
+import { headingsOf, Rich, videosOf } from '@/components/Rich'
 import { Breadcrumbs, Img, JsonLd, PostCard } from '@/components/ui'
 import type { Category, Post } from '@/payload-types'
 import { findRedirect, getPost, getPostLocales, getPosts, getSettings, mediaOf } from '@/lib/data'
 import { absolute, formatDate, href, isLocale, t } from '@/lib/i18n'
-import { articleSchema, breadcrumbSchema, faqSchema, graph } from '@/lib/jsonld'
+import { articleSchema, breadcrumbSchema, faqSchema, graph, videoSchema } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
 import { serviceForCategory, servicePath } from '@/lib/service-pages'
 
@@ -252,6 +252,7 @@ export default async function PostPage({ params }: Props) {
           articleSchema(post, locale),
           breadcrumbSchema(crumbs),
           post.faq?.length ? faqSchema(post.faq) : null,
+          ...videosOf(post.content).map((v) => videoSchema(v, post.excerpt || undefined)),
         )}
       />
     </article>

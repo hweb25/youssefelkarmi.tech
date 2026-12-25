@@ -71,6 +71,7 @@ const cells = (line: string) =>
  * "![alt](/blog/x.jpg \"caption\")" image · "| a | b |" table rows (first row = header, "|---|" ignored; "Table: caption" line before it)
  * "> text" tip · ">e text" example · ">! text" warning (an optional "**Title**" opens the text)
  * "%% value | label" key figure (consecutive lines form one row)
+ * "@@ youtubeId | title | YYYY-MM-DD upload date | caption" YouTube video (click-to-play, VideoObject schema)
  */
 function blocks(lines: string[], locale: Locale) {
   const out: any[] = []
@@ -102,6 +103,9 @@ function blocks(lines: string[], locale: Locale) {
         body = body.charAt(0).toUpperCase() + body.slice(1)
       }
       out.push(block({ blockType: 'callout', tone, title, text: body }))
+    } else if (line.startsWith('@@ ')) {
+      const [youtubeId, title, uploadDate, caption] = line.slice(3).split('|').map((x) => x.trim())
+      out.push(block({ blockType: 'video', youtubeId, title, uploadDate: uploadDate ?? '', caption: caption ?? '' }))
     } else if (line.startsWith('%% ')) {
       const [value, label] = line.slice(3).split('|').map((x) => x.trim())
       if (prev?.type === 'block' && prev.fields.blockType === 'stats') prev.fields.items.push({ value, label })

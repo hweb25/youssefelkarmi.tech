@@ -4,6 +4,8 @@ import React from 'react'
 
 import { slugify } from '@/fields/slug'
 
+import { YouTube } from './YouTube'
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const textOf = (node: any): string =>
   typeof node?.text === 'string' ? node.text : Array.isArray(node?.children) ? node.children.map(textOf).join('') : ''
@@ -81,6 +83,11 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
         </aside>
       )
     },
+    video: ({ node }: any) => {
+      const f = node.fields
+      if (!/^[A-Za-z0-9_-]{11}$/.test(f.youtubeId ?? '')) return null
+      return <YouTube id={f.youtubeId} title={f.title ?? ''} caption={f.caption} />
+    },
     stats: ({ node }: any) => {
       const items: { value: string; label: string }[] = Array.isArray(node.fields.items) ? node.fields.items : []
       return (
@@ -109,4 +116,13 @@ export function headingsOf(data: unknown): { id: string; text: string; level: 2 
     .filter((n: any) => n.type === 'heading' && (n.tag === 'h2' || n.tag === 'h3'))
     .map((n: any) => ({ id: slugify(textOf(n)), text: textOf(n), level: n.tag === 'h2' ? 2 : 3 }))
     .filter((h: { id: string }) => h.id)
+}
+
+/** YouTube blocks in a body, for the VideoObject schema. */
+export function videosOf(data: unknown): { youtubeId: string; title: string; uploadDate?: string; caption?: string }[] {
+  const root = (data as any)?.root
+  if (!root?.children) return []
+  return root.children
+    .filter((n: any) => n.type === 'block' && n.fields?.blockType === 'video' && /^[A-Za-z0-9_-]{11}$/.test(n.fields.youtubeId ?? ''))
+    .map((n: any) => n.fields)
 }

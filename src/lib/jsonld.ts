@@ -115,4 +115,16 @@ export function faqSchema(faq: { question: string; answer: string }[]) {
   }
 }
 
+export function videoSchema(v: { youtubeId: string; title: string; uploadDate?: string; caption?: string }, pageDescription?: string) {
+  return {
+    '@type': 'VideoObject',
+    name: v.title,
+    description: v.caption || pageDescription || v.title,
+    thumbnailUrl: `https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`,
+    uploadDate: v.uploadDate || undefined,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtubeId}`,
+    contentUrl: `https://www.youtube.com/watch?v=${v.youtubeId}`,
+  }
+}
+
 export const graph = (...nodes: unknown[]) => ({ '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) })

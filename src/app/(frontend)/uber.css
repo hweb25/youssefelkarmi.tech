@@ -219,3 +219,15 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 .related-more a { color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.4; }
 .related-more a:hover { text-decoration: underline; }
 .related-more__title { margin: 40px 0 0; font-size: 1.1rem; }
+
+/* YouTube block: thumbnail first, player only after a click. */
+.prose .rx-video { margin: 2em 0; }
+.prose .rx-video__frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #000; }
+.prose .rx-video__frame button { all: unset; cursor: pointer; position: absolute; inset: 0; display: grid; place-items: center; }
+.prose .rx-video__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; margin: 0; border-radius: 0; }
+.prose .rx-video__play { position: relative; width: 72px; height: 50px; border-radius: 14px; background: rgba(0, 0, 0, 0.75); display: grid; place-items: center; transition: transform 0.15s; }
+.prose .rx-video__frame button:hover .rx-video__play, .prose .rx-video__frame button:focus-visible .rx-video__play { transform: scale(1.08); }
+.prose .rx-video__frame button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.prose .rx-video__play::after { content: ''; border-left: 18px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent; margin-left: 4px; }
+.prose .rx-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.prose .rx-video figcaption { margin-top: 0.6em; font-size: 0.9em; opacity: 0.75; }

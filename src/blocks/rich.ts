@@ -37,4 +37,15 @@ export const StatsBlock: Block = {
   fields: [{ name: 'items', type: 'json', required: true, admin: { description: 'Array of { value, label }' } }],
 }
 
-export const RICH_BLOCKS = [FigureBlock, TableBlock, CalloutBlock, StatsBlock]
+export const VideoBlock: Block = {
+  slug: 'video',
+  labels: { singular: 'YouTube video', plural: 'YouTube videos' },
+  fields: [
+    { name: 'youtubeId', type: 'text', required: true, admin: { description: 'The id after watch?v=, e.g. dQw4w9WgXcQ' } },
+    { name: 'title', type: 'text', required: true },
+    { name: 'uploadDate', type: 'text', admin: { description: 'YYYY-MM-DD, for the VideoObject schema' } },
+    { name: 'caption', type: 'text' },
+  ],
+}
+
+export const RICH_BLOCKS = [FigureBlock, TableBlock, CalloutBlock, StatsBlock, VideoBlock]
