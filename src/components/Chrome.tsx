@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { getLegalPages, getNavigation, getSettings } from '@/lib/data'
+import { getCategories, getLegalPages, getNavigation, getSettings } from '@/lib/data'
 import { href, t, type Locale } from '@/lib/i18n'
 import { CookieSettingsButton } from './CookieConsent'
 
@@ -10,9 +10,18 @@ import { MenuCloser } from './MenuCloser'
 import { ThemeToggle } from './ThemeToggle'
 
 export async function Header({ locale }: { locale: Locale }) {
-  const [nav, settings] = await Promise.all([getNavigation(locale), getSettings(locale)])
+  const [nav, settings, cats] = await Promise.all([getNavigation(locale), getSettings(locale), getCategories(locale)])
   const d = t(locale)
-  const items = nav.header ?? []
+  // The Blog item lists every category, so a new category shows up in the menu without editing the navigation.
+  const items = (nav.header ?? []).map((it) => {
+    if (it.href !== '/blog') return it
+    const kids = it.children ?? []
+    const have = new Set(kids.map((k) => k.href))
+    const extra = cats
+      .filter((c) => !have.has(`/blog/category/${c.slug}`))
+      .map((c) => ({ id: `cat-${c.id}`, label: c.title, href: `/blog/category/${c.slug}`, description: null }))
+    return { ...it, children: [...kids, ...extra] }
+  })
   return (
     <header className="site-header">
       <MenuCloser />
