@@ -212,3 +212,10 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 .prose .rx-stats > div { padding: 18px; border-radius: 16px; background: var(--ink); color: var(--paper, #fff); }
 .prose .rx-stats strong { display: block; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.05; letter-spacing: -0.03em; }
 .prose .rx-stats span { display: block; margin-top: 6px; font-size: 0.88rem; opacity: 0.78; line-height: 1.35; }
+
+/* Compact "more articles" link lists (post pages and service pages). */
+.related-more { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px 28px; }
+.related-more li { border-top: 1px solid var(--line); padding-top: 10px; }
+.related-more a { color: var(--ink); text-decoration: none; font-weight: 600; line-height: 1.4; }
+.related-more a:hover { text-decoration: underline; }
+.related-more__title { margin: 40px 0 0; font-size: 1.1rem; }

@@ -52,11 +52,17 @@ export default async function PostPage({ params }: Props) {
   const cat = (post.categories ?? []).find((c): c is Category => typeof c === 'object')
   const headings = headingsOf(post.content)
 
-  let related = (post.relatedPosts ?? []).filter((p): p is Post => typeof p === 'object').slice(0, 3)
-  if (related.length < 3) {
-    const more = await getPosts(locale, { limit: 4, category: cat?.id, exclude: post.id })
-    related = [...related, ...more.docs.filter((p) => !related.some((r) => r.id === p.id)) as Post[]].slice(0, 3)
-  }
+  // Related articles: the ones picked in the admin first, then the post's neighbours in a fixed ring
+  // over its category (next and previous by date). Every article is linked from the same number of
+  // others, so older articles are never left without internal links.
+  const picked = (post.relatedPosts ?? []).filter((p): p is Post => typeof p === 'object')
+  const pool = ((await getPosts(locale, { limit: 300, category: cat?.id })).docs as Post[]).slice().reverse()
+  const ring = pool.length > 1 ? pool : ((await getPosts(locale, { limit: 300 })).docs as Post[]).slice().reverse()
+  const at = ring.findIndex((p) => p.id === post.id)
+  const neighbours: Post[] = []
+  if (at >= 0) for (const step of [1, -1, 2, -2, 3, -3, 4, -4]) neighbours.push(ring[(at + step + ring.length * 4) % ring.length])
+  const related: Post[] = []
+  for (const p of [...picked, ...neighbours]) if (p.id !== post.id && !related.some((r) => r.id === p.id) && related.length < 6) related.push(p)
 
   const url = absolute(href(locale, `/blog/${slug}`))
   const crumbs = [
@@ -216,10 +222,27 @@ export default async function PostPage({ params }: Props) {
           <div className="wrap">
             <h2>{d.related}</h2>
             <div className="grid" style={{ marginTop: 32 }}>
-              {related.map((p) => (
+              {related.slice(0, 3).map((p) => (
                 <PostCard key={p.id} post={p} locale={locale} d={d} />
               ))}
             </div>
+            {related.length > 3 ? (
+              <ul className="related-more">
+                {related.slice(3).map((p) => (
+                  <li key={p.id}>
+                    <Link href={href(locale, `/blog/${p.slug}`)}>{p.title}</Link>
+                  </li>
+                ))}
+                {cat ? (
+                  <li>
+                    <Link href={href(locale, `/blog/category/${cat.slug}`)}>
+                      {({ es: 'Todos los artículos de ', en: 'All articles in ', fr: 'Tous les articles : ' } as const)[locale]}
+                      {cat.title}
+                    </Link>
+                  </li>
+                ) : null}
+              </ul>
+            ) : null}
           </div>
         </section>
       ) : null}

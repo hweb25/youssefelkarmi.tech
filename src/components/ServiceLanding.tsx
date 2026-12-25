@@ -40,12 +40,16 @@ export async function ServiceLanding({ locale, service, sub, bookingUrl }: { loc
   // Latest articles from the blog categories that match this service.
   const wanted = categoriesForService(service)
   const cats = wanted.length ? (await getCategories(locale)).filter((cat) => wanted.includes(String(cat.slug))) : []
-  const articles = (
-    await Promise.all(cats.map((cat) => getPosts(locale, { category: cat.id, limit: 3 }).then((r) => r.docs)))
+  // Every article of the matching categories: three as cards, the rest as a list, so each guide is
+  // linked from its service page.
+  const allArticles = (
+    await Promise.all(cats.map((cat) => getPosts(locale, { category: cat.id, limit: 300 }).then((r) => r.docs)))
   )
     .flat()
+    .filter((a, i, arr) => arr.findIndex((b) => b.id === a.id) === i)
     .sort((a, b) => String(b.publishedAt ?? '').localeCompare(String(a.publishedAt ?? '')))
-    .slice(0, 3)
+  const articles = allArticles.slice(0, 3)
+  const moreArticles = allArticles.slice(3)
   const L = {
     forWho: tr('¿Para quién es?', 'Who is it for?', 'Pour qui ?'),
     deliverables: tr('Qué incluye', "What's included", 'Ce qui est inclus'),
@@ -201,6 +205,18 @@ export async function ServiceLanding({ locale, service, sub, bookingUrl }: { loc
               </li>
             ))}
           </ul>
+          {moreArticles.length ? (
+            <>
+              <h3 className="related-more__title">{tr('Más guías sobre este tema', 'More guides on this topic', 'Autres guides sur ce thème')}</h3>
+              <ul className="related-more">
+                {moreArticles.map((a) => (
+                  <li key={a.slug}>
+                    <Link href={href(locale, `/blog/${a.slug}`)}>{a.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
         </section>
       ) : null}
 
