@@ -57,6 +57,7 @@ const PILLAR: Record<string, string> = {
   ecommerce: 'ia-en-ecommerce-de-punta-a-punta',
   viajes: 'tulum-vs-playa-del-carmen-vs-merida-trabajo-remoto',
   'quintana-roo': 'coworking-en-tulum',
+  'meetups-merida': 'meetup-wordpress-merida-inicio-de-la-comunidad',
 }
 
 /** Category = pillar hub that links to every cluster post in the topic. */

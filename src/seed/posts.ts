@@ -972,6 +972,13 @@ const EXTRA_CATEGORIES = [
     en: { title: 'Tulum and Quintana Roo', description: 'Remote work in Tulum, Playa del Carmen and Cancún: coworking spaces, where to stay, what happened to Selina Tulum and comparisons for digital nomads.' },
     fr: { title: 'Tulum et Quintana Roo', description: 'Télétravailler à Tulum, Playa del Carmen et Cancún : coworkings, où loger, ce qui est arrivé à Selina Tulum et comparatifs pour nomades numériques.' },
   },
+  {
+    slug: 'meetups-merida',
+    order: 10,
+    es: { title: 'Meetups WordPress Mérida', description: 'Los meetups de la comunidad WordPress Mérida que organicé de 2022 a 2026: agendas, temas, guías prácticas de WordPress y WooCommerce y cómo sumarte.' },
+    en: { title: 'WordPress Mérida meetups', description: 'The WordPress Mérida community meetups I organised from 2022 to 2026: agendas, topics, practical WordPress and WooCommerce guides and how to join.' },
+    fr: { title: 'Meetups WordPress Mérida', description: 'Les meetups de la communauté WordPress Mérida que j’ai organisés de 2022 à 2026 : programmes, thèmes, guides WordPress et WooCommerce et comment participer.' },
+  },
 ]
 
 /** Existing posts that also belong in a later category (added next to their first category, never replacing it). */
