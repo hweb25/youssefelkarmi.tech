@@ -20,7 +20,15 @@ export async function generateMetadata({ params }: Props) {
         es: 'Sobre Youssef El Karmi: Senior Product Owner y consultor SEO en CDMX',
         en: 'About Youssef El Karmi: Senior Product Owner & SEO consultant, Mexico City',
         fr: 'À propos de Youssef El Karmi : Senior Product Owner et consultant SEO à Mexico',
-      }[locale], description: about.intro, meta: about.meta, type: 'profile' })
+      }[locale],
+    description: {
+      es: 'Senior Product Owner y consultor SEO en Ciudad de México: 12+ años en e-commerce, retail y búsqueda, 4 idiomas y resultados medibles. Trayectoria y método.',
+      en: 'Senior Product Owner and SEO consultant in Mexico City: 12+ years in e-commerce, retail and search, 4 languages and measurable results. Background and method.',
+      fr: 'Senior Product Owner et consultant SEO à Mexico : plus de 12 ans en e-commerce, retail et recherche, 4 langues, résultats mesurables. Parcours et méthode.',
+    }[locale] || about.intro,
+    meta: about.meta,
+    type: 'profile',
+  })
 }
 
 export default async function About({ params }: Props) {

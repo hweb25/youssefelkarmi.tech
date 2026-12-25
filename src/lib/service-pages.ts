@@ -154,7 +154,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         title: 'Consultoría de producto y Product Owner en México',
         metaTitle: 'Consultor de producto y Product Owner en México | Youssef El Karmi',
         metaDescription:
-          'Product Owner senior con 12+ años en e-commerce, retail y ERP. Discovery, backlog, BRD, UAT e integraciones. Contrato largo, corto o por proyecto.',
+          'Product Owner senior con 12+ años en e-commerce, retail y ERP: 43 sprints y cero defectos críticos al lanzar dos tiendas. Por contrato, por sprint o por proyecto.',
         keywords: ['consultor de producto', 'product owner freelance', 'product owner México', 'product manager por contrato', 'consultoría de producto digital', 'business systems analyst'],
         answer:
           'Youssef El Karmi es Product Owner y consultor de producto en Ciudad de México con más de 12 años de experiencia. Ayuda a empresas a definir qué construir, priorizar el backlog y llevar productos de e-commerce, retail y sistemas empresariales a producción sin defectos críticos.',
@@ -260,8 +260,8 @@ export const SERVICE_PAGES: ServicePage[] = [
         copy: P(
           {
             title: 'Discovery y requisitos (BRD, SDD, historias de usuario)',
-            metaTitle: 'Discovery de producto y documentos BRD/SDD | Youssef El Karmi',
-            metaDescription: 'Discovery de producto y documentación de requisitos: BRD, SDD, especificaciones funcionales e historias de usuario listas para desarrollo.',
+            metaTitle: 'Redacción de BRD, SDD e historias de usuario | Youssef El Karmi',
+            metaDescription: 'Discovery y documentación de requisitos por un Product Owner senior: BRD, SDD, especificaciones e historias de usuario que tu equipo puede construir sin dudas.',
             keywords: ['discovery de producto', 'documento BRD', 'documento SDD', 'requisitos funcionales', 'historias de usuario', 'especificación funcional'],
             answer: 'El discovery convierte una idea o un problema de negocio en requisitos claros antes de escribir código. Youssef El Karmi entrega BRD, SDD, especificaciones funcionales e historias de usuario que el equipo técnico puede estimar y construir.',
             forWho: ['Empresas que van a contratar desarrollo y necesitan un alcance claro.', 'Equipos que reciben pedidos vagos del negocio.', 'Proyectos de integración con muchos sistemas y áreas involucradas.'],
@@ -281,8 +281,8 @@ export const SERVICE_PAGES: ServicePage[] = [
           },
           {
             title: 'Discovery and requirements (BRDs, SDDs, user stories)',
-            metaTitle: 'Product Discovery & BRD/SDD Documentation | Youssef El Karmi',
-            metaDescription: 'Product discovery and requirements documentation: BRDs, SDDs, functional specs and development-ready user stories.',
+            metaTitle: 'BRD, SDD & User Story Writing for Hire | Youssef El Karmi',
+            metaDescription: 'Discovery and requirements writing by a senior Product Owner: BRDs, SDDs, functional specs and user stories your developers can build without guesswork.',
             keywords: ['product discovery', 'business requirements document', 'system design document', 'functional requirements', 'user stories', 'functional specification'],
             answer: 'Discovery turns an idea or a business problem into clear requirements before any code is written. Youssef El Karmi delivers BRDs, SDDs, functional specs and user stories that engineering can estimate and build.',
             forWho: ['Companies about to hire development and needing a clear scope.', 'Teams receiving vague requests from the business.', 'Integration projects with many systems and departments.'],

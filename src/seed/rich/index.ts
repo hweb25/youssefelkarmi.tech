@@ -3,10 +3,12 @@ import type { Locale } from '../../lib/i18n'
 import { RICH_BATCH_1 } from './batch1'
 import { RICH_BATCH_2 } from './batch2'
 import { RICH_BATCH_3 } from './batch3'
+import { RICH_BATCH_4 } from './batch4'
 
 /** Long-form article bodies by slug; each replaces the starter body in all three languages. */
 export const RICH_BODIES: Record<string, Record<Locale, string[]>> = {
   ...RICH_BATCH_1,
   ...RICH_BATCH_2,
   ...RICH_BATCH_3,
+  ...RICH_BATCH_4,
 }

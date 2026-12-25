@@ -26,9 +26,9 @@ export const SEO_META: Record<string, { es: Pair; en: Pair; fr: Pair }> = {
     fr: ['SEO au Mexique : guide 2027 pour positionner votre entreprise', 'Positionner une entreprise sur Google au Mexique : bases techniques, mots-clés en espagnol mexicain, SEO local et visibilité dans l’IA.'],
   },
   'como-elegir-consultor-seo-en-mexico': {
-    es: ['Consultor SEO en México: cómo elegirlo y qué preguntar', 'Antes de contratar un consultor SEO en México o CDMX: qué debe incluir el servicio, de qué depende el precio y 5 señales de alerta.'],
-    en: ['How to Choose an SEO Consultant in Mexico (Checklist)', 'Hiring an SEO consultant in Mexico? What a good service includes, what drives the price, the questions to ask and the red flags to avoid.'],
-    fr: ['Choisir un consultant SEO au Mexique : la checklist', 'Avant d’engager un consultant SEO au Mexique : ce que doit inclure le service, ce qui fait le prix, les questions à poser et les signaux d’alerte.'],
+    es: ['Contratar consultoría SEO: qué preguntar antes de firmar', 'Antes de contratar un servicio de consultoría SEO: qué debe incluir, de qué depende el precio, las preguntas clave y 5 señales de alerta. Con checklist.'],
+    en: ['Hiring an SEO Consultant: Questions to Ask First', 'Hiring an SEO consultant in Mexico? What a good service includes, what drives the price, the questions to ask and the red flags to avoid.'],
+    fr: ['Engager un consultant SEO : les questions à poser', 'Avant d’engager un consultant SEO au Mexique : ce que doit inclure le service, ce qui fait le prix, les questions à poser et les signaux d’alerte.'],
   },
   'seo-local-mexico-google-maps': {
     es: ['SEO local en México: aparece en Google Maps en 6 pasos', 'Cómo salir en Google Maps en CDMX, Guadalajara y Monterrey: perfil de empresa, reseñas, páginas por sucursal y datos estructurados.'],
@@ -61,14 +61,14 @@ export const SEO_META: Record<string, { es: Pair; en: Pair; fr: Pair }> = {
     fr: ['Programme de fidélité qui génère du réachat : 6 clés', 'Concevoir un programme de fidélité qui fait revenir les clients : avantages, données unifiées, messages déclenchés et mesure du réachat.'],
   },
   'como-escribir-un-brd-que-tu-equipo-si-use': {
-    es: ['Cómo escribir un BRD que tu equipo sí use (estructura)', 'Estructura de un BRD corto y verificable para proyectos de e-commerce y ERP: problema, alcance, requisitos probables y paso al backlog.'],
-    en: ['How to Write a BRD Your Team Will Actually Use', 'A short, testable business requirements document for e-commerce and ERP projects: problem, scope, testable requirements and the link to the backlog.'],
-    fr: ['Rédiger un BRD que votre équipe utilisera vraiment', 'La structure d’un BRD court et vérifiable pour les projets e-commerce et ERP : problème, périmètre, exigences testables et lien au backlog.'],
+    es: ['BRD: qué es, estructura y ejemplo de requisitos', 'Qué es un BRD y cómo escribirlo en 6 secciones: problema, alcance, requisitos que se pueden probar, reglas de negocio y paso al backlog. Con ejemplos reales.'],
+    en: ['BRD: What It Is, Structure and Requirement Examples', 'What a business requirements document is and how to write one in 6 sections: problem, scope, testable requirements, business rules and the backlog link.'],
+    fr: ['BRD : définition, structure et exemples d’exigences', 'Qu’est-ce qu’un BRD et comment le rédiger en 6 sections : problème, périmètre, exigences testables, règles métier et lien avec le backlog. Avec exemples.'],
   },
   'priorizar-backlog-moscow-vs-rice': {
-    es: ['MoSCoW vs RICE: cómo priorizar el backlog sin pleitos', 'Cuándo usar MoSCoW, cuándo RICE y cómo combinarlos para explicar cada decisión del backlog al negocio. Con plantilla sencilla.'],
+    es: ['MoSCoW vs RICE: cuál usar para priorizar (con plantilla)', 'MoSCoW para fechas fijas, RICE para comparar ideas: cómo calcular cada uno, cómo combinarlos y una plantilla para explicar cada decisión del backlog.'],
     en: ['MoSCoW vs RICE: Prioritize Your Backlog Without Fights', 'When to use MoSCoW, when RICE, and how to combine them so every backlog decision can be explained to the business. Simple template included.'],
-    fr: ['MoSCoW ou RICE : prioriser le backlog sans conflit', 'Quand utiliser MoSCoW, quand RICE, et comment les combiner pour expliquer chaque décision au métier. Avec un gabarit simple.'],
+    fr: ['MoSCoW ou RICE : lequel choisir pour prioriser (modèle)', 'MoSCoW pour une date fixe, RICE pour comparer des idées : comment les calculer, les combiner et un modèle pour justifier chaque décision du backlog.'],
   },
   'ia-en-ecommerce-de-punta-a-punta': {
     es: ['IA en e-commerce: 5 etapas donde sí aporta valor', 'Dónde aplicar inteligencia artificial en una tienda en línea: contenido, búsqueda, pronóstico de demanda, segmentos y mensajes. Por dónde empezar.'],
@@ -86,3 +86,18 @@ export const SEO_META: Record<string, { es: Pair; en: Pair; fr: Pair }> = {
     fr: ['Intégrer ERP et boutique en ligne sans erreurs de stock', 'Relier ERP, e-commerce et caisse : responsabilité des données, flux, identifiant produit stable et validation SQL avant le lancement.'],
   },
 }
+
+/**
+ * Titles this file used before. A stored SEO title equal to one of these was written by the seed,
+ * not by the owner in the admin, so ensureSeoMeta may replace it with the current one.
+ */
+export const SEO_META_PREVIOUS: string[] = [
+  'Consultor SEO en México: cómo elegirlo y qué preguntar',
+  'How to Choose an SEO Consultant in Mexico (Checklist)',
+  'Choisir un consultant SEO au Mexique : la checklist',
+  'Cómo escribir un BRD que tu equipo sí use (estructura)',
+  'How to Write a BRD Your Team Will Actually Use',
+  'Rédiger un BRD que votre équipe utilisera vraiment',
+  'MoSCoW vs RICE: cómo priorizar el backlog sin pleitos',
+  'MoSCoW ou RICE : prioriser le backlog sans conflit',
+]

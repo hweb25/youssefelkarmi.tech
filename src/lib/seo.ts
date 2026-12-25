@@ -23,11 +23,20 @@ type BuildArgs = {
   keywords?: string[]
 }
 
+/** Shortens a description to about 158 characters at a word boundary, never mid-word. */
+function clip(text: string, max = 158): string {
+  const t = text.replace(/\s+/g, ' ').trim()
+  if (t.length <= max) return t
+  const cut = t.slice(0, max - 1)
+  const end = cut.lastIndexOf(' ')
+  return (end > 100 ? cut.slice(0, end) : cut).replace(/[\s,;:.\-–—]+$/, '') + '…'
+}
+
 export function buildMetadata(a: BuildArgs): Metadata {
   const full = a.meta?.title || a.title
   // Google cuts titles at about 60 characters: drop the brand suffix rather than lose the topic.
   const title = full.length > 62 ? full.replace(/\s*\|\s*Youssef El Karmi$/, '') : full
-  const description = (a.meta?.description || a.description || '').slice(0, 160) || undefined
+  const description = clip(a.meta?.description || a.description || '') || undefined
   const img = mediaOf(a.meta?.image) ?? mediaOf(a.image)
   // Pages without their own image get a generated, branded preview card.
   const ogUrl = img?.sizes?.og?.url ?? img?.url ?? ogImagePath(title, a.locale)

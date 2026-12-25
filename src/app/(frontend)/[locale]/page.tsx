@@ -22,7 +22,12 @@ export async function generateMetadata({ params }: Props) {
     locale,
     path: '/',
     title: home.heroTitle,
-    description: home.heroText,
+    description:
+      {
+        es: 'Product Owner y consultor SEO en Ciudad de México. 12+ años con tiendas en línea, CRM y SEO: +20% de ingresos al año en 5 marcas y +15% de conversión.',
+        en: 'Product Owner and SEO consultant in Mexico City. 12+ years with online stores, CRM and SEO: +20% yearly revenue across 5 brands and +15% conversion.',
+        fr: 'Product Owner et consultant SEO à Mexico. Plus de 12 ans en e-commerce, CRM et SEO : +20 % de chiffre d’affaires par an sur 5 marques et +15 % de conversion.',
+      }[locale] || home.heroText,
     meta: home.meta,
     image: home.heroImage,
     type: 'profile',

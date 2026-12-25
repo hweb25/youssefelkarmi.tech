@@ -3,7 +3,7 @@ import type { Payload } from 'payload'
 import type { Locale } from '../lib/i18n'
 import { BATCH_2026_12 } from './posts-2026-12'
 import { NEW_ARTICLES } from './posts-new'
-import { SEO_META } from './posts-seo'
+import { SEO_META, SEO_META_PREVIOUS } from './posts-seo'
 import { FR_POSTS } from './posts.fr'
 import { RICH_BODIES } from './rich'
 import { hasBlocks, richText } from './richtext'
@@ -1111,7 +1111,7 @@ export async function ensureFrenchPosts(payload: Payload): Promise<void> {
 
 /**
  * Search titles and descriptions (the SEO tab) for every starter article and language. Written only
- * where the article's own SEO title is still empty, so titles set in the admin are kept.
+ * where the article's own SEO title is still empty or is an older seed title, so titles set in the admin are kept.
  */
 export async function ensureSeoMeta(payload: Payload): Promise<void> {
   const owner = await payload.find({ collection: 'users', where: { roles: { contains: 'owner' } }, limit: 1, depth: 0 })
@@ -1127,7 +1127,9 @@ export async function ensureSeoMeta(payload: Payload): Promise<void> {
       const l = a[locale]
       if (!l?.seoTitle) continue
       const cur: any = await payload.findByID({ collection: 'posts', id: post.id, locale, fallbackLocale: false, depth: 0, draft: true } as any).catch(() => null)
-      if (!cur?.title || cur.meta?.title) continue
+      if (!cur?.title) continue
+      const stored = cur.meta?.title
+      if (stored && !SEO_META_PREVIOUS.includes(stored)) continue
       await payload.update({
         collection: 'posts',
         id: post.id,
