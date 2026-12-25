@@ -95,9 +95,16 @@ export async function Header({ locale }: { locale: Locale }) {
 }
 
 export async function Footer({ locale }: { locale: Locale }) {
-  const [nav, settings, legal] = await Promise.all([getNavigation(locale), getSettings(locale), getLegalPages(locale)])
+  const [nav, settings, legal, cats] = await Promise.all([getNavigation(locale), getSettings(locale), getLegalPages(locale), getCategories(locale)])
   const d = t(locale)
-  const cols = nav.footerColumns ?? []
+  // The topics column lists every category, so new ones appear without editing the navigation.
+  const cols = (nav.footerColumns ?? []).map((c) => {
+    const links = c.links ?? []
+    if (!links.some((l) => l.href.startsWith('/blog/category/'))) return c
+    const have = new Set(links.map((l) => l.href))
+    const extra = cats.filter((x) => !have.has(`/blog/category/${x.slug}`)).map((x) => ({ id: `cat-${x.id}`, label: x.title, href: `/blog/category/${x.slug}` }))
+    return { ...c, links: [...links, ...extra] }
+  })
   const hasLegalCol = cols.some((c) => /legal/i.test(c.title))
   return (
     <footer className="site-footer">

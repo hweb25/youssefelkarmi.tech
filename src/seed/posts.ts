@@ -7,6 +7,7 @@ import { SEO_META, SEO_META_PREVIOUS } from './posts-seo'
 import { FR_POSTS } from './posts.fr'
 import { RICH_BODIES } from './rich'
 import { hasBlocks, richText } from './richtext'
+import { countWords } from '../collections/Posts'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -1221,6 +1222,23 @@ export async function ensureSeoMeta(payload: Payload): Promise<void> {
     }
   }
   if (n) payload.logger.info(`Seed: search titles and descriptions set on ${n} article version(s)`)
+}
+
+/**
+ * Recomputes the reading time from the Spanish body, counting text inside tables and callouts.
+ * Written straight to the database so that updatedAt (and the sitemap lastmod) stays honest.
+ */
+export async function ensureReadingTime(payload: Payload): Promise<void> {
+  const res = await payload.find({ collection: 'posts', locale: 'es', fallbackLocale: false, limit: 1000, depth: 0, pagination: false, select: { content: true, readingTime: true } } as any)
+  let n = 0
+  for (const p of res.docs as any[]) {
+    if (!p.content) continue
+    const mins = Math.max(1, Math.round(countWords(p.content) / 220))
+    if (mins === p.readingTime) continue
+    await payload.db.updateOne({ collection: 'posts', id: p.id, data: { readingTime: mins } } as any)
+    n++
+  }
+  if (n) payload.logger.info(`Seed: reading time corrected on ${n} article(s)`)
 }
 
 /**

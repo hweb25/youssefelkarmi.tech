@@ -36,11 +36,12 @@ export const pick = <T,>(locale: Locale, v: Record<Locale, T>): T => v[locale]
 /** Turns an internal path ("/about", "/blog/category/seo") into the public URL for a locale. */
 export function href(locale: Locale, path = '/'): string {
   if (/^(https?:|mailto:|tel:|#)/.test(path)) return path
-  const clean = path.startsWith('/') ? path : `/${path}`
+  const [bare, query] = path.split('?') as [string, string | undefined]
+  const clean = bare.startsWith('/') ? bare : `/${bare}`
   const parts = clean.split('/').filter(Boolean)
   const seg = segmentsFor[locale]
   const mapped = parts.map((p) => seg[p] ?? p)
-  return `/${locale}${mapped.length ? '/' + mapped.join('/') : ''}`
+  return `/${locale}${mapped.length ? '/' + mapped.join('/') : ''}${query ? `?${query}` : ''}`
 }
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SERVER_URL || 'https://youssefelkarmi.tech').replace(/\/$/, '')

@@ -47,7 +47,7 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
       return (
         <figure className="rx-table">
           {f.caption ? <figcaption>{f.caption}</figcaption> : null}
-          <div className="rx-table__scroll">
+          <div className="rx-table__scroll" role="region" tabIndex={0} aria-label={f.caption || head.join(', ') || 'Tabla'}>
             <table>
               <thead>
                 <tr>

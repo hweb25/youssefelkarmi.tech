@@ -1,9 +1,11 @@
 import Link from 'next/link'
+
+import { CategoryTabs } from '@/components/CategoryTabs'
 import { notFound } from 'next/navigation'
 
 import type { ArtKind } from '@/components/SectionArt'
 import { ArtHead, Breadcrumbs, JsonLd, PostCard, SectionHead } from '@/components/ui'
-import { getCategories, getCategory, getPosts } from '@/lib/data'
+import { getCategory, getPosts } from '@/lib/data'
 import { absolute, href, isLocale, langTag, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph } from '@/lib/jsonld'
 import { PROJECTS_BY_CATEGORY } from '@/lib/projects'
@@ -67,7 +69,7 @@ export default async function CategoryPage({ params }: Props) {
   const cat = await getCategory(locale, slug)
   if (!cat) notFound()
   const d = t(locale)
-  const [posts, cats] = await Promise.all([getPosts(locale, { limit: 100, category: cat.id }), getCategories(locale)])
+  const posts = await getPosts(locale, { limit: 100, category: cat.id })
   const projects = PROJECTS_BY_CATEGORY[slug] ?? []
   const pillar = posts.docs.find((p) => p.slug === PILLAR[slug])
   const crumbs = [
@@ -77,7 +79,7 @@ export default async function CategoryPage({ params }: Props) {
   ]
   return (
     <div className="wrap">
-      <ArtHead art={CATEGORY_ART[cat.slug ?? ''] ?? 'blog'} locale={locale}>
+      <ArtHead art={CATEGORY_ART[cat.slug ?? ''] ?? 'blog'} locale={locale} className="page-head--list">
         <Breadcrumbs items={crumbs} />
         <SectionHead as="h1" title={cat.title} intro={cat.description} />
         {pillar ? (
@@ -87,20 +89,7 @@ export default async function CategoryPage({ params }: Props) {
           </p>
         ) : null}
       </ArtHead>
-      <nav aria-label={d.categories}>
-        <ul className="chips">
-          <li>
-            <Link href={href(locale, '/blog')}>{{ es: 'Todos', en: 'All', fr: 'Tous' }[locale]}</Link>
-          </li>
-          {cats.map((c) => (
-            <li key={c.id}>
-              <Link href={href(locale, `/blog/category/${c.slug}`)} aria-current={c.id === cat.id ? 'page' : undefined}>
-                {c.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <CategoryTabs locale={locale} current={slug} />
       {projects.length ? (
         <section className="projects" aria-labelledby="projects-title">
           <h2 id="projects-title">{{ es: 'Proyectos en los que he trabajado', en: "Projects I've worked on", fr: 'Projets sur lesquels j’ai travaillé' }[locale]}</h2>
@@ -119,11 +108,14 @@ export default async function CategoryPage({ params }: Props) {
         </section>
       ) : null}
       {posts.docs.length ? (
+        <section aria-labelledby="posts-h">
+        <h2 id="posts-h" className="sr-only">{{ es: 'Artículos', en: 'Articles', fr: 'Articles' }[locale]}</h2>
         <div className="grid">
           {posts.docs.map((p, i) => (
             <PostCard key={p.id} post={p} locale={locale} d={d} priority={i < 2} />
           ))}
         </div>
+        </section>
       ) : (
         <p className="empty">{d.noPosts}</p>
       )}

@@ -11,8 +11,13 @@ export const lexicalToText = (node: unknown): string => {
   if (n.root) return lexicalToText(n.root)
   let out = typeof n.text === 'string' ? n.text : ''
   if (Array.isArray(n.children)) out += ' ' + n.children.map(lexicalToText).join(' ')
+  // Custom blocks (tables, callouts, figures) keep their text in fields, not in text nodes.
+  const f = (node as { fields?: unknown }).fields
+  if (f && typeof f === 'object') out += ' ' + JSON.stringify(f).replace(/"[a-zA-Z]+":/g, ' ').replace(/[{}\[\]",]/g, ' ')
   return out
 }
+
+export const countWords = (content: unknown) => lexicalToText(content).split(/\s+/).filter(Boolean).length
 
 const setReadingTime: CollectionBeforeChangeHook = ({ data }) => {
   if (data?.content) {
