@@ -285,7 +285,7 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 .crumbs ol { align-items: center; }
 .crumbs a, .crumbs [aria-current] { display: inline-block; padding: 4px 0; min-height: 24px; }
 
-/* Secondary olive accents: kicker pills, tab counts, pagination, pillar link and callout edge. */
+/* Secondary taupe accents: kicker pills, tab counts, pagination, pillar link and callout edge. */
 .kicker { color: var(--secondary); border-color: color-mix(in srgb, var(--secondary) 45%, transparent); }
 .tab__n { background: color-mix(in srgb, var(--secondary) 14%, var(--paper)); color: var(--secondary); }
 .pager ol a[aria-current='page'] { background: var(--secondary); color: var(--secondary-ink); }
