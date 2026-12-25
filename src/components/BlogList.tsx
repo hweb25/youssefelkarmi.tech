@@ -39,9 +39,12 @@ export async function BlogList({ locale, page }: { locale: string; page: number 
     en: [`${posts.totalDocs} articles`, 'Español · English · Français', 'Real cases, no filler'],
     fr: [`${posts.totalDocs} articles`, 'Español · English · Français', 'Des cas réels, sans remplissage'],
   }[locale]
+  // Meetup covers are typographic cards: text behind the title reads badly, so use photos only.
+  const photoPosts = (await getPosts(locale, { limit: 12 })).docs.filter((p) => !(p.categories ?? []).some((c) => typeof c === 'object' && c?.slug === 'meetups-merida'))
+  const heroPics = photoPosts.slice(0, 4).map((p) => p.heroImage)
   return (
     <>
-      <ListHero crumbs={crumbs} title={page > 1 ? `${d.blogTitle} · ${PAGE_WORD[locale]} ${page}` : d.blogTitle} intro={d.blogIntro} images={posts.docs.slice(0, 4).map((p) => p.heroImage)} facts={facts} />
+      <ListHero crumbs={crumbs} title={page > 1 ? `${d.blogTitle} · ${PAGE_WORD[locale]} ${page}` : d.blogTitle} intro={d.blogIntro} images={heroPics} facts={facts} />
     <div className="wrap">
       {page === 1 ? <CategoryTiles locale={locale} /> : <CategoryTabs locale={locale} />}
       {posts.docs.length ? (
