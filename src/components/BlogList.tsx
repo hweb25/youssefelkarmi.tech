@@ -39,8 +39,9 @@ export async function BlogList({ locale, page }: { locale: string; page: number 
     en: [`${posts.totalDocs} articles`, 'Español · English · Français', 'Real cases, no filler'],
     fr: [`${posts.totalDocs} articles`, 'Español · English · Français', 'Des cas réels, sans remplissage'],
   }[locale]
-  // Meetup covers are typographic cards: text behind the title reads badly, so use photos only.
-  const photoPosts = (await getPosts(locale, { limit: 12 })).docs.filter((p) => !(p.categories ?? []).some((c) => typeof c === 'object' && c?.slug === 'meetups-merida'))
+  // The blog hero shows the core topics only: no travel/city photos, and no typographic meetup cards.
+  const SKIP = ['meetups-merida', 'viajes', 'quintana-roo']
+  const photoPosts = (await getPosts(locale, { limit: 30 })).docs.filter((p) => !(p.categories ?? []).some((c) => typeof c === 'object' && SKIP.includes(c?.slug ?? '')))
   const heroPics = photoPosts.slice(0, 4).map((p) => p.heroImage)
   return (
     <>
