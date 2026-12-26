@@ -388,7 +388,7 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 @media (prefers-reduced-motion: reduce) { .pf-browser, .pf-browser__view img { transition: none; } }
 
 /* ---- In-text "read also" box and related topics on category pages ---- */
-.read-also { margin: 2.2em 0; padding: 20px 24px; border-left: 4px solid var(--secondary); border-radius: 0 var(--radius) var(--radius) 0; background: var(--cream-2); }
+.read-also { margin: 2.2em 0; padding: 20px 24px; border-left: 4px solid var(--secondary); border-radius: 0 var(--radius) var(--radius) 0; background: color-mix(in srgb, var(--ink) 6%, var(--paper)); }
 .read-also .kicker { margin: 0 0 6px; }
 .read-also__link { display: block; font-weight: 800; font-size: 1.15rem; line-height: 1.3; color: var(--ink); text-decoration-color: var(--secondary); text-underline-offset: 4px; }
 .read-also__more { margin: 10px 0 0; font-size: 0.92rem; color: var(--ink-soft); }
