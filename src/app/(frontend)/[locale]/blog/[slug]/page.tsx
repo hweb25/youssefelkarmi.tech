@@ -5,11 +5,11 @@ import { NewsletterForm } from '@/components/Forms'
 import { headingsOf, Rich, videosOf } from '@/components/Rich'
 import { Breadcrumbs, Img, JsonLd, PostCard } from '@/components/ui'
 import type { Category, Post } from '@/payload-types'
-import { findRedirect, getPost, getPostLocales, getPosts, getSettings, isCorePost, mediaOf } from '@/lib/data'
+import { findRedirect, getPost, getPostLocales, getCategories, getPosts, getSettings, isCorePost, mediaOf } from '@/lib/data'
 import { absolute, formatDate, href, isLocale, t } from '@/lib/i18n'
 import { articleSchema, breadcrumbSchema, faqSchema, graph, videoSchema } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
-import { CATEGORY_SOURCES, closestPost } from '@/lib/link-graph'
+import { CATEGORY_SOURCES, RELATED_CATEGORIES, closestPost } from '@/lib/link-graph'
 import { serviceForCategory, servicePath } from '@/lib/service-pages'
 
 export const revalidate = 3600
@@ -71,8 +71,17 @@ export default async function PostPage({ params }: Props) {
   const readAlso =
     closestPost(post as Post, pool.length > 1 ? pool : ring, shown) ??
     related[3] ??
-    // Small categories: every neighbour is already in the related list, so look across the whole blog.
-    closestPost(post as Post, ((await getPosts(locale, { limit: 300 })).docs as Post[]).filter(isCorePost), shown)
+    // Small categories: every neighbour is already in the related list, so look in the related topics.
+    (await (async () => {
+      const cats = await getCategories(locale)
+      for (const sl of RELATED_CATEGORIES[cat?.slug ?? ''] ?? []) {
+        const c = cats.find((x) => x.slug === sl)
+        if (!c) continue
+        const hit = closestPost(post as Post, (await getPosts(locale, { limit: 300, category: c.id })).docs as Post[], shown)
+        if (hit) return hit
+      }
+      return closestPost(post as Post, ((await getPosts(locale, { limit: 300 })).docs as Post[]).filter(isCorePost), shown)
+    })())
   // Split the body before its middle H2 so the box sits inside the text, not after it.
   const root = (post.content as any)?.root
   const kids: any[] = root?.children ?? []
