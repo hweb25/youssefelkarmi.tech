@@ -82,7 +82,7 @@ export type Mail = {
   text?: string
   button?: { label: string; url: string }
   links?: { heading: string; items: { label: string; text: string; url: string }[] }
-  /** Closes with the photo, name and contact links. For mail to visitors. */
+  /** Closes with the name, role and city. For mail to visitors. */
   signature?: boolean
   footer?: { text: string; label?: string; url?: string }
 }
@@ -160,7 +160,7 @@ export function renderMail(m: Mail): { html: string; text: string } {
       : '',
     m.signature
       ? row(
-          `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding-right:16px;vertical-align:middle"><img src="${base()}/youssef-email.png" width="64" height="64" alt="Youssef El Karmi" style="display:block;border-radius:50%;border:0"></td><td style="vertical-align:middle"><span style="color:${BLACK};font:700 16px/1.4 ${FONT}">Youssef El Karmi</span><br><span style="color:${TAUPE};font:400 14px/1.5 ${FONT}">${ROLE[lang]}<br>${PLACE[lang]}</span></td></tr></table>`,
+          `<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle"><span style="color:${BLACK};font:700 16px/1.4 ${FONT}">Youssef El Karmi</span><br><span style="color:${TAUPE};font:400 14px/1.5 ${FONT}">${ROLE[lang]}<br>${PLACE[lang]}</span></td></tr></table>`,
           '34px 40px 0',
         )
       : '',
@@ -172,8 +172,8 @@ export function renderMail(m: Mail): { html: string; text: string } {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${CREAM}"><tr><td align="center" style="padding:32px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" bgcolor="${PANEL}" style="width:100%;max-width:600px;border-radius:22px;overflow:hidden;text-align:left">
 <tr><td class="px" bgcolor="${BLACK}" style="padding:30px 40px 38px;border-radius:22px 22px 0 0">
-<a href="${base()}/${lang}" style="color:${CREAM};font:700 15px/1.4 ${FONT};text-decoration:none">Youssef El Karmi</a>
-<h1 class="h1" style="margin:44px 0 0;color:${CREAM};font:700 33px/1.15 ${FONT};letter-spacing:-0.02em">${esc(m.title)}</h1>
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding-right:12px;vertical-align:middle"><a href="${base()}/${lang}"><img src="${base()}/youssef-email.png" width="48" height="48" alt="" style="display:block;border-radius:50%;border:0"></a></td><td style="vertical-align:middle"><a href="${base()}/${lang}" style="color:${CREAM};font:800 19px/1.2 ${FONT};letter-spacing:-0.02em;text-decoration:none">Youssef El Karmi</a></td></tr></table>
+<h1 class="h1" style="margin:36px 0 0;color:${CREAM};font:700 33px/1.15 ${FONT};letter-spacing:-0.02em">${esc(m.title)}</h1>
 </td></tr>
 ${body}
 <tr><td style="padding:0 0 40px;font-size:0;line-height:0">&nbsp;</td></tr>
