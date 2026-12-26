@@ -46,8 +46,37 @@ async function repairHomePillars(payload: Payload): Promise<void> {
   payload.logger.info('Seed: repaired Spanish home pillars')
 }
 
+/**
+ * Admin access recovery: when ADMIN_EMAIL and ADMIN_PASSWORD are set in the server's .env, that account is
+ * created (or its password reset and lock cleared) with the Owner role at startup. Nothing secret is stored in
+ * the repository; remove both lines from .env after logging in.
+ */
+async function ensureAdminFromEnv(payload: Payload) {
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase()
+  const password = process.env.ADMIN_PASSWORD
+  if (!email || !password) return
+  if (password.length < 12) {
+    payload.logger.warn('Seed: ADMIN_PASSWORD must be at least 12 characters; admin account not changed')
+    return
+  }
+  const found = await payload.find({ collection: 'users', where: { email: { equals: email } }, limit: 1, depth: 0, overrideAccess: true })
+  if (found.docs[0]) {
+    await payload.update({
+      collection: 'users',
+      id: found.docs[0].id,
+      overrideAccess: true,
+      data: { password, roles: ['owner'], loginAttempts: 0, lockUntil: null } as any,
+    })
+    payload.logger.info(`Seed: password reset for ${email} (owner). Remove ADMIN_EMAIL/ADMIN_PASSWORD from .env now.`)
+  } else {
+    await payload.create({ collection: 'users', overrideAccess: true, data: { email, password, name: 'Admin', roles: ['owner'] } as any })
+    payload.logger.info(`Seed: owner account created for ${email}. Remove ADMIN_EMAIL/ADMIN_PASSWORD from .env now.`)
+  }
+}
+
 export async function seed(payload: Payload): Promise<void> {
   try {
+    await ensureAdminFromEnv(payload)
     // Make sure there is always an Owner (accounts created before roles existed).
     const owners = await payload.count({ collection: 'users', where: { roles: { contains: 'owner' } } })
     if (owners.totalDocs === 0) {
