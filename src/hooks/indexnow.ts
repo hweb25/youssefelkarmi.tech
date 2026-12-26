@@ -3,7 +3,7 @@ import type { CollectionAfterChangeHook } from 'payload'
 import { absolute, href, locales, siteUrl } from '../lib/i18n'
 
 /** Public by design: search engines check it at /<key>.txt to confirm the site sent the notice. */
-const KEY = '7c1f0b5e9a3d4826b7e4d2c95f60a813'
+const KEY = 'b396c8fddd68404988fb92e18f8d09d3'
 
 /** Tells Bing and the other IndexNow search engines (not Google) that a published post is new or changed. */
 export const pingIndexNow: CollectionAfterChangeHook = ({ doc }) => {
