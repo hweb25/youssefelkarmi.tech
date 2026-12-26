@@ -1274,3 +1274,46 @@ export async function ensureRichPosts(payload: Payload): Promise<void> {
   }
   if (n) payload.logger.info(`Seed: ${n} article version(s) upgraded to rich bodies`)
 }
+
+/**
+ * Replace a post's cover with public/covers/<slug>-v2.jpg once (attachArticleCovers never replaces a cover).
+ * Used for the meetup posts, whose first covers were text cards that cropped badly on cards and heroes.
+ */
+const COVER_V2 = [
+  'meetup-wordpress-merida-inicio-de-la-comunidad',
+  'meetup-crea-tu-sitio-wordpress-en-60-minutos',
+  'meetup-tienda-en-linea-wordpress-woocommerce',
+  'meetup-negocio-en-linea-sin-inversion',
+]
+export async function replaceCoversV2(payload: Payload): Promise<void> {
+  const fs = await import('node:fs')
+  const path = await import('node:path')
+  const owner = await payload.find({ collection: 'users', where: { roles: { contains: 'owner' } }, limit: 1, depth: 0 })
+  const user: any = owner.docs[0]
+  if (!user) return
+  if (!user.collection) user.collection = 'users'
+  let swapped = 0
+  for (const slug of COVER_V2) {
+    const file = path.resolve(process.cwd(), 'public/covers', `${slug}-v2.jpg`)
+    if (!fs.existsSync(file)) continue
+    const found = await payload.find({ collection: 'posts', where: { slug: { equals: slug } }, limit: 1, depth: 1, draft: true } as any)
+    const post: any = found.docs[0]
+    if (!post) continue
+    if (typeof post.heroImage === 'object' && post.heroImage?.filename?.startsWith(`${slug}-v2`)) continue
+    const a = ARTICLES.find((x) => x.slug === slug)
+    const alt = (l: 'es' | 'en' | 'fr') => (a ? `Ilustración: ${a[l]?.title ?? a.es.title}` : 'Ilustración')
+    const media: any = await payload.create({ collection: 'media', locale: 'es', data: { alt: alt('es') } as any, filePath: file, overrideAccess: true } as any)
+    await payload.update({ collection: 'media', id: media.id, locale: 'en', data: { alt: a ? `Illustration: ${a.en.title}` : 'Illustration' } as any, overrideAccess: true })
+    await payload.update({ collection: 'media', id: media.id, locale: 'fr', data: { alt: a?.fr ? `Illustration : ${a.fr.title}` : 'Illustration' } as any, overrideAccess: true })
+    await payload.update({
+      collection: 'posts',
+      id: post.id,
+      draft: false,
+      user,
+      overrideAccess: true,
+      data: { heroImage: media.id, ...(post._status === 'published' ? { _status: 'published' } : {}) } as any,
+    } as any)
+    swapped++
+  }
+  if (swapped) payload.logger.info(`Seed: replaced ${swapped} cover(s) with v2 illustrations`)
+}

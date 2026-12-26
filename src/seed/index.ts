@@ -4,7 +4,7 @@ import { refreshAboutStory } from './about'
 import { anonymiseCompanies } from './anonymise'
 import { ensureFrench } from './french'
 import { LEGAL, refreshLegalPages } from './legal'
-import { attachArticleCovers, ensureCategoryLinks, ensureExtraCategories, ensureFrenchPosts, ensureRichPosts, ensureReadingTime, ensureSeoMeta, ensureStarterPosts, repairSpanishSkillGroups } from './posts'
+import { attachArticleCovers, replaceCoversV2, ensureCategoryLinks, ensureExtraCategories, ensureFrenchPosts, ensureRichPosts, ensureReadingTime, ensureSeoMeta, ensureStarterPosts, repairSpanishSkillGroups } from './posts'
 import { richText } from './richtext'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -90,7 +90,7 @@ export async function seed(payload: Payload): Promise<void> {
     const settings: any = await payload.findGlobal({ slug: 'site-settings', locale: 'es', fallbackLocale: false })
     if (settings?.tagline) {
       await repairHomePillars(payload)
-      for (const step of [repairSpanishSkillGroups, ensureExtraCategories, ensureStarterPosts, ensureCategoryLinks, attachArticleCovers, refreshAboutStory, refreshLegalPages, ensureFrench, ensureFrenchPosts, ensureRichPosts, ensureSeoMeta, ensureReadingTime, anonymiseCompanies]) {
+      for (const step of [repairSpanishSkillGroups, ensureExtraCategories, ensureStarterPosts, ensureCategoryLinks, attachArticleCovers, refreshAboutStory, refreshLegalPages, ensureFrench, ensureFrenchPosts, ensureRichPosts, replaceCoversV2, ensureSeoMeta, ensureReadingTime, anonymiseCompanies]) {
         try {
           await step(payload)
         } catch (err) {
