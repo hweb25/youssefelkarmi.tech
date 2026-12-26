@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { AIWorkflow } from '@/components/AIWorkflow'
 import { Img, JsonLd, PostCard } from '@/components/ui'
 import type { Category, Service } from '@/payload-types'
-import { getGlobal, getPayloadClient, getPosts, getSettings, mediaOf } from '@/lib/data'
+import { getGlobal, getPayloadClient, getPosts, getSettings, isCorePost, mediaOf } from '@/lib/data'
 import { href, isLocale, t, type Locale } from '@/lib/i18n'
 import { buildMetadata } from '@/lib/seo'
 import { HOME } from '@/lib/home-content'
@@ -159,7 +159,8 @@ export default async function Home({ params }: Props) {
   const [home, about, posts, settings, svcRes] = await Promise.all([
     getGlobal('home-page', locale),
     getGlobal('about-page', locale),
-    getPosts(locale, { limit: 3 }),
+    // Featured: latest tech / remote-work posts (no travel, city or meetup posts).
+    getPosts(locale, { limit: 24 }).then((r) => ({ ...r, docs: r.docs.filter(isCorePost).slice(0, 3) })),
     getSettings(locale),
     payload.find({ collection: 'services', locale, where: { _status: { equals: 'published' } }, sort: 'order', limit: 4, depth: 0 }),
   ])

@@ -27,6 +27,11 @@ export const getGlobal = cache(async <S extends 'home-page' | 'about-page'>(slug
   return payload.findGlobal({ slug, locale, depth: 2 })
 })
 
+/** Travel, city and meetup topics: kept off the featured spots so the home page leads with tech and remote work. */
+export const NON_CORE_CATEGORIES = ['viajes', 'quintana-roo', 'meetups-merida']
+export const isCorePost = (p: { categories?: unknown[] | null }) =>
+  !(p.categories ?? []).some((c) => typeof c === 'object' && c !== null && NON_CORE_CATEGORIES.includes((c as { slug?: string }).slug ?? ''))
+
 export const getPosts = cache(
   async (locale: Locale, opts: { limit?: number; page?: number; category?: string | number; exclude?: number } = {}) => {
     const payload = await getPayloadClient()

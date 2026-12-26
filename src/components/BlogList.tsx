@@ -6,7 +6,7 @@ import { ListHero } from '@/components/ListHero'
 import { notFound } from 'next/navigation'
 
 import { JsonLd, PostCard } from '@/components/ui'
-import { getPosts } from '@/lib/data'
+import { getPosts, isCorePost } from '@/lib/data'
 import { href, isLocale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
@@ -40,8 +40,7 @@ export async function BlogList({ locale, page }: { locale: string; page: number 
     fr: [`${posts.totalDocs} articles`, 'Español · English · Français', 'Des cas réels, sans remplissage'],
   }[locale]
   // The blog hero shows the core topics only: no travel/city photos, and no typographic meetup cards.
-  const SKIP = ['meetups-merida', 'viajes', 'quintana-roo']
-  const photoPosts = (await getPosts(locale, { limit: 30 })).docs.filter((p) => !(p.categories ?? []).some((c) => typeof c === 'object' && SKIP.includes(c?.slug ?? '')))
+  const photoPosts = (await getPosts(locale, { limit: 30 })).docs.filter(isCorePost)
   const heroPics = photoPosts.slice(0, 4).map((p) => p.heroImage)
   return (
     <>
