@@ -27,7 +27,7 @@
 .btn { border-radius: 8px; font-weight: 600; }
 .btn:hover { transform: none; border-color: var(--ink); color: var(--ink); background: var(--accent-wash); }
 .btn--primary, .btn--lime { box-shadow: none; }
-.btn--primary:hover, .btn--lime:hover { background: color-mix(in srgb, var(--accent) 82%, var(--paper)); border-color: transparent; box-shadow: none; }
+.btn--primary:hover, .btn--lime:hover { background: color-mix(in srgb, var(--accent) 82%, var(--paper)); border-color: transparent; color: var(--accent-ink); box-shadow: none; }
 .lang, .nav > ul > li > a, .nav summary, .socials a, .icon-link { border-radius: 8px; }
 .inline-form input[type='email'], .inline-form input[type='search'] { border-radius: 8px; }
 input, select, textarea { border-radius: 8px; background: var(--bg-soft); border-color: transparent; }
