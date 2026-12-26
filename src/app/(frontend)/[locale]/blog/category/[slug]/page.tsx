@@ -5,7 +5,9 @@ import { ListHero } from '@/components/ListHero'
 import { notFound } from 'next/navigation'
 
 import { JsonLd, PostCard } from '@/components/ui'
-import { getCategory, getPosts } from '@/lib/data'
+import { getCategories, getCategory, getPosts } from '@/lib/data'
+import { RELATED_CATEGORIES } from '@/lib/link-graph'
+import { serviceForCategory, servicePath } from '@/lib/service-pages'
 import { absolute, href, isLocale, langTag, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph } from '@/lib/jsonld'
 import { PROJECTS_BY_CATEGORY } from '@/lib/projects'
@@ -68,6 +70,9 @@ export default async function CategoryPage({ params }: Props) {
     { name: d.blogTitle, url: href(locale, '/blog') },
     { name: cat.title, url: href(locale, `/blog/category/${slug}`) },
   ]
+  const allCats = await getCategories(locale)
+  const nearCats = (RELATED_CATEGORIES[slug] ?? []).map((sl) => allCats.find((c) => c.slug === sl)).filter((c): c is NonNullable<typeof c> => !!c)
+  const svc = serviceForCategory(slug)
   const count = { es: `${posts.totalDocs} artículos`, en: `${posts.totalDocs} articles`, fr: `${posts.totalDocs} articles` }[locale]
   return (
     <>
@@ -110,6 +115,29 @@ export default async function CategoryPage({ params }: Props) {
       ) : (
         <p className="empty">{d.noPosts}</p>
       )}
+      {nearCats.length || svc ? (
+        <section className="near-topics" aria-labelledby="near-h">
+          <h2 id="near-h">{{ es: 'Temas relacionados', en: 'Related topics', fr: 'Sujets liés' }[locale]}</h2>
+          <ul className="near-topics__list">
+            {nearCats.map((c) => (
+              <li key={c.id}>
+                <Link href={href(locale, `/blog/category/${c.slug}`)}>
+                  <strong>{c.title}</strong>
+                  {c.description ? <span>{c.description}</span> : null}
+                </Link>
+              </li>
+            ))}
+            {svc ? (
+              <li className="near-topics__svc">
+                <Link href={href(locale, servicePath(locale, svc))}>
+                  <strong>{svc.copy[locale].title}</strong>
+                  <span>{svc.copy[locale].metaDescription}</span>
+                </Link>
+              </li>
+            ) : null}
+          </ul>
+        </section>
+      ) : null}
       <JsonLd
         data={graph(breadcrumbSchema(crumbs), {
           '@type': 'CollectionPage',

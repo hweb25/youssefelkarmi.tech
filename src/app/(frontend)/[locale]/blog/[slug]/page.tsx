@@ -9,6 +9,7 @@ import { findRedirect, getPost, getPostLocales, getPosts, getSettings, mediaOf }
 import { absolute, formatDate, href, isLocale, t } from '@/lib/i18n'
 import { articleSchema, breadcrumbSchema, faqSchema, graph, videoSchema } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
+import { CATEGORY_SOURCES, closestPost } from '@/lib/link-graph'
 import { serviceForCategory, servicePath } from '@/lib/service-pages'
 
 export const revalidate = 3600
@@ -63,6 +64,21 @@ export default async function PostPage({ params }: Props) {
   if (at >= 0) for (const step of [1, -1, 2, -2, 3, -3, 4, -4]) neighbours.push(ring[(at + step + ring.length * 4) % ring.length])
   const related: Post[] = []
   for (const p of [...picked, ...neighbours]) if (p.id !== post.id && !related.some((r) => r.id === p.id) && related.length < 6) related.push(p)
+
+  // In-text "read also": the most related article of the category by title, one that the related list below
+  // does not already show, so each article sends a contextual link to a different neighbour.
+  const readAlso = closestPost(post as Post, pool.length > 1 ? pool : ring, related.slice(0, 3).map((r) => r.id)) ?? related[3]
+  // Split the body before its middle H2 so the box sits inside the text, not after it.
+  const root = (post.content as any)?.root
+  const kids: any[] = root?.children ?? []
+  const h2s = kids.map((n, i) => (n.type === 'heading' && n.tag === 'h2' ? i : -1)).filter((i) => i > 0)
+  const cut = h2s.length >= 2 ? h2s[Math.floor(h2s.length / 2)] : -1
+  const bodyA = cut > 0 ? { ...(post.content as any), root: { ...root, children: kids.slice(0, cut) } } : post.content
+  const bodyB = cut > 0 ? { ...(post.content as any), root: { ...root, children: kids.slice(cut) } } : null
+  // Sources: the article's own, otherwise the official references of its topic.
+  const sources = post.sources?.length
+    ? post.sources.map((x) => ({ id: String(x.id), url: x.url, title: x.title }))
+    : (CATEGORY_SOURCES[cat?.slug ?? ''] ?? []).map((x) => ({ id: x.url, url: x.url, title: x.title[locale] }))
 
   const url = absolute(href(locale, `/blog/${slug}`))
   const crumbs = [
@@ -123,7 +139,22 @@ export default async function PostPage({ params }: Props) {
             </aside>
           ) : null}
 
-          <Rich data={post.content} />
+          <Rich data={bodyA} />
+          {readAlso ? (
+            <aside className="read-also" aria-label={{ es: 'Lee también', en: 'Read also', fr: 'À lire aussi' }[locale]}>
+              <p className="kicker">{{ es: 'Lee también', en: 'Read also', fr: 'À lire aussi' }[locale]}</p>
+              <Link href={href(locale, `/blog/${readAlso.slug}`)} className="read-also__link">
+                {readAlso.title}
+              </Link>
+              {cat ? (
+                <p className="read-also__more">
+                  {{ es: 'Más artículos de', en: 'More articles on', fr: 'Plus d’articles sur' }[locale]}{' '}
+                  <Link href={href(locale, `/blog/category/${cat.slug}`)}>{cat.title}</Link>
+                </p>
+              ) : null}
+            </aside>
+          ) : null}
+          {bodyB ? <Rich data={bodyB} /> : null}
 
           {post.faq?.length ? (
             <section className="faq">
@@ -150,11 +181,11 @@ export default async function PostPage({ params }: Props) {
             </aside>
           ) : null}
 
-          {post.sources?.length ? (
+          {sources.length ? (
             <section className="box">
               <h2>{d.sources}</h2>
               <ol>
-                {post.sources.map((s) => (
+                {sources.map((s) => (
                   <li key={s.id}>
                     <a href={s.url} rel="noopener" target="_blank">
                       {s.title}
