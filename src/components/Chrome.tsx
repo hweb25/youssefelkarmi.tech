@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 import { getCategories, getLegalPages, getNavigation, getSettings } from '@/lib/data'
 import { href, t, type Locale } from '@/lib/i18n'
+import { SERVICE_SLUGS } from '@/lib/service-pages'
 import { CookieSettingsButton } from './CookieConsent'
 
 import { NewsletterForm } from './Forms'
@@ -86,7 +87,7 @@ export async function Header({ locale }: { locale: Locale }) {
                 </svg>
               </Link>
               <ThemeToggle label={{ es: 'Cambiar entre modo claro y oscuro', en: 'Switch between light and dark mode', fr: 'Basculer entre le mode clair et le mode sombre' }[locale]} />
-              <LangSwitch locale={locale} label={d.language} short={d.languageShort} />
+              <LangSwitch locale={locale} serviceSlugs={SERVICE_SLUGS} />
               {nav.headerCta?.label && nav.headerCta.href ? (
                 <Link href={href(locale, nav.headerCta.href)} className="btn btn--small">
                   {nav.headerCta.label}
