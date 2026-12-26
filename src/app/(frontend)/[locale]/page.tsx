@@ -276,7 +276,7 @@ export default async function Home({ params }: Props) {
               <Link className="hm-post" href={href(locale, `/blog/${firstPost.slug}`)}>
                 {firstPost.heroImage ? (
                   <span className="hm-post__img">
-                    <Img media={firstPost.heroImage} sizes="(max-width: 860px) 92vw, 640px" />
+                    <Img alt="" media={firstPost.heroImage} sizes="(max-width: 860px) 92vw, 640px" />
                   </span>
                 ) : null}
                 <h3>{firstPost.title}</h3>
@@ -285,7 +285,7 @@ export default async function Home({ params }: Props) {
               <div className="hm-blog__side">
                 {morePosts.map((p) => (
                   <Link key={p.id} className="hm-post" href={href(locale, `/blog/${p.slug}`)}>
-                    <span className="hm-post__img">{p.heroImage ? <Img media={p.heroImage} size="card" sizes="220px" /> : null}</span>
+                    <span className="hm-post__img">{p.heroImage ? <Img alt="" media={p.heroImage} size="card" sizes="220px" /> : null}</span>
                     <h3>{p.title}</h3>
                   </Link>
                 ))}

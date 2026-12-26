@@ -12,8 +12,11 @@ export function Img({
   sizes,
   priority,
   className,
+  alt,
 }: {
   media: unknown
+  /** Empty when the text beside the image already says the same. */
+  alt?: string
   size?: 'thumb' | 'card' | 'og' | 'wide'
   sizes?: string
   priority?: boolean
@@ -31,7 +34,7 @@ export function Img({
   return (
     <Image
       src={src}
-      alt={m.alt ?? ''}
+      alt={alt ?? m.alt ?? ''}
       width={width}
       height={height}
       sizes={sizes ?? '(max-width: 768px) 100vw, 768px'}
