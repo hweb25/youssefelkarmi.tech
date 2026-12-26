@@ -37,7 +37,7 @@ export async function Header({ locale }: { locale: Locale }) {
         <Link href={href(locale, '/')} className="brand" aria-label={settings.siteName}>
           <span className="brand__mark" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/avatar.svg" alt="" width={42} height={42} />
+            <img src="/youssef-96.webp" alt="" width={42} height={42} />
           </span>
           <span className="brand__name">{settings.siteName}</span>
         </Link>
@@ -126,7 +126,7 @@ export async function Footer({ locale }: { locale: Locale }) {
             <p className="brand">
               <span className="brand__mark" aria-hidden="true">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/avatar.svg" alt="" width={42} height={42} />
+                <img src="/youssef-96.webp" alt="" width={42} height={42} />
               </span>
               <span className="brand__name">{settings.siteName}</span>
             </p>

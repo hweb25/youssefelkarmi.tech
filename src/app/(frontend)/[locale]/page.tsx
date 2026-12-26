@@ -1,14 +1,18 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import '../home.css'
+
 import { AIWorkflow } from '@/components/AIWorkflow'
-import { Img, JsonLd, PostCard } from '@/components/ui'
-import type { Category, Service } from '@/payload-types'
+import { Img, JsonLd } from '@/components/ui'
+import type { Service } from '@/payload-types'
 import { getGlobal, getPayloadClient, getPosts, getSettings, isCorePost, mediaOf } from '@/lib/data'
 import { href, isLocale, t, type Locale } from '@/lib/i18n'
 import { buildMetadata } from '@/lib/seo'
 import { HOME } from '@/lib/home-content'
-import { ENGAGEMENT, SERVICE_PAGES, servicePath } from '@/lib/service-pages'
+import { SITES } from '@/lib/portfolio'
+import { SERVICE_PAGES, servicePath } from '@/lib/service-pages'
 
 export const revalidate = 3600
 
@@ -34,117 +38,66 @@ export async function generateMetadata({ params }: Props) {
   })
 }
 
-const Arrow = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-)
-
-/** Small line icons for the specialty cards (one per tone). */
-const TOPIC_ICONS = [
-  'M3 3v18h18M7 15l4-4 3 3 5-6', // growth
-  'M6 7h12l-1 13H7zM9 7a3 3 0 0 1 6 0', // store
-  'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3', // search
-  'M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4 7.2 17.9l.9-5.4L4.2 8.7l5.4-.8z', // spark
-]
-const SVC_ICONS = ['M4 6h16M4 12h10M4 18h7', 'M12 2l9 5v10l-9 5-9-5V7z', 'M4 19h16M7 15V9M12 15V5M17 15v-3', 'M8 12l3 3 5-6M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z']
-const Icon = ({ d }: { d: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d={d} />
-  </svg>
-)
-
-const SOCIAL: Record<string, string> = {
-  linkedin: 'M4 9h4v11H4zM6 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 4 0 4.4 2.6 4.4 6V20h-4v-4.7c0-1.6 0-3.3-2-3.3s-2.3 1.5-2.3 3.2V20H10z',
-  x: 'M4 4l16 16M20 4L4 20',
-  twitter: 'M4 4l16 16M20 4L4 20',
-  instagram: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM17.5 6.5h.01',
-  youtube: 'M3 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3zM10 9v6l5-3z',
-  github: 'M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.8 2.8 5.8 3.1 5.8 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4.4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21',
-  facebook: 'M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z',
+/** Headline outcome of each project in HOME.work.cards, same order. The figures are the ones in the card texts (owner's CV). */
+const OUTCOMES: Record<Locale, string[]> = {
+  es: ['Un programa de lealtad conectado en 5 canales', 'Páginas 35 % más rápidas', 'Catálogo con 99.5 % de precisión de datos', '+20 % de ingresos al año en 5 marcas', '+40 % de tráfico orgánico', '15 sitios con un mismo plan de SEO y conversión'],
+  en: ['One loyalty programme connected across 5 channels', 'Pages 35% faster', 'A catalogue with 99.5% data accuracy', '+20% yearly revenue across 5 brands', '+40% organic traffic', '15 sites under one SEO and conversion plan'],
+  fr: ['Un programme de fidélité relié sur 5 canaux', 'Des pages 35 % plus rapides', 'Un catalogue avec 99,5 % de données exactes', '+20 % de chiffre d’affaires par an sur 5 marques', '+40 % de trafic organique', '15 sites avec un même plan SEO et conversion'],
 }
+/** Strongest result first. */
+const ORDER = [3, 4, 1, 2, 0, 5]
 
 const copy: Record<Locale, Record<string, string>> = {
   es: {
-    hello: 'Hola, soy',
-    roleA: 'Consultor de',
-    and: 'y',
-    bubbles: 'Producto|E-commerce|SEO / GEO|IA',
-    expNum: '12+',
-    expLabel: 'años de experiencia',
-    brandsLabel: 'He trabajado en',
-    brandsValue: 'Retail · Consumo · Autopartes',
-    topicsKicker: 'Especialidades',
-    topicsTitle: 'Áreas en las que te ayudo',
-    topicsText: 'Estrategia y ejecución conectadas: producto, tienda en línea, posicionamiento e inteligencia artificial.',
-    aboutKicker: 'Sobre mí',
-    aboutCta: 'Conóceme',
-    svcKicker: 'Servicios',
-    svcTitle: 'Lo que hago por mis clientes',
-    svcMore: 'Ver servicio',
+    title: 'Construyo y hago crecer tiendas en línea',
+    role: 'Youssef El Karmi, Product Owner y consultor SEO en Ciudad de México',
+    portfolio: 'Ver mi trabajo',
+    results: 'Lo que cambió en cada proyecto',
+    sites: 'Tiendas que puedes visitar hoy',
+    sitesText: 'Las construí, renové su marca y las posicioné en Google, en inglés, español y francés.',
+    sitesAll: 'Ver el portafolio completo',
+    svc: 'En qué te puedo ayudar',
     svcAll: 'Ver todos los servicios',
-    blogKicker: 'Blog',
-    blogTitle: 'Últimos artículos',
+    aboutCta: 'Conocer mi historia',
+    blog: 'Lo último que escribí',
     blogAll: 'Ver todos los artículos',
-    ctaKicker: 'Hablemos',
-    ctaTitle: '¿Tienes un proyecto en mente?',
-    ctaText: 'Cuéntame tu reto y te propongo un plan claro para tu producto, tu tienda o tu posicionamiento.',
+    end: 'Cuéntame qué quieres mejorar',
+    endText: 'Te respondo con un plan claro para tu producto, tu tienda o tu posicionamiento.',
     contact: 'Escríbeme',
-    readMore: 'Explorar',
   },
   en: {
-    hello: "Hello, I'm",
-    roleA: 'Consultant in',
-    and: 'and',
-    bubbles: 'Product|E-commerce|SEO / GEO|AI',
-    expNum: '12+',
-    expLabel: 'years of experience',
-    brandsLabel: "I've worked in",
-    brandsValue: 'Retail · Consumer goods · Auto parts',
-    topicsKicker: 'Specialties',
-    topicsTitle: 'Where I can help you',
-    topicsText: 'Strategy and execution that connect: product, online store, search visibility and artificial intelligence.',
-    aboutKicker: 'About me',
-    aboutCta: 'Get to know me',
-    svcKicker: 'Services',
-    svcTitle: 'What I do for my clients',
-    svcMore: 'See service',
+    title: 'I build online stores and make them grow',
+    role: 'Youssef El Karmi, Product Owner and SEO consultant in Mexico City',
+    portfolio: 'See my work',
+    results: 'What changed in each project',
+    sites: 'Stores you can visit today',
+    sitesText: 'I built them, renewed their brand and ranked them on Google, in English, Spanish and French.',
+    sitesAll: 'See the full portfolio',
+    svc: 'How I can help you',
     svcAll: 'See all services',
-    blogKicker: 'Blog',
-    blogTitle: 'Latest articles',
+    aboutCta: 'Read my story',
+    blog: 'What I wrote lately',
     blogAll: 'See all articles',
-    ctaKicker: "Let's talk",
-    ctaTitle: 'Have a project in mind?',
-    ctaText: 'Tell me about your challenge and I will propose a clear plan for your product, store or search visibility.',
-    contact: 'Get in touch',
-    readMore: 'Explore',
+    end: 'Tell me what you want to improve',
+    endText: 'I will reply with a clear plan for your product, your store or your search visibility.',
+    contact: 'Write to me',
   },
   fr: {
-    hello: 'Bonjour, je suis',
-    roleA: 'Consultant en',
-    and: 'et',
-    bubbles: 'Produit|E-commerce|SEO / GEO|IA',
-    expNum: '12+',
-    expLabel: 'ans d’expérience',
-    brandsLabel: 'J’ai travaillé dans',
-    brandsValue: 'Distribution · Grande consommation · Pièces auto',
-    topicsKicker: 'Spécialités',
-    topicsTitle: 'Les domaines où je peux vous aider',
-    topicsText: 'Stratégie et exécution reliées : produit, boutique en ligne, visibilité dans la recherche et intelligence artificielle.',
-    aboutKicker: 'À propos',
-    aboutCta: 'Me connaître',
-    svcKicker: 'Services',
-    svcTitle: 'Ce que je fais pour mes clients',
-    svcMore: 'Voir le service',
+    title: 'Je crée des boutiques en ligne et je les fais grandir',
+    role: 'Youssef El Karmi, Product Owner et consultant SEO à Mexico',
+    portfolio: 'Voir mon travail',
+    results: 'Ce qui a changé dans chaque projet',
+    sites: 'Des boutiques à visiter dès aujourd’hui',
+    sitesText: 'Je les ai construites, j’ai rénové leur marque et je les ai positionnées sur Google, en anglais, espagnol et français.',
+    sitesAll: 'Voir tout le portfolio',
+    svc: 'Comment je peux vous aider',
     svcAll: 'Voir tous les services',
-    blogKicker: 'Blog',
-    blogTitle: 'Derniers articles',
+    aboutCta: 'Lire mon histoire',
+    blog: 'Mes derniers articles',
     blogAll: 'Voir tous les articles',
-    ctaKicker: 'Parlons-en',
-    ctaTitle: 'Vous avez un projet en tête ?',
-    ctaText: 'Parlez-moi de votre défi et je vous proposerai un plan clair pour votre produit, votre boutique ou votre visibilité.',
+    end: 'Dites-moi ce que vous voulez améliorer',
+    endText: 'Je vous réponds avec un plan clair pour votre produit, votre boutique ou votre visibilité.',
     contact: 'Écrivez-moi',
-    readMore: 'Explorer',
   },
 }
 
@@ -154,368 +107,204 @@ export default async function Home({ params }: Props) {
   const d = t(locale)
   const c = copy[locale]
   const h = HOME[locale]
-  const modes = ENGAGEMENT[locale]
   const payload = await getPayloadClient()
   const [home, about, posts, settings, svcRes] = await Promise.all([
     getGlobal('home-page', locale),
     getGlobal('about-page', locale),
-    // Featured: latest tech / remote-work posts (no travel, city or meetup posts).
-    getPosts(locale, { limit: 24 }).then((r) => ({ ...r, docs: r.docs.filter(isCorePost).slice(0, 3) })),
+    // Latest tech / remote-work posts (no travel, city or meetup posts).
+    getPosts(locale, { limit: 24 }).then((r) => r.docs.filter(isCorePost).slice(0, 4)),
     getSettings(locale),
     payload.find({ collection: 'services', locale, where: { _status: { equals: 'published' } }, sort: 'order', limit: 4, depth: 0 }),
   ])
   const services = svcRes.docs as Service[]
-  const booking = settings.bookingUrl || href(locale, '/contact')
   const primary = home.secondaryCta?.label && home.secondaryCta.href ? home.secondaryCta : null
-  const secondary = home.primaryCta?.label && home.primaryCta.href ? home.primaryCta : null
-  const name = settings.personName || 'Youssef El Karmi'
   const portrait = mediaOf(home.heroImage) ? home.heroImage : mediaOf(settings.photo) ? settings.photo : null
-  const aboutImg = mediaOf(settings.photo) ? settings.photo : mediaOf(home.heroImage) ? home.heroImage : null
-  const bubbles = c.bubbles.split('|')
-  const pillars = (home.pillars ?? []).slice(0, 4)
-  const values = (about.values ?? []).slice(0, 4)
+  const serviceHref = (s: Service) => {
+    const page = SERVICE_PAGES.find((p) => p.cmsSlug === s.slug)
+    return page ? href(locale, servicePath(locale, page)) : `${href(locale, '/services')}#${s.slug}`
+  }
+  const [firstPost, ...morePosts] = posts
+
+  const shot = (key: string) => {
+    const s = SITES.find((x) => x.key === key)!
+    return (
+      <Link className="hm-shot" href={`${href(locale, '/portfolio')}#${s.key}`}>
+        <span className="hm-shot__img">
+          <Image src={`/portfolio/${s.key}.jpg`} alt="" width={1440} height={810} sizes="(max-width: 860px) 92vw, 660px" />
+        </span>
+        <span className="hm-shot__cap">
+          <strong>{s.name}</strong>
+          <span>{s.market[locale].split(' · ').pop()}</span>
+        </span>
+      </Link>
+    )
+  }
 
   return (
     <>
-      <section className="intro bloom">
-        <div className="wrap intro__grid">
-          <div>
-            <p className="intro__hello">{c.hello}</p>
-            <h1>{name}</h1>
-            <p className="intro__role">
-              {c.roleA} <span className="c1">{bubbles[0]}</span>, <span className="c2">{bubbles[1]}</span>, <span className="c3">{bubbles[2]}</span> {c.and}{' '}
-              <span className="c1">{bubbles[3]}</span>
+      <section className="hm-hero">
+        <div className="hm-hero__text">
+          <h1>{c.title}</h1>
+          <div className="hm-hero__intro">
+            <p>
+              <strong>{c.role}</strong>
+              {home.heroText}
             </p>
-            {home.heroText ? <p className="lead">{home.heroText}</p> : null}
-            <ul className="tags" aria-label={{ es: 'Sectores', en: 'Industries', fr: 'Secteurs' }[locale]}>
-              {h.focus.map((f) => (
-                <li key={f}>{f}</li>
-              ))}
-            </ul>
-            <div className="btn-row">
-              {primary ? (
-                <Link className="btn btn--primary" href={href(locale, primary.href!)}>
-                  {primary.label} <Arrow />
-                </Link>
-              ) : null}
-              {secondary ? (
-                <Link className="btn" href={href(locale, secondary.href!)}>
-                  {secondary.label}
-                </Link>
-              ) : null}
-            </div>
-            {settings.sameAs?.length ? (
-              <ul className="socials" style={{ marginTop: 32 }}>
-                {settings.sameAs.map((s) => {
-                  const key = (s.network ?? '').toLowerCase().replace(/[^a-z]/g, '')
-                  const path = SOCIAL[key]
-                  return (
-                    <li key={s.id}>
-                      <a href={s.url} rel="me noopener" target="_blank" aria-label={s.network ?? s.url}>
-                        {path ? (
-                          <svg
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                            {...(key === 'linkedin' || key === 'facebook'
-                              ? { fill: 'currentColor' }
-                              : { fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const })}
-                          >
-                            <path d={path} />
-                          </svg>
-                        ) : (
-                          <span className="txt">{(s.network ?? '?').slice(0, 2)}</span>
-                        )}
-                      </a>
-                    </li>
-                  )
-                })}
-              </ul>
-            ) : null}
           </div>
-          <div className="portrait">
-            <span className="portrait__blob" aria-hidden="true" />
-            <div className="portrait__img">
-              {portrait ? (
-                <Img media={portrait} priority sizes="(max-width: 900px) 80vw, 440px" />
-              ) : (
-                <span className="portrait__mono" aria-hidden="true">
-                  YK
-                </span>
-              )}
+          <div className="btn-row">
+            {primary ? (
+              <Link className="btn btn--primary" href={href(locale, primary.href!)}>
+                {primary.label}
+              </Link>
+            ) : null}
+            <Link className="btn" href={href(locale, '/portfolio')}>
+              {c.portfolio}
+            </Link>
+          </div>
+        </div>
+        <div className="hm-hero__photo">{portrait ? <Img media={portrait} priority sizes="(max-width: 860px) 100vw, 50vw" /> : null}</div>
+      </section>
+
+      <section className="hm hm-results">
+        <div className="wrap">
+          <h2>{c.results}</h2>
+          <ul className="hm-results__list">
+            {ORDER.map((i) => {
+              const w = h.work.cards[i]
+              const [role, years] = w.meta.split(' · ')
+              return (
+                <li key={w.title}>
+                  <p className="hm-results__what">{OUTCOMES[locale][i]}</p>
+                  <div>
+                    <h3>{w.title.replace(' · ', ', ')}</h3>
+                    <p>
+                      {role}. {w.text}
+                    </p>
+                  </div>
+                  <time>{years}</time>
+                </li>
+              )
+            })}
+          </ul>
+          <Link className="hm__more" href={href(locale, '/experience')}>
+            {h.work.cta}
+          </Link>
+        </div>
+      </section>
+
+      <section className="hm hm-work">
+        <div className="wrap hm-work__cols">
+          <div className="hm-work__col">
+            <div className="hm-work__intro">
+              <h2>{c.sites}</h2>
+              <p>{c.sitesText}</p>
+              <Link className="hm__more" href={href(locale, '/portfolio')}>
+                {c.sitesAll}
+              </Link>
             </div>
-            <p className="chip chip--exp">
-              <strong>{c.expNum}</strong>
-              <span>{c.expLabel}</span>
-            </p>
-            <p className="chip chip--brands">
-              <span>{c.brandsLabel}</span>
-              <strong>{c.brandsValue}</strong>
-            </p>
+            {shot('artcarved')}
+            {shot('x2b')}
+          </div>
+          <div className="hm-work__col">
+            {shot('balfour')}
+            {shot('wegut')}
           </div>
         </div>
       </section>
 
-      <div className="wrap home-stats">
-        <ul className="lp__modes">
-          {h.stats.map((st) => (
-            <li key={st.label}>
-              <strong style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', lineHeight: 1.1, color: 'var(--accent)' }}>{st.num}</strong>
-              <span>{st.label}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {pillars.length ? (
-        <section className="section section--soft" id="specialties">
+      {services.length ? (
+        <section className="hm hm-svc">
           <div className="wrap">
-            <header className="sec-head">
-              <p className="kicker">{c.topicsKicker}</p>
-              <h2>{c.topicsTitle}</h2>
-              <p className="lead">{c.topicsText}</p>
-            </header>
-            <div className="topics reveal">
-              {pillars.map((p, i) => {
-                const cat = typeof p.category === 'object' && p.category ? (p.category as Category) : null
-                const inner = (
-                  <>
-                    <span className="icon-circle">
-                      <Icon d={TOPIC_ICONS[i % 4]} />
-                    </span>
-                    <h3>{p.title}</h3>
-                    {p.text ? <p>{p.text}</p> : null}
-                    {cat ? (
-                      <span className="more">
-                        {c.readMore} <Arrow />
-                      </span>
-                    ) : null}
-                  </>
-                )
-                return cat ? (
-                  <Link key={p.id} href={href(locale, `/blog/category/${cat.slug}`)} className={`topic tone-${(i % 4) + 1}`}>
-                    {inner}
-                  </Link>
-                ) : (
-                  <div key={p.id} className={`topic tone-${(i % 4) + 1}`}>
-                    {inner}
-                  </div>
-                )
-              })}
+            <div>
+              <h2>{c.svc}</h2>
+              <Link className="hm__more" href={href(locale, '/services')}>
+                {c.svcAll}
+              </Link>
             </div>
+            <ul className="hm-svc__list">
+              {services.map((s) => (
+                <li key={s.id}>
+                  <Link href={serviceHref(s)}>
+                    <h3>{s.title}</h3>
+                    {s.summary ? <p>{s.summary}</p> : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       ) : null}
 
       <AIWorkflow locale={locale} />
 
-      <section className="section">
-        <div className="wrap about-teaser">
-          <div className="about-teaser__media">
-            <div className="about-teaser__frame">
-              {aboutImg ? (
-                <Img media={aboutImg} sizes="(max-width: 860px) 90vw, 480px" />
-              ) : (
-                <span className="portrait__mono" aria-hidden="true">
-                  YK
-                </span>
-              )}
-            </div>
-          </div>
-          <div className="reveal">
-            <p className="kicker">{c.aboutKicker}</p>
-            <h2>{about.title}</h2>
-            {about.intro ? <p className="lead">{about.intro}</p> : null}
-            {values.length ? (
-              <ul className="values">
-                {values.map((v) => (
-                  <li key={v.id}>{v.title}</li>
-                ))}
-              </ul>
-            ) : null}
-            <div className="btn-row">
-              <Link className="btn btn--primary" href={href(locale, '/about')}>
-                {c.aboutCta} <Arrow />
-              </Link>
-              <Link className="btn" href={href(locale, '/experience')}>
-                {d.experienceTitle}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--soft">
+      <section className="hm hm-about">
         <div className="wrap">
-          <header className="sec-head">
-            <p className="kicker">{h.toolbox.kicker}</p>
-            <h2>{h.toolbox.title}</h2>
-            <p className="lead">{h.toolbox.text}</p>
-          </header>
-          <div className="pillars reveal" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
-            {h.toolbox.groups.map((g, i) => (
-              <div key={g.title} className="pillar">
-                <span className="pillar__num">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{g.title}</h3>
-                <ul className="tags" style={{ marginTop: 12 }}>
-                  {g.items.map((it) => (
-                    <li key={it}>{it}</li>
-                  ))}
-                </ul>
+          <h2>{about.title}</h2>
+          {about.intro ? <p className="hm-about__text">{about.intro}</p> : null}
+          <p className="hm-about__links">
+            <Link className="hm__more" href={href(locale, '/about')}>
+              {c.aboutCta}
+            </Link>
+            {(settings.sameAs ?? []).map((s) => (
+              <a key={s.id} className="hm__more" href={s.url} rel="me noopener" target="_blank">
+                {s.network ?? s.url}
+              </a>
+            ))}
+          </p>
+          <dl className="hm-tools">
+            {h.toolbox.groups.map((g) => (
+              <div key={g.title}>
+                <dt>{g.title}</dt>
+                <dd>{g.items.join(', ')}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
-      {services.length ? (
-        <section className="section">
+      {firstPost ? (
+        <section className="hm hm-blog">
           <div className="wrap">
-            <header className="sec-head">
-              <p className="kicker">{c.svcKicker}</p>
-              <h2>{c.svcTitle}</h2>
-            </header>
-            <div className="svc-grid reveal">
-              {services.map((s, i) => (
-                <Link key={s.id} href={SERVICE_PAGES.find((p) => p.cmsSlug === s.slug) ? href(locale, servicePath(locale, SERVICE_PAGES.find((p) => p.cmsSlug === s.slug)!)) : `${href(locale, '/services')}#${s.slug}`} className={`topic tone-${(i % 4) + 1}`}>
-                  <span className="icon-circle">
-                    <Icon d={SVC_ICONS[i % 4]} />
-                  </span>
-                  <h3>{s.title}</h3>
-                  {s.summary ? <p>{s.summary}</p> : null}
-                  <span className="more">
-                    {c.svcMore} <Arrow />
-                  </span>
-                </Link>
-              ))}
-            </div>
-            <p style={{ textAlign: 'center', margin: '44px 0 0' }}>
-              <Link className="btn" href={href(locale, '/services')}>
-                {c.svcAll} <Arrow />
+            <div className="hm-blog__head">
+              <h2>{c.blog}</h2>
+              <Link className="hm__more" href={href(locale, '/blog')}>
+                {c.blogAll}
               </Link>
-            </p>
+            </div>
+            <div className="hm-blog__grid">
+              <Link className="hm-post" href={href(locale, `/blog/${firstPost.slug}`)}>
+                {firstPost.heroImage ? (
+                  <span className="hm-post__img">
+                    <Img media={firstPost.heroImage} sizes="(max-width: 860px) 92vw, 640px" />
+                  </span>
+                ) : null}
+                <h3>{firstPost.title}</h3>
+                {firstPost.excerpt ? <p>{firstPost.excerpt}</p> : null}
+              </Link>
+              <div className="hm-blog__side">
+                {morePosts.map((p) => (
+                  <Link key={p.id} className="hm-post" href={href(locale, `/blog/${p.slug}`)}>
+                    <span className="hm-post__img">{p.heroImage ? <Img media={p.heroImage} size="card" sizes="220px" /> : null}</span>
+                    <h3>{p.title}</h3>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       ) : null}
 
-      <section className="section section--soft">
+      <section className="hm hm-faq" aria-labelledby="home-faq">
         <div className="wrap">
-          <header className="sec-head">
-            <p className="kicker">{h.work.kicker}</p>
-            <h2>{h.work.title}</h2>
-            <p className="lead">{h.work.text}</p>
-          </header>
-          <div className="topics reveal" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
-            {h.work.cards.map((w, i) => (
-              <Link key={w.title} href={href(locale, '/experience')} className={`topic tone-${(i % 4) + 1}`}>
-                <p className="kicker" style={{ margin: 0 }}>
-                  {w.meta}
-                </p>
-                <h3>{w.title}</h3>
-                <p>{w.text}</p>
-              </Link>
+          <h2 id="home-faq">{h.faq.title}</h2>
+          <div>
+            {h.faq.items.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
             ))}
           </div>
-          <p style={{ textAlign: 'center', margin: '44px 0 0' }}>
-            <Link className="btn" href={href(locale, '/experience')}>
-              {h.work.cta} <Arrow />
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <header className="sec-head">
-            <p className="kicker">{h.process.kicker}</p>
-            <h2>{h.process.title}</h2>
-            <p className="lead">{h.process.text}</p>
-          </header>
-          <ol className="lp__steps reveal" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))' }}>
-            {h.process.steps.map((st, i) => (
-              <li key={st.title}>
-                <span className="lp__num">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{st.title}</h3>
-                <p>{st.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section section--soft">
-        <div className="wrap">
-          <header className="sec-head">
-            <p className="kicker">{h.models.kicker}</p>
-            <h2>{h.models.title}</h2>
-            <p className="lead">{h.models.text}</p>
-          </header>
-          <ul className="lp__modes reveal">
-            {modes.items.map((m) => (
-              <li key={m.name}>
-                <strong>{m.name}</strong>
-                <span>{m.text}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap">
-          <div className="lp__proof reveal">
-            <p className="kicker" style={{ color: '#ffffff' }}>
-              {h.site.kicker}
-            </p>
-            <h2>{h.site.title}</h2>
-            <p style={{ color: 'color-mix(in srgb, #ffffff 80%, transparent)', maxWidth: 680 }}>{h.site.text}</p>
-            <ul>
-              {h.site.items.map((it) => (
-                <li key={it}>{it}</li>
-              ))}
-            </ul>
-            <p className="meta">
-              <Link href={href(locale, '/contact')}>
-                {h.site.cta} <Arrow />
-              </Link>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {posts.docs.length ? (
-        <section className="section section--soft">
-          <div className="wrap">
-            <header className="sec-head">
-              <p className="kicker">{c.blogKicker}</p>
-              <h2>{c.blogTitle}</h2>
-            </header>
-            <div className="grid reveal">
-              {posts.docs.map((p) => (
-                <PostCard key={p.id} post={p} locale={locale} d={d} />
-              ))}
-            </div>
-            <p style={{ textAlign: 'center', margin: '44px 0 0' }}>
-              <Link className="btn" href={href(locale, '/blog')}>
-                {c.blogAll} <Arrow />
-              </Link>
-            </p>
-          </div>
-        </section>
-      ) : null}
-
-      <section className="section faq" aria-labelledby="home-faq">
-        <div className="wrap" style={{ maxWidth: 860 }}>
-          <header className="sec-head">
-            <p className="kicker">{h.faq.kicker}</p>
-            <h2 id="home-faq">{h.faq.title}</h2>
-            <p className="lead">{h.faq.text}</p>
-          </header>
-          {h.faq.items.map((f) => (
-            <details key={f.q}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
         </div>
       </section>
       <JsonLd
@@ -526,20 +315,17 @@ export default async function Home({ params }: Props) {
         }}
       />
 
-      <section className="section section--last">
+      <section className="hm hm-end">
         <div className="wrap">
-          <div className="contact-card">
-            <p className="kicker">{c.ctaKicker}</p>
-            <h2>{c.ctaTitle}</h2>
-            <p>{c.ctaText}</p>
-            <div className="btn-row">
-              <Link className="btn btn--primary" href={booking}>
-                {d.bookCall} <Arrow />
-              </Link>
-              <Link className="btn" href={href(locale, '/contact')}>
-                {c.contact}
-              </Link>
-            </div>
+          <h2>{c.end}</h2>
+          <p>{c.endText}</p>
+          <div className="btn-row">
+            <Link className="btn btn--primary" href={settings.bookingUrl || href(locale, '/contact')}>
+              {settings.bookingUrl ? d.bookCall : c.contact}
+            </Link>
+            <Link className="btn" href={href(locale, '/services')}>
+              {c.svcAll}
+            </Link>
           </div>
         </div>
       </section>

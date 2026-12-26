@@ -17,8 +17,6 @@ type HomeContent = {
   toolbox: { kicker: string; title: string; text: string; groups: { title: string; items: string[] }[] }
   work: { kicker: string; title: string; text: string; cards: Card[]; cta: string }
   process: { kicker: string; title: string; text: string; steps: { title: string; text: string }[] }
-  models: { kicker: string; title: string; text: string }
-  site: { kicker: string; title: string; text: string; items: string[]; cta: string }
   faq: { kicker: string; title: string; text: string; items: QA[] }
 }
 
@@ -73,21 +71,6 @@ export const HOME: Record<Locale, HomeContent> = {
         { title: 'Lanzar y medir', text: 'UAT con casos reales, lanzamiento por etapas y tableros con las métricas que mueven el negocio.' },
         { title: 'Mejorar y escalar', text: 'Seguimiento, optimización continua y documentación que se queda en tu equipo.' },
       ],
-    },
-    models: { kicker: 'Formas de colaborar', title: 'Elige el nivel de involucramiento', text: 'Desde una consultoría puntual hasta integrarme a tu equipo como Product Owner durante meses.' },
-    site: {
-      kicker: 'Bajo el capó',
-      title: 'Este sitio también es mi currículum técnico',
-      text: 'Cada página está construida como construyo para mis clientes: medible, multilingüe y lista para buscadores y asistentes de IA.',
-      items: [
-        'Next.js y Payload CMS en un servidor propio con Docker, despliegues ensayados sobre una copia de la base de datos y respaldos automáticos.',
-        'Español, inglés y francés con URLs localizadas y hreflang en cada página.',
-        'Datos estructurados JSON-LD en todo el sitio: Person, Service, FAQPage, BreadcrumbList y artículos.',
-        'GEO: llms.txt, respuestas directas al inicio de cada página y rastreadores de IA permitidos.',
-        'Sitemap con IndexNow para avisar a los buscadores en cuanto algo cambia.',
-        'Core Web Vitals cuidados desde el diseño: una sola fuente, imágenes optimizadas y poco JavaScript.',
-      ],
-      cta: '¿Quieres este nivel de detalle en tu proyecto?',
     },
     faq: {
       kicker: 'Preguntas frecuentes',
@@ -157,21 +140,6 @@ export const HOME: Record<Locale, HomeContent> = {
         { title: 'Improve & scale', text: 'Follow-up, continuous optimisation and documentation that stays with your team.' },
       ],
     },
-    models: { kicker: 'Engagement models', title: 'Pick your level of involvement', text: 'From a one-off consultation to joining your team as Product Owner for months.' },
-    site: {
-      kicker: 'Under the hood',
-      title: 'This site is also my technical résumé',
-      text: 'Every page is built the way I build for clients: measurable, multilingual and ready for search engines and AI assistants.',
-      items: [
-        'Next.js and Payload CMS on my own server with Docker, deploys rehearsed on a copy of the database and automatic backups.',
-        'Spanish, English and French with localised URLs and hreflang on every page.',
-        'JSON-LD structured data site-wide: Person, Service, FAQPage, BreadcrumbList and articles.',
-        'GEO: llms.txt, direct answers at the top of each page and AI crawlers allowed.',
-        'A sitemap with IndexNow, so search engines hear about changes right away.',
-        'Core Web Vitals designed in: one font, optimised images and little JavaScript.',
-      ],
-      cta: 'Want this level of care on your project?',
-    },
     faq: {
       kicker: 'FAQ',
       title: 'Questions about me and my work',
@@ -239,21 +207,6 @@ export const HOME: Record<Locale, HomeContent> = {
         { title: 'Lancer et mesurer', text: 'Recette sur des scénarios réels, lancements progressifs et tableaux de bord avec les indicateurs qui font bouger l’activité.' },
         { title: 'Améliorer et passer à l’échelle', text: 'Suivi, optimisation continue et documentation qui reste à votre équipe.' },
       ],
-    },
-    models: { kicker: 'Modes de collaboration', title: 'Choisissez votre niveau d’accompagnement', text: 'D’un conseil ponctuel à plusieurs mois dans votre équipe comme Product Owner.' },
-    site: {
-      kicker: 'Sous le capot',
-      title: 'Ce site est aussi mon CV technique',
-      text: 'Chaque page est construite comme je le fais pour mes clients : mesurable, multilingue et prête pour les moteurs de recherche et les assistants IA.',
-      items: [
-        'Next.js et Payload CMS sur mon propre serveur avec Docker, déploiements testés sur une copie de la base de données et sauvegardes automatiques.',
-        'Espagnol, anglais et français avec des URL localisées et hreflang sur chaque page.',
-        'Données structurées JSON-LD sur tout le site : Person, Service, FAQPage, BreadcrumbList et articles.',
-        'GEO : llms.txt, réponses directes en haut de chaque page et robots IA autorisés.',
-        'Un sitemap avec IndexNow, pour que les moteurs soient informés des changements immédiatement.',
-        'Core Web Vitals pensés dès la conception : une seule police, images optimisées et peu de JavaScript.',
-      ],
-      cta: 'Vous voulez ce niveau de soin pour votre projet ?',
     },
     faq: {
       kicker: 'FAQ',
