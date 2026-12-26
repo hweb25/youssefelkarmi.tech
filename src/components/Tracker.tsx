@@ -17,6 +17,7 @@ function describe(a: HTMLAnchorElement): SiteEvent | null {
   if (/(^|\.)(wa\.me|whatsapp\.com)$/.test(url.hostname)) return { name: 'contact_click', method: 'whatsapp' }
   if (/(^|\.)cal\.com$/.test(url.hostname)) return { name: 'contact_click', method: 'calendar', link_text }
   if (url.pathname.startsWith('/go/')) return { name: 'affiliate_click', content_name: url.pathname.slice(4), link_text }
+  if (url.searchParams.has('product')) return { name: 'product_inquiry', content_name: url.searchParams.get('product')?.slice(0, 80) }
   if (a.classList.contains('lang')) return { name: 'language_change', method: a.lang }
   if (a.classList.contains('btn')) return { name: 'cta_click', link_text, link_url: url.origin === location.origin ? url.pathname : url.origin + url.pathname }
   return null
@@ -42,6 +43,11 @@ export function Tracker() {
     document.addEventListener('click', onClick, true)
     return () => document.removeEventListener('click', onClick, true)
   }, [])
+
+  // Broken addresses, so they can be redirected.
+  useEffect(() => {
+    if (document.querySelector('.nf')) track({ name: 'page_not_found', content_name: location.pathname.slice(0, 100) })
+  }, [path])
 
   // An article counts as read after 30 visible seconds and once the end of its text has been reached.
   useEffect(() => {

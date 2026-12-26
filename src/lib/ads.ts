@@ -18,3 +18,7 @@ export const parseSlot = (v: unknown): string | null => {
 export const adsClient = (s: Pick<SiteSetting, 'ads'>): string | null => (s.ads?.enabled ? parseClient(s.ads.client) : null)
 
 export const adSlot = (s: Pick<SiteSetting, 'ads'>, position: AdPosition): string | null => (adsClient(s) ? parseSlot(s.ads?.[position]) : null)
+
+/** True while ads are on but no position has its own ad unit code, so AdSense places them itself. */
+export const autoAds = (s: Pick<SiteSetting, 'ads'>): boolean =>
+  Boolean(adsClient(s)) && !(['postTop', 'postMiddle', 'postEnd', 'postSidebar', 'listMiddle', 'listBottom'] as const).some((p) => adSlot(s, p))

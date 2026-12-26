@@ -2,6 +2,7 @@ import Anthropic from '@anthropic-ai/sdk'
 
 import { system } from '@/lib/assistant'
 import { getPayloadClient } from '@/lib/data'
+import { adminUrl, autoReply, notifyOwner } from '@/lib/mail'
 import { isLocale, type Locale } from '@/lib/i18n'
 
 /**
@@ -108,7 +109,7 @@ CRM and booking:
           reply: locale === 'fr' ? 'Je ne peux pas vous aider sur ce point, mais je réponds volontiers sur les services et l’expérience de Youssef.' : locale === 'es' ? 'No puedo ayudar con eso, pero con gusto respondo sobre los servicios y la experiencia de Youssef.' : "I can't help with that, but I'm happy to answer about Youssef's services and experience.",
         })
       }
-      return Response.json({ reply: text })
+      return Response.json({ reply: text, lead: saved })
     }
     return Response.json({ error: 'failed' }, { status: 502 })
   } catch (err) {
@@ -152,21 +153,21 @@ async function saveContact(input: unknown, already: boolean, locale: Locale, tra
         transcript: transcript.slice(-12),
       },
     })
-    const settings = await payload.findGlobal({ slug: 'site-settings' })
-    const owner = process.env.OWNER_EMAIL || settings.contactEmail
-    if (owner) {
-      const base = process.env.NEXT_PUBLIC_SERVER_URL || ''
-      const lines = transcript.slice(-12).map((m) => `${m.role === 'user' ? 'Visitante' : 'Asistente'}: ${m.content}`).join('\n\n')
-      await payload
-        .sendEmail({
-          to: owner,
-          replyTo: email,
-          subject: `Nuevo lead del chat: ${name}${i.wants_call === true ? ' (quiere llamada)' : ''}`,
-          text: `${name} <${email}>\nNecesita: ${need}\nCRM: ${base}/admin/collections/leads/${lead.id}\n\nConversación:\n\n${lines}`,
-        })
-        .catch((err: unknown) => payload.logger.error({ err }, 'Chat lead email failed'))
-    }
-    return { ok: true, text: 'Saved. Youssef has been notified and will reply by email.' }
+    await notifyOwner(
+      payload,
+      'notifyChat',
+      `Nuevo lead del chat: ${name}${i.wants_call === true ? ' (quiere llamada)' : ''}`,
+      {
+        title: `${name} dejó sus datos en el chat`,
+        rows: [['Correo', email], ['Necesita', need], ['Quiere llamada', i.wants_call === true ? 'Sí' : 'No'], ['Idioma', locale]],
+        text: `Conversación:\n\n${transcript.slice(-12).map((m) => `${m.role === 'user' ? 'Visitante' : 'Asistente'}: ${m.content}`).join('\n\n')}`,
+        button: { label: 'Abrir en el CRM', url: adminUrl(`/collections/leads/${lead.id}`) },
+      },
+      email,
+    )
+    const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+    await autoReply(payload, { name, email, locale, bookingUrl: settings.bookingUrl })
+    return { ok: true, text: 'Saved. Youssef will reply by email.' }
   } catch (err) {
     console.error('ask: save_contact failed', err)
     return { ok: false, text: 'Could not save right now: suggest the contact page instead.' }

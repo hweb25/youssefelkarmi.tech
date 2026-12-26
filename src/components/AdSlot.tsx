@@ -5,9 +5,9 @@ import { useEffect, useRef } from 'react'
 import type { Locale } from '@/lib/i18n'
 
 /** Set on <html> by the head script and the cookie banner once the visitor has accepted ads. */
-const allowed = () => document.documentElement.dataset.ads === 'on'
+export const adsAllowed = () => document.documentElement.dataset.ads === 'on'
 
-function loadScript(client: string) {
+export function loadAdsScript(client: string) {
   if (document.getElementById('adsense-js')) return
   const s = document.createElement('script')
   s.id = 'adsense-js'
@@ -26,7 +26,7 @@ export function AdUnit({ client, slot, variant, locale, host }: { client: string
     if (!el) return
     let io: IntersectionObserver | undefined
     const fill = () => {
-      loadScript(client)
+      loadAdsScript(client)
       const ins = document.createElement('ins')
       ins.className = 'adsbygoogle'
       ins.dataset.adClient = client
@@ -40,7 +40,7 @@ export function AdUnit({ client, slot, variant, locale, host }: { client: string
       } catch {}
     }
     const start = () => {
-      if (io || !allowed()) return
+      if (io || !adsAllowed()) return
       io = new IntersectionObserver(
         (entries) => {
           if (!entries.some((e) => e.isIntersecting)) return

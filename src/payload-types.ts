@@ -115,12 +115,14 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('es' | 'en' | 'fr') | ('es' | 'en' | 'fr')[];
   globals: {
     'site-settings': SiteSetting;
+    'email-settings': EmailSetting;
     navigation: Navigation;
     'home-page': HomePage;
     'about-page': AboutPage;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'email-settings': EmailSettingsSelect<false> | EmailSettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
     'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
@@ -1364,7 +1366,7 @@ export interface SiteSetting {
      */
     postSidebar?: string | null;
     /**
-     * After the sixth post card.
+     * After the seventh post card.
      */
     listMiddle?: string | null;
     /**
@@ -1378,6 +1380,42 @@ export interface SiteSetting {
    * Cookieless analytics; loads without consent.
    */
   plausibleDomain?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * The account the site sends mail from, and which notices you get.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-settings".
+ */
+export interface EmailSetting {
+  id: number;
+  /**
+   * Zoho free plan: smtp.zoho.com. Zoho paid plan: smtppro.zoho.com.
+   */
+  host?: string | null;
+  /**
+   * 465, or 587 if 465 is blocked.
+   */
+  port?: number | null;
+  /**
+   * Mail is sent from this address.
+   */
+  user?: string | null;
+  password?: string | null;
+  passwordEnc?: string | null;
+  fromName?: string | null;
+  /**
+   * Empty: the contact email in Site Settings.
+   */
+  notifyTo?: string | null;
+  notifyContact?: boolean | null;
+  notifyChat?: boolean | null;
+  notifySubscriber?: boolean | null;
+  notifyDownload?: boolean | null;
+  autoReply?: boolean | null;
+  welcomeSubscriber?: boolean | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1621,6 +1659,28 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   googleSiteVerification?: T;
   bingSiteVerification?: T;
   plausibleDomain?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-settings_select".
+ */
+export interface EmailSettingsSelect<T extends boolean = true> {
+  host?: T;
+  port?: T;
+  user?: T;
+  password?: T;
+  passwordEnc?: T;
+  fromName?: T;
+  notifyTo?: T;
+  notifyContact?: T;
+  notifyChat?: T;
+  notifySubscriber?: T;
+  notifyDownload?: T;
+  autoReply?: T;
+  welcomeSubscriber?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

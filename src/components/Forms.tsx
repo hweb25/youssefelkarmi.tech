@@ -9,9 +9,13 @@ import { track } from '@/lib/track'
 /** Counts a form once it was really accepted by the server. Only the form's name is sent, never its content. */
 const useFormSent = (state: FormState, name: string, form: string) => {
   const ok = !!state?.ok
+  const error = state && !state.ok ? state : null
   useEffect(() => {
-    if (ok) track({ name, content_name: form })
-  }, [ok, name, form])
+    if (ok) track({ name, content_name: form, lead_type: state?.reason })
+  }, [ok, name, form, state?.reason])
+  useEffect(() => {
+    if (error) track({ name: 'form_error', content_name: form, method: error.error })
+  }, [error, form])
 }
 
 /** Visually hidden field that bots fill in and humans never see. */

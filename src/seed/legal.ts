@@ -8,7 +8,7 @@ export type LegalPage = { slug: string; es: [string, string[]]; en: [string, str
 
 /**
  * Legal texts that describe what the site really does: contact and newsletter forms stored in
- * the site's own database, email sent through Resend, spam protection with Cloudflare Turnstile,
+ * the site's own database, email sent through Zoho Mail, spam protection with Cloudflare Turnstile,
  * Google Analytics only after consent, and the optional AI chat (Anthropic).
  */
 export const LEGAL: LegalPage[] = [
@@ -21,7 +21,7 @@ export const LEGAL: LegalPage[] = [
       '## Para qué los uso',
       'Finalidades necesarias: responder tus mensajes, entregar lo que compras o descargas, gestionar tu cuenta y proteger el sitio contra spam. Finalidades que dependen de tu consentimiento: enviarte el boletín y medir el uso del sitio con Google Analytics. Puedes darte de baja del boletín en cualquier momento con el enlace de cada correo o escribiéndome.',
       '## Con quién se comparten',
-      'Solo con proveedores que prestan el servicio por mi cuenta: Hostinger (alojamiento del sitio y la base de datos), Resend (envío de correos), Cloudflare Turnstile (verificación anti-spam del formulario), Google Analytics (medición, solo con tu consentimiento) y Anthropic (si usas el asistente de chat, tu pregunta se envía para generar la respuesta y no se guarda en este sitio). Algunos de estos proveedores tratan datos fuera de México. No vendo ni cedo tus datos a terceros.',
+      'Solo con proveedores que prestan el servicio por mi cuenta: Hostinger (alojamiento del sitio y la base de datos), Zoho Mail (envío de correos), Cloudflare Turnstile (verificación anti-spam del formulario), Google Analytics (medición, solo con tu consentimiento) y Anthropic (si usas el asistente de chat, tu pregunta se envía para generar la respuesta y no se guarda en este sitio). Algunos de estos proveedores tratan datos fuera de México. No vendo ni cedo tus datos a terceros.',
       '## Cuánto tiempo los conservo',
       'Los mensajes de contacto, hasta 24 meses después del último intercambio; los datos del boletín, hasta que te des de baja; los datos de compras, el tiempo que exija la ley fiscal.',
       '## Tus derechos ARCO',
@@ -38,7 +38,7 @@ export const LEGAL: LegalPage[] = [
       '## Why I use it',
       'Necessary purposes: answering your messages, delivering what you buy or download, managing your account and protecting the site from spam. Purposes that need your consent: sending the newsletter and measuring site use with Google Analytics. You can unsubscribe from the newsletter at any time with the link in each email or by writing to me.',
       '## Who it is shared with',
-      'Only with providers that run the service on my behalf: Hostinger (site and database hosting), Resend (email delivery), Cloudflare Turnstile (spam check on the contact form), Google Analytics (measurement, only with your consent) and Anthropic (if you use the chat assistant, your question is sent to generate the answer and is not stored on this site). Some of these providers process data outside Mexico. I do not sell or hand over your data to third parties.',
+      'Only with providers that run the service on my behalf: Hostinger (site and database hosting), Zoho Mail (email delivery), Cloudflare Turnstile (spam check on the contact form), Google Analytics (measurement, only with your consent) and Anthropic (if you use the chat assistant, your question is sent to generate the answer and is not stored on this site). Some of these providers process data outside Mexico. I do not sell or hand over your data to third parties.',
       '## How long I keep it',
       'Contact messages, up to 24 months after the last exchange; newsletter data, until you unsubscribe; purchase data, for as long as tax law requires.',
       '## Your rights',
@@ -55,7 +55,7 @@ export const LEGAL: LegalPage[] = [
       '## Pourquoi je les utilise',
       'Finalités nécessaires : répondre à vos messages, livrer ce que vous achetez ou téléchargez, gérer votre compte et protéger le site contre le spam. Finalités soumises à votre consentement : vous envoyer la newsletter et mesurer l’utilisation du site avec Google Analytics. Vous pouvez vous désabonner de la newsletter à tout moment grâce au lien présent dans chaque e-mail ou en m’écrivant.',
       '## Avec qui elles sont partagées',
-      'Uniquement avec les prestataires qui fournissent le service pour mon compte : Hostinger (hébergement du site et de la base de données), Resend (envoi des e-mails), Cloudflare Turnstile (vérification anti-spam du formulaire de contact), Google Analytics (mesure, uniquement avec votre consentement) et Anthropic (si vous utilisez l’assistant de discussion, votre question est envoyée pour générer la réponse et n’est pas conservée sur ce site). Certains de ces prestataires traitent des données hors du Mexique. Je ne vends ni ne cède vos données à des tiers.',
+      'Uniquement avec les prestataires qui fournissent le service pour mon compte : Hostinger (hébergement du site et de la base de données), Zoho Mail (envoi des e-mails), Cloudflare Turnstile (vérification anti-spam du formulaire de contact), Google Analytics (mesure, uniquement avec votre consentement) et Anthropic (si vous utilisez l’assistant de discussion, votre question est envoyée pour générer la réponse et n’est pas conservée sur ce site). Certains de ces prestataires traitent des données hors du Mexique. Je ne vends ni ne cède vos données à des tiers.',
       '## Combien de temps je les conserve',
       'Les messages de contact, jusqu’à 24 mois après le dernier échange ; les données de la newsletter, jusqu’à votre désabonnement ; les données d’achat, aussi longtemps que l’exige la loi fiscale.',
       '## Vos droits',
@@ -162,6 +162,8 @@ const OLD_MARKERS = [
   'hasta 2 años) me ayuda',
   'up to 2 years) helps',
   'jusqu’à 2 ans) m’aide',
+  // Privacy policy from before mail moved to Zoho
+  ' Resend (',
 ]
 
 export async function refreshLegalPages(payload: Payload): Promise<void> {

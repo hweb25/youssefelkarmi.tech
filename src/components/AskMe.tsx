@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 
 import type { Locale } from '@/lib/i18n'
+import { track } from '@/lib/track'
 
 type Turn = { role: 'user' | 'assistant'; content: string }
 
@@ -89,13 +90,16 @@ export function AskMe({ locale }: { locale: Locale }) {
     setInput('')
     setError('')
     setBusy(true)
+    // Only that a question was asked is counted, never its text.
+    track({ name: 'chat_question', metric_value: next.filter((m) => m.role === 'user').length })
     try {
       const res = await fetch('/api/ask', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ locale, messages: next }),
       })
-      const data = (await res.json().catch(() => ({}))) as { reply?: string }
+      const data = (await res.json().catch(() => ({}))) as { reply?: string; lead?: boolean }
+      if (data.lead) track({ name: 'generate_lead', content_name: 'chat', lead_type: 'consulting' })
       if (res.ok && data.reply) setTurns([...next, { role: 'assistant', content: data.reply }])
       else setError(res.status === 429 ? t.rate : t.error)
     } catch {
@@ -109,7 +113,10 @@ export function AskMe({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <button type="button" className="askme__fab" aria-expanded={open} aria-controls="askme" onClick={() => setOpen((o) => !o)}>
+      <button type="button" className="askme__fab" aria-expanded={open} aria-controls="askme" onClick={() => {
+          if (!open) track({ name: 'chat_open' })
+          setOpen(!open)
+        }}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path d="M12 3c4.97 0 9 3.36 9 7.5S16.97 18 12 18c-.9 0-1.77-.1-2.6-.3L5 20l.9-3.6C4.1 15.05 3 12.9 3 10.5 3 6.36 7.03 3 12 3Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
           <path d="M12 7.2l.85 1.95 1.95.85-1.95.85L12 12.8l-.85-1.95L9.2 10l1.95-.85L12 7.2Z" fill="currentColor" />

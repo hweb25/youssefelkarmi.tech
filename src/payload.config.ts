@@ -18,6 +18,8 @@ import { Posts } from './collections/Posts'
 import { Categories, Tags } from './collections/Taxonomies'
 import { Users } from './collections/Users'
 import { AboutPage, HomePage, Navigation, SiteSettings } from './globals'
+import { EmailSettings } from './globals/EmailSettings'
+import { siteEmailAdapter } from './lib/mail'
 import { migrations } from './migrations'
 import { seed } from './seed'
 
@@ -62,7 +64,7 @@ export default buildConfig({
     LeadMagnets,
     Users,
   ],
-  globals: [SiteSettings, Navigation, HomePage, AboutPage],
+  globals: [SiteSettings, EmailSettings, Navigation, HomePage, AboutPage],
   editor: lexicalEditor({ features: ({ defaultFeatures }) => [...defaultFeatures, BlocksFeature({ blocks: RICH_BLOCKS })] }),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
@@ -71,13 +73,15 @@ export default buildConfig({
     // Apply pending migrations automatically when the production server starts
     prodMigrations: migrations,
   }),
-  email: process.env.RESEND_API_KEY
-    ? resendAdapter({
-        apiKey: process.env.RESEND_API_KEY,
-        defaultFromAddress: process.env.EMAIL_FROM || 'hola@youssefelkarmi.tech',
-        defaultFromName: 'Youssef El Karmi',
-      })
-    : undefined,
+  email: siteEmailAdapter(
+    process.env.RESEND_API_KEY
+      ? resendAdapter({
+          apiKey: process.env.RESEND_API_KEY,
+          defaultFromAddress: process.env.EMAIL_FROM || 'hola@youssefelkarmi.tech',
+          defaultFromName: 'Youssef El Karmi',
+        })
+      : undefined,
+  ),
   sharp,
   plugins: [
     seoPlugin({
