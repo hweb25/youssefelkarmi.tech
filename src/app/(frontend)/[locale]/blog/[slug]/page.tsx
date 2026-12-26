@@ -5,7 +5,7 @@ import { NewsletterForm } from '@/components/Forms'
 import { headingsOf, Rich, videosOf } from '@/components/Rich'
 import { Breadcrumbs, Img, JsonLd, PostCard } from '@/components/ui'
 import type { Category, Post } from '@/payload-types'
-import { findRedirect, getPost, getPostLocales, getPosts, getSettings, mediaOf } from '@/lib/data'
+import { findRedirect, getPost, getPostLocales, getPosts, getSettings, isCorePost, mediaOf } from '@/lib/data'
 import { absolute, formatDate, href, isLocale, t } from '@/lib/i18n'
 import { articleSchema, breadcrumbSchema, faqSchema, graph, videoSchema } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
@@ -67,7 +67,12 @@ export default async function PostPage({ params }: Props) {
 
   // In-text "read also": the most related article of the category by title, one that the related list below
   // does not already show, so each article sends a contextual link to a different neighbour.
-  const readAlso = closestPost(post as Post, pool.length > 1 ? pool : ring, related.slice(0, 3).map((r) => r.id)) ?? related[3]
+  const shown = related.slice(0, 3).map((r) => r.id)
+  const readAlso =
+    closestPost(post as Post, pool.length > 1 ? pool : ring, shown) ??
+    related[3] ??
+    // Small categories: every neighbour is already in the related list, so look across the whole blog.
+    closestPost(post as Post, ((await getPosts(locale, { limit: 300 })).docs as Post[]).filter(isCorePost), shown)
   // Split the body before its middle H2 so the box sits inside the text, not after it.
   const root = (post.content as any)?.root
   const kids: any[] = root?.children ?? []
