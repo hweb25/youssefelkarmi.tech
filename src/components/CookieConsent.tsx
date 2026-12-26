@@ -36,8 +36,11 @@ const T = {
   },
 }
 
-/** Loads Google Analytics 4, only on the live domain (the dev site runs the same build). */
-function loadAnalytics(gaId: string, host: string) {
+/**
+ * Loads Google Tag Manager, which holds the Google Analytics 4 tags. Only after consent, and only on the live domain
+ * (the dev site runs the same build). Tells Google's tags what was accepted (Consent Mode v2, needed in Europe and the UK).
+ */
+function loadTags(gtmId: string, host: string, adsGranted: boolean) {
   if (location.hostname !== host || (window as { __ga?: boolean }).__ga) return
   ;(window as { __ga?: boolean }).__ga = true
   const w = window as unknown as { dataLayer: unknown[]; gtag: (...a: unknown[]) => void }
@@ -46,11 +49,12 @@ function loadAnalytics(gaId: string, host: string) {
     // eslint-disable-next-line prefer-rest-params
     w.dataLayer.push(arguments)
   }
-  w.gtag('js', new Date())
-  w.gtag('config', gaId, { anonymize_ip: true })
+  const adState = adsGranted ? 'granted' : 'denied'
+  w.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: adState, ad_user_data: adState, ad_personalization: adState })
+  w.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' })
   const s = document.createElement('script')
   s.async = true
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`
+  s.src = `https://www.googletagmanager.com/gtm.js?id=${gtmId}`
   document.head.appendChild(s)
 }
 
@@ -65,7 +69,7 @@ function clearAnalyticsCookies() {
   }
 }
 
-export function CookieConsent({ locale, gaId, host, policyHref, ads }: { locale: Locale; gaId: string; host: string; policyHref: string; ads: boolean }) {
+export function CookieConsent({ locale, gtmId, host, policyHref, ads }: { locale: Locale; gtmId: string; host: string; policyHref: string; ads: boolean }) {
   const t = T[locale]
   const [open, setOpen] = useState(false)
 
@@ -76,13 +80,13 @@ export function CookieConsent({ locale, gaId, host, policyHref, ads }: { locale:
       choice = localStorage.getItem(KEY)
       adsChoice = localStorage.getItem(ADS_KEY)
     } catch {}
-    if (choice === 'granted') loadAnalytics(gaId, host)
+    if (choice === 'granted') loadTags(gtmId, host, ads && adsChoice === 'granted')
     // Someone who refused everything is not asked again when ads are added.
     if (choice !== 'denied' && (!choice || (ads && !adsChoice))) setOpen(true)
     const reopen = () => setOpen(true)
     window.addEventListener(OPEN_EVENT, reopen)
     return () => window.removeEventListener(OPEN_EVENT, reopen)
-  }, [gaId, host, ads])
+  }, [gtmId, host, ads])
 
   const decide = (granted: boolean) => {
     try {
@@ -96,7 +100,13 @@ export function CookieConsent({ locale, gaId, host, policyHref, ads }: { locale:
       root.dataset.ads = 'on'
       window.dispatchEvent(new Event('ads-allowed'))
     } else delete root.dataset.ads
-    if (granted) loadAnalytics(gaId, host)
+    if (granted) {
+      // Tags already running: only the ad answer can have changed.
+      if ((window as { __ga?: boolean }).__ga) {
+        const state = ads ? 'granted' : 'denied'
+        ;(window as unknown as { gtag: (...a: unknown[]) => void }).gtag('consent', 'update', { ad_storage: state, ad_user_data: state, ad_personalization: state })
+      } else loadTags(gtmId, host, ads)
+    }
     else if ((window as { __ga?: boolean }).__ga || hadAds) {
       clearAnalyticsCookies()
       location.reload()

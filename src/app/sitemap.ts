@@ -1,13 +1,13 @@
 import type { MetadataRoute } from 'next'
 
 import { getPayloadClient } from '@/lib/data'
-import { absolute, href, langTag, type Locale, locales } from '@/lib/i18n'
+import { absolute, href, hreflangMap, type Locale, locales } from '@/lib/i18n'
 import { SERVICE_PAGES, servicePath } from '@/lib/service-pages'
 
 export const dynamic = 'force-dynamic'
 
 const alt = (path: string, avail: readonly Locale[] = locales) =>
-  Object.fromEntries(avail.map((l) => [langTag[l], absolute(href(l, path))]))
+  hreflangMap(avail, (l) => absolute(href(l, path)))
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const payload = await getPayloadClient()
@@ -72,7 +72,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           lastModified: siteUpdated,
           changeFrequency: 'monthly',
           priority: sub ? 0.8 : 0.9,
-          alternates: { languages: Object.fromEntries(locales.map((x) => [langTag[x], absolute(href(x, servicePath(x, s, sub)))])) },
+          alternates: { languages: hreflangMap(locales, (x) => absolute(href(x, servicePath(x, s, sub)))) },
         })
 
   const enSlugs = new Set(postsEn.docs.map((p) => p.slug))

@@ -114,7 +114,7 @@ export const LEGAL: LegalPage[] = [
       '## Cookies necesarias',
       'Se usan siempre porque el sitio no funciona sin ellas: la sesión de tu cuenta, tu preferencia de tema claro u oscuro y tu elección sobre cookies (guardadas en tu navegador), y la verificación anti-spam de Cloudflare Turnstile en el formulario de contacto.',
       '## Cookies de analítica',
-      'Google Analytics 4 (cookies _ga y _ga_*, hasta 2 años) me ayuda a saber qué páginas se leen. Solo se activa si pulsas «Aceptar» en el aviso de cookies; si lo rechazas, no se carga.',
+      'Google Analytics 4 (cookies _ga y _ga_*, hasta 2 años), cargado con Google Tag Manager, me ayuda a saber qué páginas se leen, en qué botones se hace clic y qué tan rápido carga el sitio. Nunca recibe lo que escribes en los formularios. Solo se activa si pulsas «Aceptar» en el aviso de cookies; si lo rechazas, no se carga.',
       '## Cómo cambiar tu elección',
       'Usa el enlace «Preferencias de cookies» al pie de cada página. Si retiras tu consentimiento, se borran las cookies de Google Analytics. También puedes eliminar las cookies desde la configuración de tu navegador.',
     ]],
@@ -122,7 +122,7 @@ export const LEGAL: LegalPage[] = [
       '## Necessary cookies',
       'Always on, because the site does not work without them: your account session, your light or dark theme preference and your cookie choice (stored in your browser), and the Cloudflare Turnstile spam check on the contact form.',
       '## Analytics cookies',
-      'Google Analytics 4 (cookies _ga and _ga_*, up to 2 years) helps me see which pages get read. It only loads if you click “Accept” on the cookie notice; if you reject it, it does not load.',
+      'Google Analytics 4 (cookies _ga and _ga_*, up to 2 years), loaded with Google Tag Manager, helps me see which pages get read, which buttons get clicked and how fast the site loads. It never receives what you type in forms. It only loads if you click “Accept” on the cookie notice; if you reject it, it does not load.',
       '## How to change your choice',
       'Use the “Cookie settings” link at the bottom of every page. If you withdraw consent, the Google Analytics cookies are deleted. You can also delete cookies in your browser settings.',
     ]],
@@ -130,7 +130,7 @@ export const LEGAL: LegalPage[] = [
       '## Cookies nécessaires',
       'Toujours actifs, car le site ne fonctionne pas sans eux : la session de votre compte, votre préférence de thème clair ou sombre et votre choix concernant les cookies (enregistrés dans votre navigateur), ainsi que la vérification anti-spam de Cloudflare Turnstile sur le formulaire de contact.',
       '## Cookies d’analyse',
-      'Google Analytics 4 (cookies _ga et _ga_*, jusqu’à 2 ans) m’aide à savoir quelles pages sont lues. Il n’est chargé que si vous cliquez sur « Accepter » dans le bandeau cookies ; si vous refusez, il n’est pas chargé.',
+      'Google Analytics 4 (cookies _ga et _ga_*, jusqu’à 2 ans), chargé avec Google Tag Manager, m’aide à savoir quelles pages sont lues, quels boutons sont utilisés et à quelle vitesse le site se charge. Il ne reçoit jamais ce que vous écrivez dans les formulaires. Il n’est chargé que si vous cliquez sur « Accepter » dans le bandeau cookies ; si vous refusez, il n’est pas chargé.',
       '## Modifier votre choix',
       'Utilisez le lien « Préférences de cookies » en bas de chaque page. Si vous retirez votre consentement, les cookies de Google Analytics sont supprimés. Vous pouvez aussi supprimer les cookies dans les réglages de votre navigateur.',
     ]],
@@ -158,6 +158,10 @@ const OLD_MARKERS = [
   'pending legal review',
   'La analítica que usamos no utiliza cookies',
   'Our analytics does not use cookies',
+  // Cookie policy from before Google Tag Manager
+  'hasta 2 años) me ayuda',
+  'up to 2 years) helps',
+  'jusqu’à 2 ans) m’aide',
 ]
 
 export async function refreshLegalPages(payload: Payload): Promise<void> {
@@ -165,7 +169,7 @@ export async function refreshLegalPages(payload: Payload): Promise<void> {
     const found = await payload.find({ collection: 'pages', where: { slug: { equals: page.slug } }, limit: 1, depth: 0, locale: 'es' })
     const doc: any = found.docs[0]
     if (!doc) continue
-    for (const locale of ['es', 'en'] as const) {
+    for (const locale of ['es', 'en', 'fr'] as const) {
       const cur: any = await payload.findByID({ collection: 'pages', id: doc.id, locale, fallbackLocale: false, depth: 0 })
       const text = JSON.stringify(cur?.content ?? '')
       if (!OLD_MARKERS.some((m) => text.includes(m))) continue

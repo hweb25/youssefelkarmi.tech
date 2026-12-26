@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react'
 
+import { track } from '@/lib/track'
+
 /** Click-to-play YouTube: shows the thumbnail and loads the privacy-enhanced player only after a click. */
 export function YouTube({ id, title, caption }: { id: string; title: string; caption?: string }) {
   const [play, setPlay] = useState(false)
@@ -16,7 +18,12 @@ export function YouTube({ id, title, caption }: { id: string; title: string; cap
             allowFullScreen
           />
         ) : (
-          <button type="button" onClick={() => setPlay(true)} aria-label={`▶ ${title}`}>
+          <button type="button" 
+            onClick={() => {
+              track({ name: 'video_play', content_name: title.slice(0, 80) })
+              setPlay(true)
+            }}
+            aria-label={`▶ ${title}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={title} loading="lazy" decoding="async" width={480} height={360} />
             <span className="rx-video__play" aria-hidden="true" />

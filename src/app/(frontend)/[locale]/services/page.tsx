@@ -90,7 +90,7 @@ export default async function Services({ params }: Props) {
             description: s.summary,
             provider: { '@id': personId },
             url: landing(s.slug) ? absolute(href(locale, servicePath(locale, landing(s.slug)!))) : absolute(href(locale, '/services')) + `#${s.slug}`,
-            areaServed: ['MX', 'US', 'ES'],
+            areaServed: ['MX', 'ES', 'US', 'GB', 'CA'],
           })),
         )}
       />

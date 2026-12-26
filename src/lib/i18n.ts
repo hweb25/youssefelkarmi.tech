@@ -31,6 +31,23 @@ export const segmentsFor: Record<Locale, Record<string, string>> = { es: esSegme
 /** BCP 47 tag for hreflang, <html lang> and date formatting. */
 export const langTag: Record<Locale, string> = { es: 'es-MX', en: 'en', fr: 'fr' }
 
+/**
+ * hreflang tags per language version. One Spanish page serves Mexico, Spain and Latin America, and one
+ * English page serves the USA, the UK and Canada; Google accepts several tags for the same URL.
+ */
+export const hreflangTags: Record<Locale, string[]> = {
+  es: ['es-MX', 'es-ES', 'es'],
+  en: ['en', 'en-US', 'en-GB', 'en-CA'],
+  fr: ['fr'],
+}
+
+/** Builds the hreflang map from each available locale's URL. */
+export const hreflangMap = (avail: readonly Locale[], url: (l: Locale) => string): Record<string, string> => ({
+  ...Object.fromEntries(avail.flatMap((l) => hreflangTags[l].map((t) => [t, url(l)]))),
+  // Visitors outside those countries: English when it exists, otherwise Spanish.
+  ...(avail.length ? { 'x-default': url(avail.includes('en') ? 'en' : avail[0]) } : {}),
+})
+
 /** Picks the text for a locale from a {es, en, fr} object. */
 export const pick = <T,>(locale: Locale, v: Record<Locale, T>): T => v[locale]
 

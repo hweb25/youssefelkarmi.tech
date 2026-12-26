@@ -268,6 +268,9 @@ export async function ServiceLanding({ locale, service, sub, bookingUrl }: { loc
             areaServed: [
               { '@type': 'Country', name: 'Mexico' },
               { '@type': 'Country', name: 'United States' },
+              { '@type': 'Country', name: 'United Kingdom' },
+              { '@type': 'Country', name: 'Canada' },
+              { '@type': 'Country', name: 'Spain' },
               { '@type': 'Place', name: tr('Latinoamérica', 'Latin America', 'Amérique latine') },
             ],
             availableLanguage: ['es', 'en', 'fr', 'ar'],

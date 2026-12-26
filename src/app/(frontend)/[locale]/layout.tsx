@@ -7,6 +7,7 @@ import React from 'react'
 import { AskMe } from '@/components/AskMe'
 import { CookieConsent } from '@/components/CookieConsent'
 import { Footer, Header } from '@/components/Chrome'
+import { Tracker } from '@/components/Tracker'
 import { JsonLd } from '@/components/ui'
 import { adsClient, parseClient } from '@/lib/ads'
 import { getSettings } from '@/lib/data'
@@ -21,7 +22,8 @@ import '../motion.css'
 // One variable family for everything: fewer bytes, one preload.
 const body = Manrope({ subsets: ['latin'], variable: '--font-body', display: 'optional' })
 
-const GA_ID = 'G-ZQ3518C1W1'
+/** Tag Manager container "Yousseftech". Its tags send to Google Analytics 4 property G-ZQ3518C1W1. */
+const GTM_ID = 'GTM-KLBC8JQD'
 const GA_HOST = 'youssefelkarmi.tech'
 
 export const revalidate = 3600
@@ -91,8 +93,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         {/* The chat only shows once an API key is configured on the server. */}
         {process.env.ANTHROPIC_API_KEY ? <AskMe locale={locale} /> : null}
         <JsonLd data={graph(personSchema(s), websiteSchema(s, locale))} />
-        {/* Google Analytics 4 loads only after the visitor accepts cookies, and only on the live domain. */}
-        <CookieConsent locale={locale} gaId={GA_ID} host={GA_HOST} policyHref={href(locale, '/politica-de-cookies')} ads={!!ads} />
+        {/* Google Tag Manager (with Analytics) loads only after the visitor accepts cookies, and only on the live domain. */}
+        <CookieConsent locale={locale} gtmId={GTM_ID} host={GA_HOST} policyHref={href(locale, '/politica-de-cookies')} ads={!!ads} />
+        <Tracker />
         {s.plausibleDomain ? (
           <Script defer data-domain={s.plausibleDomain} src="https://plausible.io/js/script.js" strategy="lazyOnload" />
         ) : null}

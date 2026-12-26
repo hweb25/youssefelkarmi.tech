@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { absolute, href, langTag, type Locale, locales } from './i18n'
+import { absolute, href, hreflangMap, type Locale, locales } from './i18n'
 import { mediaOf } from './data'
 import { ogImagePath } from './og'
 
@@ -41,10 +41,8 @@ export function buildMetadata(a: BuildArgs): Metadata {
   // Pages without their own image get a generated, branded preview card.
   const ogUrl = img?.sizes?.og?.url ?? img?.url ?? ogImagePath(title, a.locale)
   const avail = a.availableLocales ?? [...locales]
-  const languages: Record<string, string> = {}
   const pathFor = (l: Locale) => a.pathByLocale?.[l] ?? a.path
-  for (const l of avail) languages[langTag[l]] = absolute(href(l, pathFor(l)))
-  if (avail.includes('es')) languages['x-default'] = absolute(href('es', pathFor('es')))
+  const languages = hreflangMap(avail, (l) => absolute(href(l, pathFor(l))))
 
   return {
     title,

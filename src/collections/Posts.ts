@@ -2,6 +2,7 @@ import type { CollectionBeforeChangeHook, CollectionConfig, Where } from 'payloa
 
 import { hasRole, isLoggedIn, isStaffField, publishedOrStaff } from '../access'
 import { slugField } from '../fields/slug'
+import { pingIndexNow } from '../hooks/indexnow'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidate'
 
 /** Collects plain text from a Lexical rich-text value. */
@@ -70,7 +71,7 @@ export const Posts: CollectionConfig = {
   },
   hooks: {
     beforeChange: [forceReviewForMembers, setReadingTime, setPublishedAt],
-    afterChange: [revalidateAfterChange],
+    afterChange: [revalidateAfterChange, pingIndexNow],
     afterDelete: [revalidateAfterDelete],
   },
   fields: [

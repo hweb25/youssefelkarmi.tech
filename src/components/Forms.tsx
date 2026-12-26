@@ -1,9 +1,18 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, useEffect } from 'react'
 
 import { contactAction, type FormState, leadMagnetAction, subscribeAction } from '@/app/(frontend)/actions'
 import { type Dict, href, type Locale } from '@/lib/i18n'
+import { track } from '@/lib/track'
+
+/** Counts a form once it was really accepted by the server. Only the form's name is sent, never its content. */
+const useFormSent = (state: FormState, name: string, form: string) => {
+  const ok = !!state?.ok
+  useEffect(() => {
+    if (ok) track({ name, content_name: form })
+  }, [ok, name, form])
+}
 
 /** Visually hidden field that bots fill in and humans never see. */
 const Honeypot = () => (
@@ -38,6 +47,7 @@ const ErrorMsg = ({ state, d }: { state: FormState; d: Dict }) =>
 
 export function NewsletterForm({ locale, d, source = 'newsletter', compact = false }: { locale: Locale; d: Dict; source?: string; compact?: boolean }) {
   const [state, action, pending] = useActionState(subscribeAction, null)
+  useFormSent(state, 'newsletter_signup', source)
   if (state?.ok) return <p className="form-msg" role="status">{d.subscribed}</p>
   return (
     <form action={action} className={compact ? 'inline-form inline-form--compact' : 'inline-form'}>
@@ -57,6 +67,7 @@ export function NewsletterForm({ locale, d, source = 'newsletter', compact = fal
 
 export function LeadMagnetForm({ locale, d, slug }: { locale: Locale; d: Dict; slug: string }) {
   const [state, action, pending] = useActionState(leadMagnetAction, null)
+  useFormSent(state, 'lead_magnet', slug)
   if (state?.ok && state.download)
     return (
       <p className="form-msg" role="status">
@@ -84,6 +95,7 @@ export function LeadMagnetForm({ locale, d, slug }: { locale: Locale; d: Dict; s
 
 export function ContactForm({ locale, d, turnstileSiteKey }: { locale: Locale; d: Dict; turnstileSiteKey?: string }) {
   const [state, action, pending] = useActionState(contactAction, null)
+  useFormSent(state, 'generate_lead', 'contact')
   // A product link from the shop (?product=…) starts the message with a price request.
   const prefill = (el: HTMLTextAreaElement | null) => {
     if (!el || el.value) return
