@@ -55,7 +55,7 @@ export default async function GenericPage({ params }: Props) {
           {d.updated} {formatDate(page.updatedAt, locale)}
         </p>
       </div>
-      <Rich data={page.content} />
+      <Rich locale={locale} data={page.content} />
       {adsNotice ? (
         <section className="prose">
           <h2>{adsNotice[0]}</h2>

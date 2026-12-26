@@ -3,6 +3,8 @@ import { type JSXConvertersFunction, RichText } from '@payloadcms/richtext-lexic
 import React from 'react'
 
 import { slugify } from '@/fields/slug'
+import type { Locale } from '@/lib/i18n'
+import { resolve } from '@/seed/richtext'
 
 import { YouTube } from './YouTube'
 
@@ -10,16 +12,43 @@ import { YouTube } from './YouTube'
 const textOf = (node: any): string =>
   typeof node?.text === 'string' ? node.text : Array.isArray(node?.children) ? node.children.map(textOf).join('') : ''
 
+const linkProps = (url: string, newTab?: boolean) => {
+  const aff = url.startsWith('/go/')
+  return {
+    href: url,
+    rel: aff ? 'sponsored nofollow noopener' : newTab ? 'noopener noreferrer' : undefined,
+    target: aff || newTab ? '_blank' : undefined,
+  }
+}
+
+/** Table cells and callouts hold plain strings: render their "[label](target)" links and "**bold**". */
+function Inline({ text, locale }: { text?: string; locale: Locale }) {
+  return (text ?? '').split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/).map((part, i) => {
+    if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) return <strong key={i}>{part.slice(2, -2)}</strong>
+    const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
+    if (!m) return part
+    if (!/^(aff:|blog:|service:|\/(?!\/)|https:\/\/)/.test(m[2])) return m[1]
+    try {
+      return (
+        <a key={i} {...linkProps(resolve(m[2], locale))}>
+          {m[1]}
+        </a>
+      )
+    } catch {
+      return m[1] // unknown service slug: keep the words, drop the link
+    }
+  })
+}
+
 /** H2/H3 get stable ids so the table of contents can link to them. */
-const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
+const converters =
+  (locale: Locale): JSXConvertersFunction =>
+  ({ defaultConverters }) => ({
   ...defaultConverters,
   // Affiliate links (/go/<key>) are marked sponsored and open in a new tab; other links keep the defaults.
   link: ({ node, nodesToJSX }: any) => {
-    const url: string = node.fields?.url ?? ''
-    const aff = url.startsWith('/go/')
-    const newTab = aff || node.fields?.newTab
     return (
-      <a href={url} rel={aff ? 'sponsored nofollow noopener' : newTab ? 'noopener noreferrer' : undefined} target={newTab ? '_blank' : undefined}>
+      <a {...linkProps(node.fields?.url ?? '', node.fields?.newTab)}>
         {nodesToJSX({ nodes: node.children })}
       </a>
     )
@@ -64,11 +93,11 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
                     {r.map((c, j) =>
                       j === 0 ? (
                         <th key={j} scope="row">
-                          {c}
+                          <Inline text={c} locale={locale} />
                         </th>
                       ) : (
                         <td key={j} className={c === '✓' ? 'yes' : c === '✗' ? 'no' : undefined}>
-                          {c}
+                          <Inline text={c} locale={locale} />
                         </td>
                       ),
                     )}
@@ -89,7 +118,9 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
           </span>
           <div>
             {f.title ? <p className="rx-callout__title">{f.title}</p> : null}
-            <p>{f.text}</p>
+            <p>
+              <Inline text={f.text} locale={locale} />
+            </p>
           </div>
         </aside>
       )
@@ -115,9 +146,9 @@ const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   },
 })
 
-export function Rich({ data, className = 'prose' }: { data: unknown; className?: string }) {
+export function Rich({ data, locale, className = 'prose' }: { data: unknown; locale: Locale; className?: string }) {
   if (!data || typeof data !== 'object' || !('root' in (data as object))) return null
-  return <RichText data={data as SerializedEditorState} converters={converters} className={className} />
+  return <RichText data={data as SerializedEditorState} converters={converters(locale)} className={className} />
 }
 
 export function headingsOf(data: unknown): { id: string; text: string; level: 2 | 3 }[] {

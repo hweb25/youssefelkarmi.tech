@@ -6,7 +6,7 @@ import { SERVICE_PAGES, servicePath } from '../lib/service-pages'
 const text = (t: string) => ({ type: 'text', text: t, format: 0, detail: 0, mode: 'normal', style: '', version: 1 })
 
 /** Internal link targets: "aff:<affiliate key>" (→ /go/<key>, rel sponsored), "blog:<slug>", "service:<Spanish service slug>" or a site path ("/contact"). */
-function resolve(target: string, locale: Locale): string {
+export function resolve(target: string, locale: Locale): string {
   if (target.startsWith('aff:')) return affiliateHref(target.slice(4))
   if (target.startsWith('blog:')) return href(locale, `/blog/${target.slice(5)}`)
   if (target.startsWith('service:')) {
@@ -69,9 +69,10 @@ const cells = (line: string) =>
 
 /**
  * Line syntax:
- * "## " H2 · "### " H3 · "- " bullet · "**x**" bold · "[label](target)" link
+ * "## " H2 · "### " H3 · "- " bullet · "1. " numbered · "**x**" bold · "[label](target)" link
  * "![alt](/blog/x.jpg \"caption\")" image · "| a | b |" table rows (first row = header, "|---|" ignored; "Table: caption" line before it)
  * "> text" tip · ">e text" example · ">! text" warning (an optional "**Title**" opens the text)
+ * Table cells and callout text are stored as plain strings; Rich.tsx renders "[label](target)" and "**bold**" in them.
  * "%% value | label" key figure (consecutive lines form one row)
  * "@@ youtubeId | title | YYYY-MM-DD upload date | caption" YouTube video (click-to-play, VideoObject schema)
  */
@@ -114,12 +115,13 @@ function blocks(lines: string[], locale: Locale) {
       else out.push(block({ blockType: 'stats', items: [{ value, label }] }))
     } else if (line.startsWith('## ')) out.push({ ...base, type: 'heading', tag: 'h2', children: inline(line.slice(3), locale) })
     else if (line.startsWith('### ')) out.push({ ...base, type: 'heading', tag: 'h3', children: inline(line.slice(4), locale) })
-    else if (line.startsWith('- ')) {
-      const item = { ...base, type: 'listitem', value: 1, children: inline(line.slice(2), locale) }
-      if (prev?.type === 'list') {
+    else if (/^(- |\d+\. )/.test(line)) {
+      const listType = line.startsWith('- ') ? 'bullet' : 'number'
+      const item = { ...base, type: 'listitem', value: 1, children: inline(line.replace(/^(- |\d+\. )/, ''), locale) }
+      if (prev?.type === 'list' && prev.listType === listType) {
         item.value = prev.children.length + 1
         prev.children.push(item)
-      } else out.push({ ...base, type: 'list', listType: 'bullet', start: 1, tag: 'ul', children: [item] })
+      } else out.push({ ...base, type: 'list', listType, start: 1, tag: listType === 'bullet' ? 'ul' : 'ol', children: [item] })
     } else out.push({ ...base, type: 'paragraph', textFormat: 0, children: inline(line, locale) })
   }
   for (const n of out) if (n.type === 'block') delete n.fields.open

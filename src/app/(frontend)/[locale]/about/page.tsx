@@ -70,7 +70,7 @@ export default async function About({ params }: Props) {
       <section className="section">
         <div className="wrap article-layout">
           <div>
-            <Rich data={about.story} />
+            <Rich locale={locale} data={about.story} />
             {about.mentions?.length ? (
               <>
                 <h2 style={{ marginTop: 48 }}>{d.mentions}</h2>

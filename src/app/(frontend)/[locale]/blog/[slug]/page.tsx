@@ -158,12 +158,12 @@ export default async function PostPage({ params }: Props) {
 
           {adTop > 0 ? (
             <>
-              <Rich data={part(0, adTop)} />
+              <Rich locale={locale} data={part(0, adTop)} />
               <Ad position="postTop" locale={locale} />
-              <Rich data={part(adTop, cut)} />
+              <Rich locale={locale} data={part(adTop, cut)} />
             </>
           ) : (
-            <Rich data={cut > 0 ? part(0, cut) : post.content} />
+            <Rich locale={locale} data={cut > 0 ? part(0, cut) : post.content} />
           )}
           {readAlso ? (
             <aside className="read-also" aria-label={{ es: 'Lee también', en: 'Read also', fr: 'À lire aussi' }[locale]}>
@@ -181,12 +181,12 @@ export default async function PostPage({ params }: Props) {
           ) : null}
           {adMiddle > 0 ? (
             <>
-              <Rich data={part(cut, adMiddle)} />
+              <Rich locale={locale} data={part(cut, adMiddle)} />
               <Ad position="postMiddle" locale={locale} />
-              <Rich data={part(adMiddle)} />
+              <Rich locale={locale} data={part(adMiddle)} />
             </>
           ) : cut > 0 ? (
-            <Rich data={part(cut)} />
+            <Rich locale={locale} data={part(cut)} />
           ) : null}
 
           {post.faq?.length ? (
