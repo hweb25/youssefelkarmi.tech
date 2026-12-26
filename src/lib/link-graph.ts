@@ -54,6 +54,18 @@ export const CATEGORY_SOURCES: Record<string, Source[]> = {
   ],
 }
 
+/** Official references for articles whose facts come from a specific platform; shown instead of the category ones. */
+export const POST_SOURCES: Record<string, Source[]> = {
+  'automatizar-whatsapp-business-con-ia': [
+    { url: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing', title: { es: 'Meta: precios de la plataforma de WhatsApp Business (en inglés)', en: 'Meta: pricing on the WhatsApp Business Platform', fr: 'Meta : tarifs de la plateforme WhatsApp Business (en anglais)' } },
+    { url: 'https://whatsappbusiness.com/policy/', title: { es: 'Política de mensajes de WhatsApp Business (en inglés)', en: 'WhatsApp Business Messaging Policy', fr: 'Politique de messagerie WhatsApp Business (en anglais)' } },
+  ],
+  'n8n-que-es-y-para-que-sirve': [
+    { url: 'https://docs.n8n.io/choose-how-to-use-n8n', title: { es: 'n8n: nube o servidor propio (en inglés)', en: 'n8n: choose how to use n8n', fr: 'n8n : cloud ou auto-hébergé (en anglais)' } },
+    { url: 'https://docs.n8n.io/n8n-community-license/community-license/license-faq', title: { es: 'n8n: preguntas sobre la licencia (en inglés)', en: 'n8n: licence FAQ', fr: 'n8n : questions sur la licence (en anglais)' } },
+  ],
+}
+
 /** Neighbouring topics: each category page links to these, so categories link to each other by meaning. */
 export const RELATED_CATEGORIES: Record<string, string[]> = {
   'seo-geo': ['ecommerce', 'marketing-automation-ia', 'ia-para-negocios'],

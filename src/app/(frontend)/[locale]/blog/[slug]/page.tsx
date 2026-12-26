@@ -10,7 +10,7 @@ import { findRedirect, getPost, getPostLocales, getCategories, getPosts, getSett
 import { absolute, formatDate, href, isLocale, t } from '@/lib/i18n'
 import { articleSchema, breadcrumbSchema, faqSchema, graph, videoSchema } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
-import { CATEGORY_SOURCES, RELATED_CATEGORIES, closestPost } from '@/lib/link-graph'
+import { CATEGORY_SOURCES, POST_SOURCES, RELATED_CATEGORIES, closestPost } from '@/lib/link-graph'
 import { serviceForCategory, servicePath } from '@/lib/service-pages'
 
 export const revalidate = 3600
@@ -95,7 +95,7 @@ export default async function PostPage({ params }: Props) {
   // Sources: the article's own, otherwise the official references of its topic.
   const sources = post.sources?.length
     ? post.sources.map((x) => ({ id: String(x.id), url: x.url, title: x.title }))
-    : (CATEGORY_SOURCES[cat?.slug ?? ''] ?? []).map((x) => ({ id: x.url, url: x.url, title: x.title[locale] }))
+    : (POST_SOURCES[slug] ?? CATEGORY_SOURCES[cat?.slug ?? ''] ?? []).map((x) => ({ id: x.url, url: x.url, title: x.title[locale] }))
 
   const url = absolute(href(locale, `/blog/${slug}`))
   const crumbs = [
