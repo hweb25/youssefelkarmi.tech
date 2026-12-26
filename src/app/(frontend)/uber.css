@@ -66,6 +66,8 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
   :root:not([data-theme='light']) .contact-card, :root:not([data-theme='light']) .cta-band, :root:not([data-theme='light']) .lp__proof { background: var(--dark-2); }
 }
 .contact-card .btn--primary, .cta-band .btn--primary { border-radius: 8px; }
+.contact-card .btn--primary:hover, .cta-band .btn--primary:hover, .cta-band .btn--lime:hover, .pf-cta .btn--primary:hover { background: var(--cream-2); border-color: var(--cream-2); color: var(--dark); }
+.cta-band .btn:not(.btn--primary, .btn--lime):hover { background: rgba(255, 255, 255, 0.1); border-color: var(--cream); color: var(--cream); }
 
 /* Footer: black like the header */
 .site-footer {
