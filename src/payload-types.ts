@@ -552,6 +552,39 @@ export interface Lead {
   locale?: string | null;
   sourcePage?: string | null;
   status?: ('new' | 'contacted' | 'qualified' | 'closed') | null;
+  /**
+   * contact-form or chat
+   */
+  source?: string | null;
+  /**
+   * Asked for a call or meeting.
+   */
+  wantsCall?: boolean | null;
+  /**
+   * Booked call, if any.
+   */
+  meetingAt?: string | null;
+  /**
+   * Automatic first reply the assistant emailed to this person.
+   */
+  aiReply?: string | null;
+  aiRepliedAt?: string | null;
+  /**
+   * Chat conversation, for leads that came from the chat.
+   */
+  transcript?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Your private notes.
+   */
+  notes?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1095,6 +1128,13 @@ export interface LeadsSelect<T extends boolean = true> {
   locale?: T;
   sourcePage?: T;
   status?: T;
+  source?: T;
+  wantsCall?: T;
+  meetingAt?: T;
+  aiReply?: T;
+  aiRepliedAt?: T;
+  transcript?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

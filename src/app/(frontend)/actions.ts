@@ -2,6 +2,7 @@
 
 import { headers } from 'next/headers'
 
+import { draftLeadReply, textToHtml } from '@/lib/assistant'
 import { getPayloadClient } from '@/lib/data'
 import { isLocale } from '@/lib/i18n'
 
@@ -104,12 +105,13 @@ export async function contactAction(_prev: FormState, form: FormData): Promise<F
 
   try {
     const payload = await getPayloadClient()
-    await payload.create({
+    const lead = await payload.create({
       collection: 'leads',
-      data: { name, email, company, reason, message, locale, sourcePage: str(form, 'sourcePage', 300) },
+      data: { name, email, company, reason, message, locale, sourcePage: str(form, 'sourcePage', 300), source: 'contact-form' },
     })
 
     const settings = await payload.findGlobal({ slug: 'site-settings' })
+    const aiReply = await draftLeadReply({ name, company, reason, message, locale }, settings.bookingUrl)
     const ownerEmail = process.env.OWNER_EMAIL || settings.contactEmail
     const send = async (args: Parameters<typeof payload.sendEmail>[0]) => {
       try {
@@ -123,8 +125,21 @@ export async function contactAction(_prev: FormState, form: FormData): Promise<F
         to: ownerEmail,
         replyTo: email,
         subject: `Nuevo contacto (${reason}): ${name}`,
-        text: `${name} <${email}>${company ? ` — ${company}` : ''}\nMotivo: ${reason}\nIdioma: ${locale}\n\n${message}`,
+        text: `${name} <${email}>${company ? ` — ${company}` : ''}\nMotivo: ${reason}\nIdioma: ${locale}\nCRM: ${process.env.NEXT_PUBLIC_SERVER_URL || ''}/admin/collections/leads/${lead.id}\n\n${message}${aiReply ? `\n\n— Respuesta automática ya enviada —\n\n${aiReply}` : ''}`,
       })
+    }
+    if (aiReply) {
+      await send({
+        to: email,
+        replyTo: ownerEmail || undefined,
+        subject: { es: 'Re: tu mensaje — Youssef El Karmi', en: 'Re: your message — Youssef El Karmi', fr: 'Re : votre message — Youssef El Karmi' }[locale],
+        text: aiReply,
+        html: textToHtml(aiReply),
+      })
+      await payload
+        .update({ collection: 'leads', id: lead.id, data: { aiReply, aiRepliedAt: new Date().toISOString() } })
+        .catch((err) => payload.logger.error({ err }, 'Saving AI reply failed'))
+      return { ok: true }
     }
     await send({
       to: email,

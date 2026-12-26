@@ -4,13 +4,18 @@ import { anyone, isOwner, isStaff, nobody } from '../access'
 import { slugField } from '../fields/slug'
 import { revalidateAfterChange } from '../hooks/revalidate'
 
-/** Contact-form submissions. Created only by the site's server action. */
+/**
+ * The CRM: every contact-form message and every chat visitor who leaves an email.
+ * Created only by the site's server action and the chat's save_contact tool.
+ */
 export const Leads: CollectionConfig = {
   slug: 'leads',
+  labels: { singular: 'Lead', plural: 'CRM · Leads' },
   admin: {
     useAsTitle: 'email',
-    defaultColumns: ['name', 'email', 'reason', 'status', 'createdAt'],
-    group: 'Audience',
+    defaultColumns: ['name', 'email', 'source', 'reason', 'status', 'wantsCall', 'createdAt'],
+    listSearchableFields: ['name', 'email', 'company', 'message'],
+    group: 'CRM',
   },
   access: { read: isStaff, create: nobody, update: isStaff, delete: isOwner },
   fields: [
@@ -44,6 +49,13 @@ export const Leads: CollectionConfig = {
       ],
       admin: { position: 'sidebar' },
     },
+    { name: 'source', type: 'text', defaultValue: 'contact-form', admin: { position: 'sidebar', description: 'contact-form or chat' } },
+    { name: 'wantsCall', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar', description: 'Asked for a call or meeting.' } },
+    { name: 'meetingAt', type: 'date', admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' }, description: 'Booked call, if any.' } },
+    { name: 'aiReply', type: 'textarea', admin: { readOnly: true, description: 'Automatic first reply the assistant emailed to this person.' } },
+    { name: 'aiRepliedAt', type: 'date', admin: { readOnly: true, position: 'sidebar' } },
+    { name: 'transcript', type: 'json', admin: { readOnly: true, description: 'Chat conversation, for leads that came from the chat.' } },
+    { name: 'notes', type: 'textarea', admin: { description: 'Your private notes.' } },
   ],
 }
 
