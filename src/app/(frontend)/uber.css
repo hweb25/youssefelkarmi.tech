@@ -141,7 +141,7 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 .consent .btn { --accent: var(--cream); --accent-ink: var(--dark); color: var(--cream); border-color: var(--dark-4); background: transparent; box-shadow: none; }
 .consent .btn--primary { background: var(--cream); color: var(--dark); border-color: var(--cream); }
 .consent .btn:hover { transform: none; }
-.linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.linklike { background: none; border: 0; padding: 4px 0; min-height: 24px; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .form-note { flex-basis: 100%; margin: 4px 0 0; font-size: 0.82rem; color: var(--ink-soft); }
 .form-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .langs { display: inline-flex; gap: 6px; align-items: center; }

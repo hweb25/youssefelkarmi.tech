@@ -121,7 +121,7 @@ CRM and booking:
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-const saves = new Map<string, number>()
+const saves = new Map<string, number[]>()
 
 /** Runs the save_contact tool: validates the input, creates the lead and emails the owner. */
 async function saveContact(input: unknown, already: boolean, locale: Locale, transcript: Turn[], ip: string) {
@@ -135,8 +135,9 @@ async function saveContact(input: unknown, already: boolean, locale: Locale, tra
   if (!transcript.some((m) => m.role === 'user' && m.content.toLowerCase().includes(email))) {
     return { ok: false, text: 'That email does not appear in the visitor messages: ask them to type it.' }
   }
-  if ((saves.get(ip) ?? 0) >= 3) return { ok: false, text: 'Too many contacts saved from this visitor today.' }
-  saves.set(ip, (saves.get(ip) ?? 0) + 1)
+  const today = (saves.get(ip) ?? []).filter((t) => Date.now() - t < 86_400_000)
+  if (today.length >= 3) return { ok: false, text: 'Too many contacts saved from this visitor today.' }
+  saves.set(ip, [...today, Date.now()])
   if (saves.size > 5000) saves.clear()
   try {
     const payload = await getPayloadClient()

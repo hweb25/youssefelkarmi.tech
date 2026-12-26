@@ -66,6 +66,7 @@ export default buildConfig({
   ],
   globals: [SiteSettings, EmailSettings, Navigation, HomePage, AboutPage],
   editor: lexicalEditor({ features: ({ defaultFeatures }) => [...defaultFeatures, BlocksFeature({ blocks: RICH_BLOCKS })] }),
+  graphQL: { disable: true }, // the site and the admin panel use the local and REST APIs
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({

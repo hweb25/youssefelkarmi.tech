@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: Props) {
   return buildMetadata({
     locale,
     path: '/',
-    title: home.heroTitle,
+    // The hero heading is too long for a search result (Google cuts at about 60 characters).
+    title: { es: 'Youssef El Karmi: Product Owner, SEO y e-commerce en CDMX', en: 'Youssef El Karmi: Product Owner, SEO and e-commerce', fr: 'Youssef El Karmi : Product Owner, SEO et e-commerce' }[locale],
     description:
       {
         es: 'Product Owner y consultor SEO en Ciudad de México. 12+ años con tiendas en línea, CRM y SEO: +20% de ingresos al año en 5 marcas y +15% de conversión.',

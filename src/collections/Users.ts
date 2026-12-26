@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { hasRole, isOwner, isOwnerField, staffOrSelf } from '../access'
+import { hasRole, isOwner, isOwnerField, ownerOrSelf, staffOrSelf } from '../access'
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -20,7 +20,7 @@ export const Users: CollectionConfig = {
     admin: ({ req }) => hasRole(req.user, 'owner', 'editor'),
     read: staffOrSelf,
     create: isOwner,
-    update: staffOrSelf,
+    update: ownerOrSelf,
     delete: isOwner,
   },
   hooks: {

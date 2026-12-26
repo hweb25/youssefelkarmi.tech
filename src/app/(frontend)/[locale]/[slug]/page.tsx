@@ -21,6 +21,30 @@ const ADS_NOTICE = {
   fr: ['Publicité', 'Le blog affiche des annonces Google AdSense, uniquement si vous les acceptez dans le bandeau cookies. Google et ses partenaires utilisent des cookies (par exemple __gads et __gpi) et des identifiants du navigateur pour afficher des annonces selon vos visites sur ce site et d’autres, limiter leur répétition et mesurer les résultats. Vous pouvez retirer votre accord dans « Préférences de cookies » en bas de chaque page.', 'Désactiver les annonces Google personnalisées', 'Comment Google utilise ces données'],
 } as const
 
+/** Search descriptions for the legal pages, used when the page has no intro or SEO text of its own. */
+const LEGAL_META: Record<string, Record<'es' | 'en' | 'fr', string>> = {
+  'politica-de-cookies': {
+    es: 'Qué cookies usa youssefelkarmi.tech, para qué sirve cada una y cómo aceptarlas, rechazarlas o cambiar tu elección cuando quieras.',
+    en: 'Which cookies youssefelkarmi.tech uses, what each one is for, and how to accept them, refuse them or change your choice at any time.',
+    fr: 'Quels cookies utilise youssefelkarmi.tech, à quoi sert chacun, et comment les accepter, les refuser ou modifier votre choix à tout moment.',
+  },
+  'aviso-de-privacidad': {
+    es: 'Qué datos personales recoge youssefelkarmi.tech, para qué se usan y cómo pedir acceso, corrección o eliminación de los tuyos.',
+    en: 'What personal data youssefelkarmi.tech collects, what it is used for, and how to ask for access, correction or deletion of yours.',
+    fr: 'Quelles données personnelles youssefelkarmi.tech recueille, à quoi elles servent et comment demander l’accès, la correction ou la suppression.',
+  },
+  'terminos-de-uso': {
+    es: 'Condiciones para usar youssefelkarmi.tech: contenido, propiedad intelectual, enlaces externos, asistente de chat y ley aplicable.',
+    en: 'Terms for using youssefelkarmi.tech: content, intellectual property, external links, chat assistant and governing law.',
+    fr: 'Conditions d’utilisation de youssefelkarmi.tech : contenu, propriété intellectuelle, liens externes, assistant et droit applicable.',
+  },
+  'politica-de-reembolsos': {
+    es: 'Cómo funcionan los reembolsos de los cursos y productos digitales de youssefelkarmi.tech y cómo solicitar uno.',
+    en: 'How refunds work for courses and digital products from youssefelkarmi.tech, and how to request one.',
+    fr: 'Comment fonctionnent les remboursements des cours et produits numériques de youssefelkarmi.tech et comment en demander un.',
+  },
+}
+
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
 export async function generateMetadata({ params }: Props) {
@@ -28,7 +52,7 @@ export async function generateMetadata({ params }: Props) {
   if (!isLocale(locale)) return {}
   const page = await getPage(locale, slug)
   if (!page) return {}
-  return buildMetadata({ locale, path: `/${slug}`, title: page.title, description: page.intro, meta: page.meta })
+  return buildMetadata({ locale, path: `/${slug}`, title: page.title, description: page.intro || LEGAL_META[slug]?.[locale], meta: page.meta })
 }
 
 export default async function GenericPage({ params }: Props) {

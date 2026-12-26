@@ -1,5 +1,6 @@
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import { type JSXConvertersFunction, RichText } from '@payloadcms/richtext-lexical/react'
+import Image from 'next/image'
 import React from 'react'
 
 import { slugify } from '@/fields/slug'
@@ -63,8 +64,12 @@ const converters =
       const f = node.fields
       return (
         <figure className="rx-figure">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={f.src} alt={f.alt ?? ''} loading="lazy" decoding="async" width={1200} height={675} />
+          {String(f.src).startsWith('/blog/') ? (
+            <Image src={f.src} alt={f.alt ?? ''} width={1200} height={675} sizes="(max-width: 800px) 92vw, 760px" />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element -- a photo added in the dashboard from another address
+            <img src={f.src} alt={f.alt ?? ''} loading="lazy" decoding="async" width={1200} height={675} />
+          )}
           {f.caption ? <figcaption>{f.caption}</figcaption> : null}
         </figure>
       )

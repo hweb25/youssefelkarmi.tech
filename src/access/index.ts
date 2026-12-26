@@ -25,6 +25,12 @@ export const publishedOrStaff: Access = ({ req }) => {
   return { _status: { equals: 'published' } }
 }
 
+/** The owner edits any account; everyone else, editors included, only their own (an editor must not reset the owner's password). */
+export const ownerOrSelf: Access = ({ req }) => {
+  if (hasRole(req.user, 'owner')) return true
+  return req.user ? { id: { equals: req.user.id } } : false
+}
+
 /** Staff: all. Logged-in users: their own documents. */
 export const staffOrSelf: Access = ({ req }) => {
   if (hasRole(req.user, 'owner', 'editor')) return true

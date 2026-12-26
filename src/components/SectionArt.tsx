@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 export type ArtKind = 'experience' | 'services' | 'contact' | 'blog' | 'product' | 'seo' | 'ecommerce' | 'web' | 'shop'
 
 /** Section photo for page headers (Unsplash, free licence), shipped in public/art/<kind>.jpg. */
@@ -17,8 +19,7 @@ export function SectionArt({ kind, locale }: { kind: ArtKind; locale: 'es' | 'en
   return (
     <div className="portrait portrait--about art art--photo">
       <div className="portrait__img art__frame">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`/art/${kind}.jpg`} alt={PHOTO_ALT[kind][locale]} width={1000} height={1100} fetchPriority="high" decoding="async" />
+        <Image src={`/art/${kind}.jpg`} alt={PHOTO_ALT[kind][locale]} width={1000} height={1100} priority fetchPriority="high" sizes="(max-width: 900px) 92vw, 480px" />
       </div>
     </div>
   )

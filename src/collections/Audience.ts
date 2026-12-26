@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { anyone, isOwner, isStaff, nobody } from '../access'
+import { isOwner, isStaff, nobody } from '../access'
 import { slugField } from '../fields/slug'
 import { revalidateAfterChange } from '../hooks/revalidate'
 
@@ -84,7 +84,8 @@ export const Subscribers: CollectionConfig = {
 export const LeadMagnets: CollectionConfig = {
   slug: 'lead-magnets',
   admin: { useAsTitle: 'title', group: 'Audience' },
-  access: { read: anyone, create: isStaff, update: isStaff, delete: isStaff },
+  // The form's server action reads it; public reads would hand out the file without the email.
+  access: { read: isStaff, create: isStaff, update: isStaff, delete: isStaff },
   hooks: { afterChange: [revalidateAfterChange] },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },

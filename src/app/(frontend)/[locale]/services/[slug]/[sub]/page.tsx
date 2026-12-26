@@ -1,10 +1,10 @@
-import { notFound, permanentRedirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 
 import { ServiceLanding } from '@/components/ServiceLanding'
 import { getSettings } from '@/lib/data'
-import { href, isLocale } from '@/lib/i18n'
+import { isLocale } from '@/lib/i18n'
 import { buildMetadata } from '@/lib/seo'
-import { findService, findServiceAnyLocale, findSub, findSubAnyLocale, servicePath } from '@/lib/service-pages'
+import { findService, findSub, servicePath } from '@/lib/service-pages'
 
 export const revalidate = 3600
 export const dynamicParams = true
@@ -36,12 +36,7 @@ export default async function SubServiceRoute({ params }: Props) {
   if (!isLocale(locale)) notFound()
   const s = findService(locale, slug)
   const ss = s && findSub(locale, s, sub)
-  if (!s || !ss) {
-    const other = findServiceAnyLocale(slug)
-    const otherSub = other && findSubAnyLocale(other, sub)
-    if (other && otherSub) permanentRedirect(href(locale, servicePath(locale, other, otherSub)))
-    notFound()
-  }
+  if (!s || !ss) notFound()
   const settings = await getSettings(locale)
   return <ServiceLanding locale={locale} service={s} sub={ss} bookingUrl={settings.bookingUrl} />
 }

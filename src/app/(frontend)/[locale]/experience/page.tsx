@@ -49,6 +49,7 @@ export default async function Experience({ params }: Props) {
 
       {items.docs.length ? (
         <section className="section">
+          <h2 className="sr-only">{{ es: 'Trayectoria', en: 'Roles', fr: 'Postes' }[locale]}</h2>
           <ol className="timeline">
             {(items.docs as ExperienceItem[]).map((it) => (
               <li key={it.id}>

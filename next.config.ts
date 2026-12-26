@@ -3,6 +3,8 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
+import { SERVICE_PAGES } from './src/lib/service-pages'
+
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
@@ -24,6 +26,23 @@ const frSegments: Record<string, string> = {
   shop: 'boutique',
   search: 'recherche',
 }
+
+/**
+ * Service URLs that mix one language's prefix with another language's slug (the language switcher used to
+ * print them, so search engines know them): each goes to the page in the prefix's language.
+ */
+const mixedServiceUrls = (['es', 'en', 'fr'] as const).flatMap((l) => {
+  const base = `/${l}/${l === 'es' ? 'servicios' : 'services'}`
+  const others = (slug: Record<string, string>) => [...new Set(Object.values(slug))].filter((x) => x !== slug[l]).join('|')
+  const all = (slug: Record<string, string>) => [...new Set(Object.values(slug))].join('|')
+  return SERVICE_PAGES.flatMap((s) => [
+    { source: `${base}/:p(${others(s.slug)})`, destination: `${base}/${s.slug[l]}`, permanent: true },
+    ...s.subs.flatMap((x) => [
+      { source: `${base}/:p(${others(s.slug)})/:s(${all(x.slug)})`, destination: `${base}/${s.slug[l]}/${x.slug[l]}`, permanent: true },
+      { source: `${base}/${s.slug[l]}/:s(${others(x.slug)})`, destination: `${base}/${s.slug[l]}/${x.slug[l]}`, permanent: true },
+    ]),
+  ])
+})
 
 const securityHeaders = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
@@ -63,7 +82,7 @@ const nextConfig: NextConfig = {
     deviceSizes: [400, 640, 828, 1080, 1280, 1600],
     imageSizes: [72, 120, 260, 400],
     minimumCacheTTL: 60 * 60 * 24 * 30,
-    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/portfolio/**' }, { pathname: '/shop/**' }],
+    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/portfolio/**' }, { pathname: '/blog/**' }, { pathname: '/art/**' }, { pathname: '/shop/**' }],
   },
   async rewrites() {
     return {
@@ -82,6 +101,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Internal English folder names under /es redirect to the Spanish URL (one canonical URL per page).
     return [
+      ...mixedServiceUrls,
       ...Object.entries(esSegments).map(([es, en]) => ({ source: `/es/${en}`, destination: `/es/${es}`, permanent: true })),
       { source: '/es/blog/category/:slug', destination: '/es/blog/categoria/:slug', permanent: true },
       { source: '/es/services/:path+', destination: '/es/servicios/:path+', permanent: true },
@@ -92,6 +112,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
+      // Photos in /public change rarely; without this browsers ask again for each one on every visit.
+      { source: '/:dir(blog|art|portfolio|shop|covers|logos)/:file*.:ext(jpg|png|webp|svg)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }] },
       { source: '/:locale(es|en|fr)/:path*', headers: [{ key: 'Content-Security-Policy', value: csp }] },
       { source: '/:locale(es|en|fr)', headers: [{ key: 'Content-Security-Policy', value: csp }] },
       ...(process.env.NOINDEX === 'true' ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] : []),
@@ -108,4 +130,14 @@ const nextConfig: NextConfig = {
   turbopack: { root: path.resolve(dirname) },
 }
 
-export default withPayload(nextConfig, { devBundleServerPackages: false })
+const config = withPayload(nextConfig, { devBundleServerPackages: false })
+
+/**
+ * Payload asks every visitor's browser for its colour scheme with Critical-CH, which makes the browser load the
+ * page a second time on a first visit. Only the admin panel uses it, so only /admin sends it.
+ */
+const allHeaders = config.headers
+config.headers = async () =>
+  ((await allHeaders?.()) ?? []).map((h) => (h.headers.some((x) => x.key === 'Critical-CH') ? { ...h, source: '/admin/:path*' } : h))
+
+export default config

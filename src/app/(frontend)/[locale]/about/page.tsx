@@ -17,9 +17,9 @@ export async function generateMetadata({ params }: Props) {
   const about = await getGlobal('about-page', locale)
   return buildMetadata({ locale, path: '/about', title:
       {
-        es: 'Sobre Youssef El Karmi: Senior Product Owner y consultor SEO en CDMX',
-        en: 'About Youssef El Karmi: Senior Product Owner & SEO consultant, Mexico City',
-        fr: 'À propos de Youssef El Karmi : Senior Product Owner et consultant SEO à Mexico',
+        es: 'Sobre Youssef El Karmi: Product Owner y consultor SEO',
+        en: 'About Youssef El Karmi: Product Owner, SEO consultant',
+        fr: 'Youssef El Karmi : Product Owner et consultant SEO à Mexico',
       }[locale],
     description: {
       es: 'Senior Product Owner y consultor SEO en Ciudad de México: 12+ años en e-commerce, retail y búsqueda, 4 idiomas y resultados medibles. Trayectoria y método.',

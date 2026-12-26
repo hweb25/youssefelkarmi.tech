@@ -19,7 +19,9 @@ export function proxy(req: NextRequest) {
   const url = req.nextUrl.clone()
   url.pathname = `/${locale}${pathname === '/' ? '' : pathname}`
   url.search = search
-  return NextResponse.redirect(url, pathname === '/' ? 307 : 308)
+  const res = NextResponse.redirect(url, pathname === '/' ? 307 : 308)
+  if (pathname === '/') res.headers.set('Vary', 'Accept-Language')
+  return res
 }
 
 export const config = {

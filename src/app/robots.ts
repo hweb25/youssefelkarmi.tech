@@ -17,7 +17,7 @@ const AI_BOTS: Record<string, string> = {
   ApplebotExtended: 'Applebot-Extended',
 }
 
-const PRIVATE = ['/admin', '/api/', '/go/', '/es/buscar', '/en/search', '/es/search']
+const PRIVATE = ['/admin', '/api/', '/go/', '/es/buscar', '/en/search', '/es/search', '/fr/recherche', '/fr/search']
 // Images live under /api/media/file/: search engines and AI crawlers must be able to fetch them
 // (Google Images, og:image previews, article images in structured data).
 const PUBLIC = ['/', '/api/media/file/']

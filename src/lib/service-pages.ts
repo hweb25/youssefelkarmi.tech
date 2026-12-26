@@ -1004,9 +1004,6 @@ for (const page of SERVICE_PAGES.flatMap((s) => [s, ...s.subs])) {
 
 export const findService = (locale: Locale, slug: string) => SERVICE_PAGES.find((s) => s.slug[locale] === slug)
 export const findSub = (locale: Locale, service: ServicePage, slug: string) => service.subs.find((s) => s.slug[locale] === slug)
-/** The page a slug belongs to in any language: old links could mix one language's prefix with another's slug. */
-export const findServiceAnyLocale = (slug: string) => SERVICE_PAGES.find((s) => Object.values(s.slug).includes(slug))
-export const findSubAnyLocale = (service: ServicePage, slug: string) => service.subs.find((s) => Object.values(s.slug).includes(slug))
 /** Slug of every service page in each language, small enough for the language switcher in the browser. */
 export const SERVICE_SLUGS: L<string>[] = SERVICE_PAGES.flatMap((s) => [s.slug, ...s.subs.map((x) => x.slug)])
 export const servicePath = (locale: Locale, s: ServicePage, sub?: SubService) => `/services/${s.slug[locale]}${sub ? `/${sub.slug[locale]}` : ''}`

@@ -78,6 +78,9 @@ export default async function Search({ params, searchParams }: Props) {
             </ul>
           ) : null}
           {posts?.docs.length ? (
+            <h2 className="sr-only">{{ es: 'Artículos', en: 'Articles', fr: 'Articles' }[locale]}</h2>
+          ) : null}
+          {posts?.docs.length ? (
             <div className="grid">
               {posts.docs.map((p) => (
                 <PostCard key={p.id} post={p} locale={locale} d={d} />
