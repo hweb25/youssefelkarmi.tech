@@ -56,6 +56,11 @@ export const CATEGORY_SOURCES: Record<string, Source[]> = {
 
 /** Official references for articles whose facts come from a specific platform; shown instead of the category ones. */
 export const POST_SOURCES: Record<string, Source[]> = {
+  'que-es-geo-optimizacion-para-motores-de-ia': [
+    { url: 'https://developers.google.com/search/docs/fundamentals/ai-optimization-guide', title: { es: 'Google: guía de optimización para la búsqueda con IA (en inglés)', en: 'Google: optimizing for generative AI search', fr: 'Google : optimiser pour la recherche avec IA (en anglais)' } },
+    { url: 'https://platform.openai.com/docs/bots', title: { es: 'OpenAI: bots y robots.txt (en inglés)', en: 'OpenAI: crawlers and robots.txt', fr: 'OpenAI : robots et robots.txt (en anglais)' } },
+    { url: 'https://docs.perplexity.ai/guides/bots', title: { es: 'Perplexity: bots y robots.txt (en inglés)', en: 'Perplexity: crawlers', fr: 'Perplexity : robots (en anglais)' } },
+  ],
   'automatizar-whatsapp-business-con-ia': [
     { url: 'https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing', title: { es: 'Meta: precios de la plataforma de WhatsApp Business (en inglés)', en: 'Meta: pricing on the WhatsApp Business Platform', fr: 'Meta : tarifs de la plateforme WhatsApp Business (en anglais)' } },
     { url: 'https://whatsappbusiness.com/policy/', title: { es: 'Política de mensajes de WhatsApp Business (en inglés)', en: 'WhatsApp Business Messaging Policy', fr: 'Politique de messagerie WhatsApp Business (en anglais)' } },
