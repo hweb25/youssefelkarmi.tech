@@ -5,11 +5,14 @@ import { useEffect, useState } from 'react'
 import type { Locale } from '@/lib/i18n'
 
 const KEY = 'cookie-consent'
+/** Ads have their own answer: a yes given for analytics alone does not count for ads. */
+const ADS_KEY = 'ads-consent'
 const OPEN_EVENT = 'open-cookie-consent'
 
 const T = {
   es: {
     text: 'Uso Google Analytics para saber qué páginas se leen y mejorar el sitio. Estas cookies solo se activan si las aceptas.',
+    textAds: 'Uso Google Analytics para saber qué páginas se leen y Google AdSense para mostrar anuncios en el blog, que pueden ser personalizados. Estas cookies solo se activan si las aceptas.',
     more: 'Política de cookies',
     accept: 'Aceptar',
     reject: 'Rechazar',
@@ -17,6 +20,7 @@ const T = {
   },
   en: {
     text: 'I use Google Analytics to see which pages get read and improve the site. These cookies are only set if you accept them.',
+    textAds: 'I use Google Analytics to see which pages get read and Google AdSense to show ads on the blog, which may be personalised. These cookies are only set if you accept them.',
     more: 'Cookie Policy',
     accept: 'Accept',
     reject: 'Reject',
@@ -24,6 +28,7 @@ const T = {
   },
   fr: {
     text: 'J’utilise Google Analytics pour savoir quelles pages sont lues et améliorer le site. Ces cookies ne sont activés que si vous les acceptez.',
+    textAds: 'J’utilise Google Analytics pour savoir quelles pages sont lues et Google AdSense pour afficher des annonces sur le blog, qui peuvent être personnalisées. Ces cookies ne sont activés que si vous les acceptez.',
     more: 'Politique de cookies',
     accept: 'Accepter',
     reject: 'Refuser',
@@ -49,40 +54,50 @@ function loadAnalytics(gaId: string, host: string) {
   document.head.appendChild(s)
 }
 
-/** Removes the GA cookies after a visitor withdraws consent. */
+/** Removes the Google Analytics and ad cookies after a visitor withdraws consent. */
 function clearAnalyticsCookies() {
   const domains = ['', location.hostname, `.${location.hostname}`]
   for (const c of document.cookie.split(';')) {
     const name = c.split('=')[0]?.trim()
-    if (!name || !/^_ga/.test(name)) continue
+    if (!name || !/^(_ga|__gads|__gpi|__eoi)/.test(name)) continue
     for (const d of domains)
       document.cookie = `${name}=; Max-Age=0; path=/${d ? `; domain=${d}` : ''}`
   }
 }
 
-export function CookieConsent({ locale, gaId, host, policyHref }: { locale: Locale; gaId: string; host: string; policyHref: string }) {
+export function CookieConsent({ locale, gaId, host, policyHref, ads }: { locale: Locale; gaId: string; host: string; policyHref: string; ads: boolean }) {
   const t = T[locale]
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
     let choice: string | null = null
+    let adsChoice: string | null = null
     try {
       choice = localStorage.getItem(KEY)
+      adsChoice = localStorage.getItem(ADS_KEY)
     } catch {}
     if (choice === 'granted') loadAnalytics(gaId, host)
-    else if (choice !== 'denied') setOpen(true)
+    // Someone who refused everything is not asked again when ads are added.
+    if (choice !== 'denied' && (!choice || (ads && !adsChoice))) setOpen(true)
     const reopen = () => setOpen(true)
     window.addEventListener(OPEN_EVENT, reopen)
     return () => window.removeEventListener(OPEN_EVENT, reopen)
-  }, [gaId, host])
+  }, [gaId, host, ads])
 
   const decide = (granted: boolean) => {
     try {
       localStorage.setItem(KEY, granted ? 'granted' : 'denied')
+      if (ads) localStorage.setItem(ADS_KEY, granted ? 'granted' : 'denied')
     } catch {}
     setOpen(false)
+    const root = document.documentElement
+    const hadAds = root.dataset.ads === 'on'
+    if (granted && ads) {
+      root.dataset.ads = 'on'
+      window.dispatchEvent(new Event('ads-allowed'))
+    } else delete root.dataset.ads
     if (granted) loadAnalytics(gaId, host)
-    else if ((window as { __ga?: boolean }).__ga) {
+    else if ((window as { __ga?: boolean }).__ga || hadAds) {
       clearAnalyticsCookies()
       location.reload()
     } else clearAnalyticsCookies()
@@ -92,7 +107,7 @@ export function CookieConsent({ locale, gaId, host, policyHref }: { locale: Loca
   return (
     <div className="consent" role="dialog" aria-live="polite" aria-label={t.settings}>
       <p>
-        {t.text} <a href={policyHref}>{t.more}</a>
+        {ads ? t.textAds : t.text} <a href={policyHref}>{t.more}</a>
       </p>
       <div className="consent__actions">
         <button type="button" className="btn btn--small" onClick={() => decide(false)}>

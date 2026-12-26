@@ -33,14 +33,18 @@ const securityHeaders = [
   { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
 ]
 
+/** Google AdSense. In every page's policy because a visitor can move from any page to the blog without a reload. */
+const ADS =
+  'https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.google.com'
+
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://plausible.io https://challenges.cloudflare.com https://www.googletagmanager.com",
+  "script-src 'self' 'unsafe-inline' https://plausible.io https://challenges.cloudflare.com https://www.googletagmanager.com " + ADS,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://plausible.io https://challenges.cloudflare.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com",
-  'frame-src https://challenges.cloudflare.com https://cal.com https://app.cal.com https://www.youtube-nocookie.com https://player.vimeo.com',
+  "connect-src 'self' https://plausible.io https://challenges.cloudflare.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com " + ADS,
+  'frame-src https://challenges.cloudflare.com https://cal.com https://app.cal.com https://www.youtube-nocookie.com https://player.vimeo.com ' + ADS,
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",

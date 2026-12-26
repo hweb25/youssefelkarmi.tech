@@ -2,7 +2,8 @@ import { notFound, permanentRedirect } from 'next/navigation'
 
 import { Rich } from '@/components/Rich'
 import { Breadcrumbs, JsonLd, SectionHead } from '@/components/ui'
-import { findRedirect, getPage } from '@/lib/data'
+import { adsClient } from '@/lib/ads'
+import { findRedirect, getPage, getSettings } from '@/lib/data'
 import { formatDate, href, isLocale, t } from '@/lib/i18n'
 import { breadcrumbSchema, graph } from '@/lib/jsonld'
 import { buildMetadata } from '@/lib/seo'
@@ -12,6 +13,13 @@ export const dynamicParams = true
 export function generateStaticParams() {
   return []
 }
+
+/** Added to the cookie and privacy pages only while ads are on, so the text always matches the site. */
+const ADS_NOTICE = {
+  es: ['Publicidad', 'El blog muestra anuncios de Google AdSense, solo si los aceptas en el aviso de cookies. Google y sus socios usan cookies (por ejemplo __gads y __gpi) e identificadores del navegador para mostrar anuncios según tus visitas a este y otros sitios, limitar cuántas veces ves un anuncio y medir resultados. Puedes retirar tu permiso en «Preferencias de cookies» al pie de cada página.', 'Desactivar los anuncios personalizados de Google', 'Cómo usa Google estos datos'],
+  en: ['Advertising', 'The blog shows Google AdSense ads, only if you accept them on the cookie notice. Google and its partners use cookies (such as __gads and __gpi) and browser identifiers to show ads based on your visits to this and other sites, limit how often you see an ad and measure results. You can withdraw permission under “Cookie settings” at the bottom of every page.', 'Turn off personalised Google ads', 'How Google uses this data'],
+  fr: ['Publicité', 'Le blog affiche des annonces Google AdSense, uniquement si vous les acceptez dans le bandeau cookies. Google et ses partenaires utilisent des cookies (par exemple __gads et __gpi) et des identifiants du navigateur pour afficher des annonces selon vos visites sur ce site et d’autres, limiter leur répétition et mesurer les résultats. Vous pouvez retirer votre accord dans « Préférences de cookies » en bas de chaque page.', 'Désactiver les annonces Google personnalisées', 'Comment Google utilise ces données'],
+} as const
 
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
@@ -33,6 +41,7 @@ export default async function GenericPage({ params }: Props) {
     notFound()
   }
   const d = t(locale)
+  const adsNotice = ['politica-de-cookies', 'aviso-de-privacidad'].includes(slug) && adsClient(await getSettings(locale)) ? ADS_NOTICE[locale] : null
   const crumbs = [
     { name: d.home, url: href(locale, '/') },
     { name: page.title, url: href(locale, `/${slug}`) },
@@ -47,6 +56,17 @@ export default async function GenericPage({ params }: Props) {
         </p>
       </div>
       <Rich data={page.content} />
+      {adsNotice ? (
+        <section className="prose">
+          <h2>{adsNotice[0]}</h2>
+          <p>{adsNotice[1]}</p>
+          <p>
+            <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">{adsNotice[2]}</a>
+            {' · '}
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">{adsNotice[3]}</a>
+          </p>
+        </section>
+      ) : null}
       <JsonLd data={graph(breadcrumbSchema(crumbs))} />
     </div>
   )

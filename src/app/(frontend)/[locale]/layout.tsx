@@ -8,6 +8,7 @@ import { AskMe } from '@/components/AskMe'
 import { CookieConsent } from '@/components/CookieConsent'
 import { Footer, Header } from '@/components/Chrome'
 import { JsonLd } from '@/components/ui'
+import { adsClient, parseClient } from '@/lib/ads'
 import { getSettings } from '@/lib/data'
 import { href, isLocale, langTag, siteUrl } from '@/lib/i18n'
 import { graph, personSchema, websiteSchema } from '@/lib/jsonld'
@@ -67,6 +68,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   const s = await getSettings(locale)
+  const ads = adsClient(s)
 
   return (
     <html lang={langTag[locale]} className={body.variable} suppressHydrationWarning>
@@ -77,6 +79,10 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             __html: "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}",
           }}
         />
+        {/* Lets Google confirm the site for AdSense, even before ads are switched on. */}
+        {parseClient(s.ads?.client) ? <meta name="google-adsense-account" content={parseClient(s.ads?.client)!} /> : null}
+        {/* Reserve the ad space before first paint for visitors who already accepted ads. */}
+        {ads ? <script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('ads-consent')==='granted')document.documentElement.dataset.ads='on'}catch(e){}" }} /> : null}
       </head>
       <body>
         <Header locale={locale} />
@@ -86,7 +92,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         {process.env.ANTHROPIC_API_KEY ? <AskMe locale={locale} /> : null}
         <JsonLd data={graph(personSchema(s), websiteSchema(s, locale))} />
         {/* Google Analytics 4 loads only after the visitor accepts cookies, and only on the live domain. */}
-        <CookieConsent locale={locale} gaId={GA_ID} host={GA_HOST} policyHref={href(locale, '/politica-de-cookies')} />
+        <CookieConsent locale={locale} gaId={GA_ID} host={GA_HOST} policyHref={href(locale, '/politica-de-cookies')} ads={!!ads} />
         {s.plausibleDomain ? (
           <Script defer data-domain={s.plausibleDomain} src="https://plausible.io/js/script.js" strategy="lazyOnload" />
         ) : null}

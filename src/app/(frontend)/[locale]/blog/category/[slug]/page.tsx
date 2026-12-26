@@ -1,5 +1,7 @@
 import Link from 'next/link'
+import { Fragment } from 'react'
 
+import { Ad } from '@/components/Ad'
 import { CategoryTabs } from '@/components/CategoryTabs'
 import { ListHero } from '@/components/ListHero'
 import { notFound } from 'next/navigation'
@@ -108,9 +110,13 @@ export default async function CategoryPage({ params }: Props) {
         <h2 id="posts-h" className="sr-only">{{ es: 'Artículos', en: 'Articles', fr: 'Articles' }[locale]}</h2>
         <div className="grid">
           {posts.docs.map((p, i) => (
-            <PostCard key={p.id} post={p} locale={locale} d={d} priority={i < 2} />
+            <Fragment key={p.id}>
+              {i === 7 ? <Ad position="listMiddle" locale={locale} /> : null}
+              <PostCard post={p} locale={locale} d={d} priority={i < 2} />
+            </Fragment>
           ))}
         </div>
+        {posts.docs.length >= 3 ? <Ad position="listBottom" locale={locale} /> : null}
         </section>
       ) : (
         <p className="empty">{d.noPosts}</p>

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 
+import { Ad } from '@/components/Ad'
 import { NewsletterForm } from '@/components/Forms'
 import { headingsOf, Rich, videosOf } from '@/components/Rich'
 import { Breadcrumbs, Img, JsonLd, PostCard } from '@/components/ui'
@@ -87,8 +88,10 @@ export default async function PostPage({ params }: Props) {
   const kids: any[] = root?.children ?? []
   const h2s = kids.map((n, i) => (n.type === 'heading' && n.tag === 'h2' ? i : -1)).filter((i) => i > 0)
   const cut = h2s.length >= 2 ? h2s[Math.floor(h2s.length / 2)] : -1
-  const bodyA = cut > 0 ? { ...(post.content as any), root: { ...root, children: kids.slice(0, cut) } } : post.content
-  const bodyB = cut > 0 ? { ...(post.content as any), root: { ...root, children: kids.slice(cut) } } : null
+  const part = (from: number, to?: number) => ({ ...(post.content as any), root: { ...root, children: kids.slice(from, to) } })
+  // Ads sit between sections, never next to the "read also" box, and only in posts long enough to carry them.
+  const adTop = h2s.length >= 4 ? h2s[1] : -1
+  const adMiddle = h2s.length >= 5 ? h2s[h2s.length - 1] : -1
   // Sources: the article's own, otherwise the official references of its topic.
   const sources = post.sources?.length
     ? post.sources.map((x) => ({ id: String(x.id), url: x.url, title: x.title }))
@@ -153,7 +156,15 @@ export default async function PostPage({ params }: Props) {
             </aside>
           ) : null}
 
-          <Rich data={bodyA} />
+          {adTop > 0 ? (
+            <>
+              <Rich data={part(0, adTop)} />
+              <Ad position="postTop" locale={locale} />
+              <Rich data={part(adTop, cut)} />
+            </>
+          ) : (
+            <Rich data={cut > 0 ? part(0, cut) : post.content} />
+          )}
           {readAlso ? (
             <aside className="read-also" aria-label={{ es: 'Lee también', en: 'Read also', fr: 'À lire aussi' }[locale]}>
               <p className="kicker">{{ es: 'Lee también', en: 'Read also', fr: 'À lire aussi' }[locale]}</p>
@@ -168,7 +179,15 @@ export default async function PostPage({ params }: Props) {
               ) : null}
             </aside>
           ) : null}
-          {bodyB ? <Rich data={bodyB} /> : null}
+          {adMiddle > 0 ? (
+            <>
+              <Rich data={part(cut, adMiddle)} />
+              <Ad position="postMiddle" locale={locale} />
+              <Rich data={part(adMiddle)} />
+            </>
+          ) : cut > 0 ? (
+            <Rich data={part(cut)} />
+          ) : null}
 
           {post.faq?.length ? (
             <section className="faq">
@@ -181,6 +200,8 @@ export default async function PostPage({ params }: Props) {
               ))}
             </section>
           ) : null}
+
+          <Ad position="postEnd" locale={locale} />
 
           {svc ? (
             <aside className="box service-box">
@@ -258,6 +279,7 @@ export default async function PostPage({ params }: Props) {
                 ))}
               </ol>
             </nav>
+            <Ad position="postSidebar" locale={locale} />
           </aside>
         ) : null}
       </div>

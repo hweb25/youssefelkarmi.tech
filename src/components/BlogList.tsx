@@ -1,5 +1,7 @@
 import Link from 'next/link'
+import { Fragment } from 'react'
 
+import { Ad } from '@/components/Ad'
 import { CategoryTabs } from '@/components/CategoryTabs'
 import { CategoryTiles } from '@/components/CategoryTiles'
 import { ListHero } from '@/components/ListHero'
@@ -52,9 +54,13 @@ export async function BlogList({ locale, page }: { locale: string; page: number 
         <h2 id="posts-h" className="latest__h">{page === 1 ? { es: 'Últimos artículos', en: 'Latest articles', fr: 'Derniers articles' }[locale] : { es: 'Artículos', en: 'Articles', fr: 'Articles' }[locale]}</h2>
         <div className="grid">
           {posts.docs.map((p, i) => (
-            <PostCard key={p.id} post={p} locale={locale} d={d} priority={i < 2} />
+            <Fragment key={p.id}>
+              {i === 7 ? <Ad position="listMiddle" locale={locale} /> : null}
+              <PostCard post={p} locale={locale} d={d} priority={i < 2} />
+            </Fragment>
           ))}
         </div>
+        {posts.docs.length >= 3 ? <Ad position="listBottom" locale={locale} /> : null}
         </section>
       ) : (
         <p className="empty">{d.noPosts}</p>

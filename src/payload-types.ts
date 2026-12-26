@@ -1341,6 +1341,37 @@ export interface SiteSetting {
     GoogleExtended?: boolean | null;
     ApplebotExtended?: boolean | null;
   };
+  ads?: {
+    enabled?: boolean | null;
+    /**
+     * Looks like ca-pub-1234567890123456. Also publishes /ads.txt.
+     */
+    client?: string | null;
+    /**
+     * Before the second section. Posts with 4 or more sections.
+     */
+    postTop?: string | null;
+    /**
+     * Before the last section. Posts with 5 or more sections.
+     */
+    postMiddle?: string | null;
+    /**
+     * After the article and its questions.
+     */
+    postEnd?: string | null;
+    /**
+     * Computers only, under the table of contents.
+     */
+    postSidebar?: string | null;
+    /**
+     * After the sixth post card.
+     */
+    listMiddle?: string | null;
+    /**
+     * Below the last post card.
+     */
+    listBottom?: string | null;
+  };
   googleSiteVerification?: string | null;
   bingSiteVerification?: string | null;
   /**
@@ -1574,6 +1605,18 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         PerplexityBot?: T;
         GoogleExtended?: T;
         ApplebotExtended?: T;
+      };
+  ads?:
+    | T
+    | {
+        enabled?: T;
+        client?: T;
+        postTop?: T;
+        postMiddle?: T;
+        postEnd?: T;
+        postSidebar?: T;
+        listMiddle?: T;
+        listBottom?: T;
       };
   googleSiteVerification?: T;
   bingSiteVerification?: T;

@@ -1,6 +1,7 @@
 import type { Field, GlobalConfig } from 'payload'
 
 import { anyone, isOwner, isStaff } from '../access'
+import { parseClient, parseSlot } from '../lib/ads'
 import { revalidateGlobal } from '../hooks/revalidate'
 
 const linkFields: Field[] = [
@@ -12,6 +13,17 @@ const linkFields: Field[] = [
     admin: { description: 'Internal path without language (e.g. /blog) or full URL.' },
   },
 ]
+
+/** Accepts the number alone or the whole AdSense snippet, and stores just the code. */
+const adCode = (name: string, label: string, description: string, parse: (v: unknown) => string | null, hint: string): Field => ({
+  name,
+  label,
+  type: 'textarea',
+  admin: { description, rows: 2 },
+  hooks: { beforeValidate: [({ value }) => (value ? (parse(value) ?? value) : value)] },
+  validate: (v: unknown) => !v || !!parse(v) || hint,
+})
+const slotHint = 'Paste the ad unit number (digits only) or the full AdSense code that contains data-ad-slot.'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
@@ -84,6 +96,28 @@ export const SiteSettings: GlobalConfig = {
                 type: 'checkbox' as const,
                 defaultValue: true,
               })),
+            },
+          ],
+        },
+        {
+          label: 'Ads',
+          description:
+            'Google AdSense, shown only on the blog: posts, the blog list and category pages. In AdSense create one "Display ad" per position and paste its code here. A position left empty shows nothing. Keep "Auto ads" off in AdSense, or Google may also place ads on other pages.',
+          fields: [
+            {
+              name: 'ads',
+              type: 'group',
+              label: false,
+              fields: [
+                { name: 'enabled', type: 'checkbox', label: 'Show ads', defaultValue: false },
+                adCode('client', 'AdSense publisher ID', 'Looks like ca-pub-1234567890123456. Also publishes /ads.txt.', parseClient, 'Paste an ID like ca-pub-1234567890123456 (16 digits).'),
+                adCode('postTop', 'Post · near the start', 'Before the second section. Posts with 4 or more sections.', parseSlot, slotHint),
+                adCode('postMiddle', 'Post · further down', 'Before the last section. Posts with 5 or more sections.', parseSlot, slotHint),
+                adCode('postEnd', 'Post · after the text', 'After the article and its questions.', parseSlot, slotHint),
+                adCode('postSidebar', 'Post · side column', 'Computers only, under the table of contents.', parseSlot, slotHint),
+                adCode('listMiddle', 'Blog list and categories · between posts', 'After the seventh post card.', parseSlot, slotHint),
+                adCode('listBottom', 'Blog list and categories · after the posts', 'Below the last post card.', parseSlot, slotHint),
+              ],
             },
           ],
         },

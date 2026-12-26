@@ -404,3 +404,26 @@ a.topic:hover, .service:hover, .pillar:hover, .card:hover, .project:hover, .time
 .near-topics__svc a span { color: color-mix(in srgb, var(--cream) 80%, transparent); }
 @media (hover: hover) { .near-topics__list a:hover { border-color: var(--secondary); transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) { .near-topics__list a { transition: none; } }
+
+/* Ads: only on the blog, hidden until the visitor accepts them; the height is reserved so text never jumps. */
+.ad { display: none; }
+html[data-ads='on'] .ad { display: block; margin: 48px 0; padding: 14px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); clear: both; }
+html[data-ads='on'] .ad:has(ins[data-ad-status='unfilled']) { display: none; }
+.ad__label { margin: 0 0 10px; text-align: center; font-size: 0.75rem; line-height: 1; color: var(--ink-soft); }
+.ad__box { height: 300px; padding-bottom: 20px; overflow: hidden; }
+.ad__box ins.adsbygoogle { display: block; width: 100%; max-width: 336px; height: 280px; margin: 0 auto; text-decoration: none; }
+.grid:has(> .ad) { grid-auto-flow: row dense; }
+html[data-ads='on'] .ad--list { grid-column: 1 / -1; margin: 12px 0; }
+html[data-ads='on'] .ad--sidebar { margin: 24px 0 0; }
+.ad--sidebar .ad__box { height: 270px; }
+.ad--sidebar .ad__box ins.adsbygoogle { width: 250px; height: 250px; }
+@media (max-width: 1060px) { html[data-ads='on'] .ad--sidebar { display: none; } }
+@media (min-width: 800px) {
+  .ad--list .ad__box { height: 110px; }
+  .ad--list .ad__box ins.adsbygoogle { max-width: 728px; height: 90px; }
+}
+@media (min-width: 1100px) {
+  .ad--list .ad__box { height: 270px; }
+  .ad--list .ad__box ins.adsbygoogle { max-width: 970px; height: 250px; }
+}
+@media print { html[data-ads='on'] .ad { display: none; } }
